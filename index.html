@@ -4,6 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#dfe7f2" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a111f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="OWピックガイド" />
+<link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="icon" href="data:," />
 <title>Overwatchピックガイド</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -300,6 +308,8 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
   .ratenums .pick{font-size:1.12rem}
 }
 
+.pwa-hint{margin-top:22px;text-align:center;color:var(--sub);font-size:.8rem;font-weight:700;line-height:1.6}
+@media (display-mode: standalone){.pwa-hint{display:none}}
 footer{margin-top:34px;color:var(--sub);font-size:.78rem;line-height:1.75;font-weight:500}
 footer a{color:var(--accent);font-weight:700}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -375,6 +385,8 @@ footer a{color:var(--accent);font-weight:700}
     </div>
     <a class="fb-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ1ArUWZEXDiJrysMYwJGNfvqSXHEC4H36ur5u_OBCNWncg/viewform" target="_blank" rel="noopener">間違い・要望を送る ↗</a>
   </section>
+
+  <p class="pwa-hint" id="pwaHint">ホーム画面に追加するとアプリのように使えるのだ（共有ボタン→ホーム画面に追加）</p>
 
   <footer>
     <p>おすすめは「マップの特性（射線の長さ・高台・狭さ・高低差・裏取りやすさ）とキャラの相性」に、今シーズンの環境ティア（Blizzard公式統計ベース、グランドマスター帯の勝率）を重ねた目安。味方の構成や相手のピック次第で最適解は変わるので、最終判断は試合の流れで。</p>
@@ -1045,6 +1057,28 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape") closeSheet();
 });
 renderAll();
+</script>
+<script>
+(function(){
+  // ホーム画面から起動中（standalone）なら案内を隠す。iOS Safariは navigator.standalone で判定
+  try{
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    if (standalone){
+      var hint = document.getElementById("pwaHint");
+      if (hint) hint.style.display = "none";
+    }
+  }catch(e){}
+  // Service Workerは同一オリジンの http/https 表示のときだけ登録を試みる。
+  // Muse内表示やWindowsソフト版（file表示など）では登録せず、失敗しても表示に影響させない。
+  try{
+    if ((location.protocol === "http:" || location.protocol === "https:") &&
+        "serviceWorker" in navigator){
+      window.addEventListener("load", function(){
+        navigator.serviceWorker.register("sw.js").catch(function(){});
+      });
+    }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
