@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Overwatch マップ別おすすめキャラ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Archivo:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#dfe7f2; --panel:#ffffff; --panel2:#eef3fa; --ink:#16233a; --sub:#54657f;
+  --line:#c3d0e2; --accent:#e67e00; --accent-ink:#ffffff; --chip:#e8eff8;
+  --sel:#16233a; --sel-ink:#ffffff; --good:#0e8a4d; --gold:#b97d00;
+  --tierS:#d63a2f; --tierA:#e67e00; --tierB:#2b7cd3; --tierC:#6b7c94; --tierD:#98a5b8;
+  --shadow:0 10px 28px rgba(22,35,58,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a111f; --panel:#141f33; --panel2:#0f1929; --ink:#eef3fb; --sub:#9db0ca;
+    --line:#2a3a55; --accent:#f99e1a; --accent-ink:#1a1206; --chip:#1b2a44;
+    --sel:#f99e1a; --sel-ink:#1a1206; --good:#3fce8b; --gold:#ffc94d;
+    --shadow:0 12px 32px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--sub);font-size:.82rem;font-weight:700;margin:2px 2px 14px}
+.meta .season{color:var(--accent);font-weight:900}
+h2.step{
+  font-size:1.06rem;font-weight:900;margin:20px 0 10px;display:flex;align-items:center;gap:9px;
+}
+h2.step .num{
+  font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:.95rem;
+  background:var(--accent);color:var(--accent-ink);padding:2px 10px 2px 8px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);
+}
+h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
+
+/* mode filter */
+.modes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.modes button{
+  padding:7px 14px;font-weight:900;font-size:.88rem;background:var(--chip);color:var(--ink);
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);
+}
+.modes button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink)}
+
+/* map grid */
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+@media (max-width:560px){.maps{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}}
+.mapbtn{
+  position:relative;text-align:left;border:2px solid var(--line);border-radius:12px;
+  padding:0;line-height:1.25;aspect-ratio:16/10;overflow:hidden;min-height:0;
+  background:linear-gradient(135deg,#2b4a73,#16233a);
+}
+.mapbtn.m-control{background:linear-gradient(135deg,#0f5f63,#12303d)}
+.mapbtn.m-escort{background:linear-gradient(135deg,#8a4d12,#3a2410)}
+.mapbtn.m-hybrid{background:linear-gradient(135deg,#4b3a7d,#221a3d)}
+.mapbtn.m-push{background:linear-gradient(135deg,#1e6b45,#123527)}
+.mapbtn.m-flashpoint{background:linear-gradient(135deg,#8a2f3a,#3d1620)}
+.mapbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mapbtn .mlabel{
+  position:absolute;left:0;right:0;bottom:0;padding:20px 10px 7px;color:#fff;
+  background:linear-gradient(transparent,rgba(4,10,20,.85) 58%);
+}
+.mapbtn .mn{font-family:Archivo,"Zen Kaku Gothic New",sans-serif;font-style:italic;font-weight:800;font-size:.88rem;letter-spacing:.02em;line-height:1.2;display:block;text-shadow:0 1px 4px rgba(0,0,0,.6);overflow-wrap:anywhere}
+@media (max-width:560px){.mapbtn .mn{font-size:.74rem}.mapbtn .mlabel{padding:16px 8px 6px}}
+.mapbtn .mm{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.8);display:block}
+.mapbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.mapbtn[aria-pressed="true"]::after{
+  content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.mapbtn .new{color:#ff9d8a;font-weight:900}
+
+/* selected map traits */
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.traits span{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700;color:var(--sub)}
+.traits b{color:var(--ink)}
+
+/* role selector */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.roles button{
+  background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 6px;
+  font-weight:900;font-size:1.05rem;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.roles button small{font-size:.72rem;color:var(--sub);font-weight:700;letter-spacing:.12em}
+.roles button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.roles button[aria-pressed="true"] small{color:inherit;opacity:.75}
+
+/* selected map hero */
+.maphero{
+  position:relative;margin-top:20px;border-radius:16px;overflow:hidden;aspect-ratio:21/8;
+  border:2px solid var(--line);background:linear-gradient(120deg,#2b4a73,#16233a 70%);
+  box-shadow:var(--shadow);
+}
+@media (max-width:700px){.maphero{aspect-ratio:16/9}}
+.maphero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.maphero .hlabel{
+  position:absolute;left:0;right:0;bottom:0;padding:44px 16px 12px;color:#fff;
+  background:linear-gradient(transparent,rgba(4,10,20,.82) 62%);
+  display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;
+}
+.maphero .hmode{
+  font-size:.72rem;font-weight:900;background:var(--accent);color:var(--accent-ink);
+  padding:3px 10px 3px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);
+}
+.maphero .hname{font-family:Archivo,"Zen Kaku Gothic New",sans-serif;font-style:italic;font-weight:800;font-size:1.65rem;letter-spacing:.02em;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+@media (max-width:700px){.maphero .hname{font-size:1.3rem}.maphero .hlabel{padding:34px 13px 10px}}
+
+/* results */
+.result-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.result-head .where{font-weight:900;font-size:1.15rem}
+.result-head .where em{color:var(--accent);font-style:normal}
+.result-head .note{color:var(--sub);font-size:.8rem;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+.card{
+  text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:16px;
+  padding:0;overflow:hidden;box-shadow:var(--shadow);width:100%;
+}
+.card:active{transform:scale(.995)}
+.card .top{display:flex;gap:13px;padding:14px 14px 10px;align-items:center}
+.card img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:var(--chip)}
+.rank{
+  font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:1.5rem;line-height:1;
+  color:var(--accent);
+}
+.rank small{font-size:.72rem;color:var(--sub);font-style:normal;font-family:inherit;font-weight:700}
+.card .name{font-weight:900;font-size:1.28rem;line-height:1.2}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.badge{font-size:.72rem;font-weight:900;padding:2px 8px;border-radius:5px;color:#fff}
+.badge.arch{background:var(--chip);color:var(--sub)}
+.tS{background:var(--tierS)} .tA{background:var(--tierA)} .tB{background:var(--tierB)}
+.tC{background:var(--tierC)} .tD{background:var(--tierD)}
+.fitbar{display:block;height:8px;background:var(--chip);border-radius:99px;margin:2px 14px 0;overflow:hidden}
+.fitbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffc94d);border-radius:99px}
+.fitlabel{display:flex;justify-content:space-between;padding:5px 14px 0;font-size:.74rem;font-weight:700;color:var(--sub)}
+.fitlabel b{color:var(--ink);font-family:Archivo,sans-serif}
+.reasons{list-style:none;margin:8px 0 0;padding:0 14px 6px}
+.reasons li{font-size:.88rem;font-weight:700;line-height:1.45;padding-left:16px;position:relative;margin-bottom:3px}
+.reasons li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:900}
+.card .heronote{padding:0 14px 12px;color:var(--sub);font-size:.84rem;line-height:1.55;font-weight:500}
+.card .tap{
+  display:block;margin:0 14px 14px;text-align:center;font-weight:900;font-size:.9rem;
+  background:var(--chip);border-radius:9px;padding:10px;
+}
+.card.first{border-color:var(--accent)}
+
+/* rest of ranking */
+.morebtn{
+  width:100%;margin-top:14px;background:var(--panel);border:2px dashed var(--line);
+  border-radius:12px;padding:12px;font-weight:900;
+}
+.restlist{margin-top:10px;display:grid;gap:7px}
+.restlist[hidden]{display:none}
+.restrow{
+  display:flex;align-items:center;gap:11px;background:var(--panel);border:1.5px solid var(--line);
+  border-radius:11px;padding:7px 12px 7px 8px;text-align:left;width:100%;
+}
+.restrow img{width:42px;height:42px;border-radius:8px;object-fit:cover;background:var(--chip)}
+.restrow .rnum{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;color:var(--sub);width:1.6em;text-align:center;flex:none}
+.restrow .rname{font-weight:900;flex:1}
+.restrow .rarch{color:var(--sub);font-size:.78rem;font-weight:700}
+@media (max-width:560px){.restrow .rarch{display:none}}
+
+/* detail sheet */
+.sheet-back{
+  position:fixed;inset:0;background:rgba(5,10,20,.62);z-index:40;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.sheet-back.open{display:flex}
+.sheet{
+  background:var(--panel);color:var(--ink);width:min(680px,100%);max-height:92dvh;overflow:auto;
+  border-radius:20px 20px 0 0;padding:18px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:var(--shadow);
+}
+@media (min-width:700px){
+  .sheet-back{align-items:center;padding:20px}
+  .sheet{border-radius:20px}
+}
+.sheet .head{display:flex;gap:14px;align-items:center}
+.sheet .head img{width:84px;height:84px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.sheet .head .name{font-weight:900;font-size:1.5rem;line-height:1.15}
+.sheet .head .sub{color:var(--sub);font-weight:700;font-size:.85rem;margin-top:3px}
+.closebtn{
+  margin-left:auto;align-self:flex-start;background:var(--chip);border-radius:50%;
+  width:40px;height:40px;font-size:1.1rem;font-weight:900;flex:none;
+}
+.perksec{margin-top:18px}
+.perksec h3{
+  margin:0 0 9px;font-size:1rem;font-weight:900;display:flex;align-items:center;gap:8px;
+}
+.perksec h3 .stars{color:var(--accent);letter-spacing:.1em}
+.perksec h3 .lv{color:var(--sub);font-size:.78rem;font-weight:700}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.perks{grid-template-columns:1fr}}
+.perk{border:2px solid var(--line);border-radius:13px;padding:12px 13px;background:var(--panel2)}
+.perk.rec{border-color:var(--accent);background:var(--panel)}
+.perk.tie{border-color:var(--accent);background:var(--panel)}
+.perk .tag{
+  display:inline-block;font-size:.72rem;font-weight:900;padding:2px 9px;border-radius:5px;
+  background:var(--chip);color:var(--sub);margin-bottom:7px;
+}
+.perk.rec .tag,.perk.tie .tag{background:var(--accent);color:var(--accent-ink)}
+.perk .pname{font-weight:900;font-size:1.02rem;line-height:1.3}
+.perk .pen{color:var(--sub);font-size:.74rem;font-weight:700;font-family:Archivo,sans-serif;letter-spacing:.02em}
+.perk .peff{font-size:.88rem;line-height:1.55;margin-top:6px;font-weight:500}
+.perk .pwhen{font-size:.82rem;line-height:1.5;margin-top:7px;color:var(--sub);font-weight:700}
+.perk .pwhen b{color:var(--good)}
+.votebar{height:6px;background:var(--chip);border-radius:99px;margin-top:10px;overflow:hidden}
+.votebar i{display:block;height:100%;background:var(--accent)}
+.votelabel{font-size:.74rem;color:var(--sub);font-weight:700;margin-top:4px}
+.sheet .foot{margin-top:16px;color:var(--sub);font-size:.78rem;line-height:1.6;font-weight:500}
+.sheet .report{margin:14px 0 0}
+.sheet .report a{
+  display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--ink);
+  font-weight:900;font-size:.86rem;text-decoration:none;border-radius:9px;padding:10px 14px;
+}
+
+/* feedback */
+.feedback{
+  margin-top:28px;background:var(--panel);border:2px solid var(--line);border-radius:16px;
+  padding:18px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;
+}
+.feedback .fb-text{flex:1 1 260px}
+.feedback .fb-title{margin:0;font-weight:900;font-size:1.05rem}
+.feedback .fb-sub{margin:4px 0 0;color:var(--sub);font-size:.86rem;line-height:1.6;font-weight:500}
+.feedback .fb-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;
+  background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:.98rem;
+  text-decoration:none;border-radius:11px;padding:14px 22px;min-height:3rem;
+}
+@media (max-width:560px){
+  .feedback{padding:16px}
+  .feedback .fb-btn{width:100%}
+}
+
+/* main tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.tabs button{
+  background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:13px 6px;
+  font-weight:900;font-size:1.08rem;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.tabs button small{font-size:.72rem;color:var(--sub);font-weight:700;letter-spacing:.12em}
+.tabs button[aria-selected="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.tabs button[aria-selected="true"] small{color:inherit;opacity:.75}
+[hidden]{display:none!important}
+
+/* usage rates */
+.usage-note{
+  background:var(--panel);border:2px solid var(--line);border-radius:14px;
+  padding:13px 15px;margin-top:14px;font-size:.85rem;line-height:1.65;font-weight:500;
+}
+.usage-note b{font-weight:900}
+.usage-note a{color:var(--accent);font-weight:900}
+.mapselect{
+  width:100%;font:inherit;font-weight:900;font-size:1rem;color:var(--ink);
+  background:var(--panel);border:2px solid var(--line);border-radius:12px;
+  padding:13px 14px;min-height:3.2rem;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;
+  background-size:7px 7px;background-repeat:no-repeat;
+}
+.usagehero{margin-top:16px}
+.usagehero .maphero{margin-top:0;aspect-ratio:21/6}
+@media (max-width:700px){.usagehero .maphero{aspect-ratio:16/7}}
+.ratelist{margin-top:12px;display:grid;gap:7px}
+.raterow{
+  display:grid;grid-template-columns:2em 46px 1fr auto;align-items:center;gap:11px;
+  background:var(--panel);border:1.5px solid var(--line);border-radius:12px;
+  padding:8px 14px 8px 10px;text-align:left;width:100%;
+}
+.raterow.top{border-color:var(--accent)}
+.raterow img{width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--chip)}
+.raterow .rnum{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;color:var(--sub);text-align:center}
+.raterow.top .rnum{color:var(--accent)}
+.raterow .rname{font-weight:900;line-height:1.25;display:block}
+.raterow .rsub{color:var(--sub);font-size:.74rem;font-weight:700;display:block;margin-top:1px}
+.ratebar{display:block;height:7px;background:var(--chip);border-radius:99px;margin-top:6px;overflow:hidden}
+.ratebar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffc94d);border-radius:99px}
+.ratenums{text-align:right;line-height:1.3}
+.ratenums .pick{font-family:Archivo,sans-serif;font-weight:800;font-size:1.3rem;color:var(--accent)}
+.ratenums .pick small{font-size:.72rem;font-family:inherit;font-weight:900;color:var(--sub);margin-right:4px}
+.ratenums .winban{font-size:.76rem;font-weight:700;color:var(--sub);white-space:nowrap}
+.ratenums .winban b{color:var(--ink);font-family:Archivo,sans-serif}
+@media (max-width:560px){
+  .raterow{grid-template-columns:1.7em 42px 1fr auto;gap:8px;padding:8px 11px 8px 8px}
+  .raterow img{width:42px;height:42px}
+  .ratenums .pick{font-size:1.12rem}
+}
+
+footer{margin-top:34px;color:var(--sub);font-size:.78rem;line-height:1.75;font-weight:500}
+footer a{color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){
+  .card,.mapbtn,.roles button,.modes button{transition:border-color .15s,background .15s}
+  .sheet{animation:up .22s ease-out}
+  @keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta"><span class="season">シーズン6「影の行方」対応</span><span>2026年12月19日更新</span><span>マップ特性 × 環境ティアで判定</span></p>
+
+  <div class="tabs" role="tablist" aria-label="表示切り替え">
+    <button role="tab" id="tabRecommend" aria-selected="true" aria-controls="panelRecommend">おすすめ<small>RECOMMEND</small></button>
+    <button role="tab" id="tabUsage" aria-selected="false" aria-controls="panelUsage">使用率<small>PICK RATE</small></button>
+  </div>
+
+  <div id="panelRecommend" role="tabpanel" aria-labelledby="tabRecommend">
+  <h2 class="step"><span class="num">1</span>マップを選ぶ</h2>
+  <div class="modes" id="modes" role="group" aria-label="ゲームモードで絞り込み"></div>
+  <div class="maps" id="maps"></div>
+  <div class="traits" id="traits" aria-live="polite"></div>
+
+  <h2 class="step" id="step2"><span class="num">2</span>ロールを選ぶ</h2>
+  <div class="roles" id="roles" role="group" aria-label="ロール選択">
+    <button data-role="tank" aria-pressed="false">タンク<small>TANK</small></button>
+    <button data-role="dps" aria-pressed="true">ダメージ<small>DAMAGE</small></button>
+    <button data-role="support" aria-pressed="false">サポート<small>SUPPORT</small></button>
+  </div>
+
+  <div class="maphero" id="maphero"></div>
+
+  <div class="result-head">
+    <span class="where" id="where"></span>
+    <span class="note">キャラをタップするとパークが見れる</span>
+  </div>
+  <div class="cards" id="cards"></div>
+  <button class="morebtn" id="morebtn" aria-expanded="false"></button>
+  <div class="restlist" id="restlist" hidden></div>
+  </div>
+
+  <div id="panelUsage" role="tabpanel" aria-labelledby="tabUsage" hidden>
+    <h2 class="step"><span class="num">1</span>ロールを選ぶ</h2>
+    <div class="roles" id="usageRoles" role="group" aria-label="使用率のロール選択">
+      <button data-urole="tank" aria-pressed="false">タンク<small>TANK</small></button>
+      <button data-urole="dps" aria-pressed="true">ダメージ<small>DAMAGE</small></button>
+      <button data-urole="support" aria-pressed="false">サポート<small>SUPPORT</small></button>
+    </div>
+
+    <h2 class="step"><span class="num">2</span>マップで絞り込む</h2>
+    <select class="mapselect" id="usageMap" aria-label="使用率のマップ絞り込み"></select>
+
+    <div class="usagehero" id="usageHero"></div>
+
+    <div class="result-head">
+      <span class="where" id="usageWhere"></span>
+      <span class="note">使用率（ピック率）の高い順・キャラをタップするとパークが見れる</span>
+    </div>
+    <div class="ratelist" id="ratelist"></div>
+
+    <div class="usage-note">
+      <p style="margin:0"><b>出典：</b><a href="https://overwatch.blizzard.com/ja-jp/rates/?input=PC&amp;map=all-maps&amp;region=Asia&amp;role=tank&amp;rq=1&amp;tier=All" target="_blank" rel="noopener">Blizzard公式「ヒーロー統計」</a>（2026年12月19日取得）</p>
+      <p style="margin:6px 0 0"><b>集計条件：</b>PC（マウス＆キーボード）／アジア地域／ライバル・プレイ（ロールキュー）／全ティア。公式ページの仕様で、最新パッチ導入時点以降のデータ（更新まで最大1日）。使用率は公式のピック率（プレイ時間ベース）で、勝率・BAN率も同じ条件の実データです。マップを選ぶと、そのマップだけの集計に切り替わります。</p>
+    </div>
+  </div>
+
+  <section class="feedback" aria-label="間違い・要望の報告">
+    <div class="fb-text">
+      <p class="fb-title">「ここが違う」と思ったら教えて</p>
+      <p class="fb-sub">おすすめ順位やパーク・名前の間違い、こんな機能がほしい、などの指摘・要望を受け付けています。</p>
+    </div>
+    <a class="fb-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScWQ1ArUWZEXDiJrysMYwJGNfvqSXHEC4H36ur5u_OBCNWncg/viewform" target="_blank" rel="noopener">間違い・要望を送る ↗</a>
+  </section>
+
+  <footer>
+    <p>おすすめは「マップの特性（射線の長さ・高台・狭さ・高低差・裏取りやすさ）とキャラの相性」に、今シーズンの環境ティア（Blizzard公式統計ベース、グランドマスター帯の勝率）を重ねた目安。味方の構成や相手のピック次第で最適解は変わるので、最終判断は試合の流れで。</p>
+    <p>パーク名・マイナー／メジャーの区分・左右・効果は、公式日本語ヒーローページと2026年12月8日のシーズン6パッチ（5v5）で照合済み。「人気度」はパーク投票サイト
+    <a href="https://owperks.com/en" target="_blank" rel="noopener">owperks.com</a> のコミュニティ投票割合（2026年12月19日確認）で、おすすめ表示はその多数派（同率は「互角」）。ティアは
+    <a href="https://esports.gg/news/overwatch/overwatch-hero-tier-list/" target="_blank" rel="noopener">esports.gg のシーズン6ティアリスト</a>（2026年12月中旬）に基づく。使用率タブのピック率・勝率・BAN率はBlizzard公式「ヒーロー統計」（PC／アジア／ライバル・プレイ ロールキュー／全ティア、2026年12月19日取得）のマップ別実データ。マップ・キャラ画像の権利はBlizzard Entertainmentに帰属します。</p>
+  </footer>
+</div>
+
+<div class="sheet-back" id="sheetBack" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+"use strict";
+/* マップ特性: [射線の長さ, 高台の重要さ, 狭さ・チョーク, 開けた場所, 高低差, 裏取りやすさ] 各0〜3 */
+var MODES = [
+  ["all","すべて"],["control","コントロール"],["escort","エスコート"],
+  ["hybrid","ハイブリッド"],["push","プッシュ"],["flashpoint","フラッシュポイント"]
+];
+var MODE_JP = {control:"コントロール",escort:"エスコート",hybrid:"ハイブリッド",push:"プッシュ",flashpoint:"フラッシュポイント"};
+var MAPS = [
+  // コントロール
+  {n:"ANTARCTIC PENINSULA",id:"antarctic-peninsula",m:"control",t:[1,1,2,1,1,2],bonus:{"mei":2,"reinhardt":1.5}},
+  {n:"BUSAN",id:"busan",m:"control",t:[2,2,1,2,2,2],bonus:{"d-va":2,"winston":1}},
+  {n:"ILIOS",id:"ilios",m:"control",t:[2,1,1,2,1,2],bonus:{"lucio":2,"roadhog":2,"pharah":1.5}},
+  {n:"LIJIANG TOWER",id:"lijiang-tower",m:"control",t:[1,1,3,0,1,2],bonus:{"reinhardt":2,"mei":2,"symmetra":2}},
+  {n:"NEPAL",id:"nepal",m:"control",t:[1,2,2,1,2,2],bonus:{"roadhog":1.5,"lucio":1.5}},
+  {n:"OASIS",id:"oasis",m:"control",t:[2,2,1,2,2,2],bonus:{"pharah":2,"mercy":1.5}},
+  {n:"SAMOA",id:"samoa",m:"control",t:[1,1,2,1,1,2],bonus:{"mauga":2,"roadhog":1.5}},
+  // エスコート
+  {n:"CIRCUIT ROYAL",id:"circuit-royal",m:"escort",t:[3,2,1,2,2,1],bonus:{"sigma":2.5,"widowmaker":2.5,"ashe":1.5}},
+  {n:"DORADO",id:"dorado",m:"escort",t:[2,3,1,1,3,2],bonus:{"winston":1.5,"ana":1.5}},
+  {n:"WATCHPOINT: GRÍMSVÖTN",id:"watchpoint-grimsvotn",m:"escort",t:[2,2,2,1,2,1],bonus:{"reaper":1.5,"mei":1},nw:1},
+  {n:"HAVANA",id:"havana",m:"escort",t:[3,2,1,2,1,1],bonus:{"widowmaker":3,"sigma":2,"ashe":1.5}},
+  {n:"JUNKERTOWN",id:"junkertown",m:"escort",t:[3,2,1,3,1,1],bonus:{"widowmaker":2,"bastion":2,"ashe":1.5}},
+  {n:"RIALTO",id:"rialto",m:"escort",t:[2,2,2,1,2,2],bonus:{"sigma":1.5,"hanzo":1.5}},
+  {n:"ROUTE 66",id:"route-66",m:"escort",t:[3,2,1,2,2,1],bonus:{"ashe":2,"widowmaker":1.5,"cassidy":1.5}},
+  {n:"SHAMBALI MONASTERY",id:"shambali-monastery",m:"escort",t:[2,2,2,1,2,1],bonus:{"sigma":1.5,"zenyatta":1.5}},
+  {n:"WATCHPOINT: GIBRALTAR",id:"watchpoint-gibraltar",m:"escort",t:[2,3,1,2,3,2],bonus:{"winston":1.5,"ana":2,"widowmaker":1.5}},
+  // ハイブリッド
+  {n:"BLIZZARD WORLD",id:"blizzard-world",m:"hybrid",t:[2,2,2,1,2,2],bonus:{"sigma":1,"ashe":1}},
+  {n:"EICHENWALDE",id:"eichenwalde",m:"hybrid",t:[1,2,3,0,2,2],bonus:{"reinhardt":2,"bastion":1.5,"junkrat":1.5}},
+  {n:"HOLLYWOOD",id:"hollywood",m:"hybrid",t:[2,2,2,1,2,2],bonus:{"ashe":1,"cassidy":1}},
+  {n:"KING'S ROW",id:"kings-row",m:"hybrid",t:[1,1,3,0,1,2],bonus:{"reinhardt":2.5,"mei":2,"brigitte":1.5,"zarya":1.5}},
+  {n:"MIDTOWN",id:"midtown",m:"hybrid",t:[2,2,2,1,2,2],bonus:{"sigma":1.5,"ashe":1}},
+  {n:"NEON JUNCTION",id:"neon-junction",m:"hybrid",t:[2,2,2,1,2,2],bonus:{"kiriko":1.5,"genji":1.5},nw:1},
+  {n:"NUMBANI",id:"numbani",m:"hybrid",t:[2,3,1,2,3,2],bonus:{"winston":1,"ana":1.5}},
+  {n:"PARAISO",id:"paraiso",m:"hybrid",t:[2,3,1,1,3,2],bonus:{"lucio":1.5,"winston":1}},
+  // プッシュ
+  {n:"COLOSSEO",id:"colosseo",m:"push",t:[2,2,2,1,2,2],bonus:{"lucio":1.5,"mei":1.5}},
+  {n:"ESPERANCA",id:"esperanca",m:"push",t:[2,2,2,1,2,2],bonus:{"lucio":1.5,"mei":1}},
+  {n:"NEW QUEEN STREET",id:"new-queen-street",m:"push",t:[2,1,2,2,1,2],bonus:{"lucio":1.5,"junker-queen":1.5}},
+  {n:"RUNASAPI",id:"runasapi",m:"push",t:[1,2,2,1,2,3],bonus:{"lucio":1.5,"wrecking-ball":1.5}},
+  // フラッシュポイント
+  {n:"AATLIS",id:"aatlis",m:"flashpoint",t:[2,2,2,2,2,2],bonus:{"lucio":1.5,"juno":1}},
+  {n:"NEW JUNK CITY",id:"new-junk-city",m:"flashpoint",t:[1,1,3,1,1,3],bonus:{"lucio":2,"junker-queen":1.5,"mei":1.5}},
+  {n:"SURAVASA",id:"suravasa",m:"flashpoint",t:[2,2,2,2,2,3],bonus:{"lucio":2,"wrecking-ball":1.5}}
+];
+var TRAIT_JP = ["射線","高台","狭さ","開けた場所","高低差","裏取り"];
+var TRAIT_LV = ["ほぼなし","控えめ","強め","かなり強い"];
+var REASON = [
+  "長い射線で一方的に火力を通しやすい",
+  "高台の取り合いが勝敗を分けるマップ",
+  "狭い場所・チョークでの乱戦が得意",
+  "開けた場所でも距離を保って戦える",
+  "高低差を活かして自由に動ける",
+  "裏取り・横取りのルートが豊富"
+];
+/* ヒーロー: fit=[射線,高台,狭さ,開けた場所,高低差,裏取り] への適性 -2〜3
+   perk=[日本語名,英語名,効果,人気度%,向いてる状況]
+   minor/major はどちらもゲーム内パーク選択画面の [左, 右] の順 */
+var HEROES = [
+/* ===== タンク ===== */
+{id:"junker-queen",n:"ジャンカー・クイーン",r:"tank",t:"S",a:"ラッシュ",fit:[0,0,3,1,0,1],
+ note:"今シーズン最強格のタンク。傷口の継続ダメージと自己回復で近距離の殴り合いに圧倒的に強く、狭いマップほど止まらない。",
+ minor:[["ランペイジ・チャージ","Rampant Charge","ランペイジ発動時に妨害無効になり、全クールダウンが6秒短縮される",82,"ウルトを確実に通したい時・CCが多い相手"],
+        ["バトル・シャウト","Battle Shout","コマンディング・シャウトで散弾銃が即リロード、味方のリロード速度+50%",18,"味方と一緒に一気に押し込む構成の時"]],
+ major:[["ハリケーン・ブレード","Willy-Willy","引き戻したギザギザブレードの半径+100%、衝撃ダメージ+30",29,"敵が固まって動く相手・ポイント防衛"],
+        ["戦士の充足","Savage Satiation","カーネイジの衝撃ダメージに100%のライフスティールが付く",71,"基本はこっち。殴り合いの継戦力が段違い"]]},
+{id:"winston",n:"ウィンストン",r:"tank",t:"S",a:"ダイブ",fit:[-1,2,0,0,3,1],
+ note:"高台へのジャンプで後衛を荒らすダイブの要。高低差のあるマップでは敵サポートが常にウィンストン対応を強いられる。",
+ minor:[["エレクトリック・チャージ","Electric Charge","テスラ・キャノンで当てた敵1体ごとに移動速度+7%（最大30%）",68,"複数人に当てながら追い回す基本形"],
+        ["ヘビー・ランディング","Heavy Landing","プライマル・レイジ中のジャンプ着地ダメージと範囲が最大+75%",32,"ウルトで暴れる時間が長い試合"]],
+ major:[["チェイン・ライトニング","Chain Lightning","フルチャージの遠距離攻撃が最大2体まで連鎖する",25,"敵が固まる・ポーク寄りで近づけない時"],
+        ["回復バリア","Revitalizing Barrier","バリア内の味方（自分を含む）を毎秒30回復する",75,"基本はこっち。飛び込んだ味方ごと守れる"]]},
+{id:"zarya",n:"ザリア",r:"tank",t:"A",a:"ラッシュ",fit:[0,0,3,0,0,0],
+ note:"バリアでエネルギーを溜めて高火力ビームで溶かす。狭い入口で味方と固まって進むラッシュ構成の中心になれる。",
+ minor:[["ジャンプ・アップ","Jump-Ups","サブ攻撃の自分へのノックバック+75%で高く跳べる",29,"高台へ上がる手段が欲しいマップ"],
+        ["スポッター","Spotter","味方バリアで対象の自然回復が始まり、移動速度+15%",71,"味方を前に出させたい基本形"]],
+ major:[["エクストラ・エネルギー","Extra Oomph","バリア展開中、ビームのダメージでエネルギーが溜まる",85,"基本はこっち。高エネルギー維持が楽になる"],
+        ["エネルギー・ランス","Energy Lance","ビームが敵を貫通するようになる",15,"敵が一列に固まるチョーク戦"]]},
+{id:"domina",n:"ドミナ",r:"tank",t:"B",a:"ポーク",fit:[3,1,2,2,-1,-1],
+ note:"分割バリアで射線を切りながら中距離ビームで削るポーク型タンク。移動手段がないので高低差と裏取りには弱い。",
+ minor:[["効率的デザイン","Efficient Design","バリア・アレイ後にシールド50回復＋自然回復が発動",25,"バリアを回して粘りたい時"],
+        ["マグナム・ブースター","Extended Power","フォトン・マグナムの射程+20%",75,"基本はこっち。射線の長いマップで特に強い"]],
+ major:[["ディスラプティブ・デトネーション","Disruptive Detonation","クリスタル・チャージの爆発で敵を30%スロウ（2秒）",29,"突っ込んでくるラッシュを止めたい時"],
+        ["バリア移動","Corporate Retreat","展開中のバリアを1回だけ別の場所へ移動できる",71,"基本はこっち。射線の切り直しが強い"]]},
+{id:"reinhardt",n:"ラインハルト",r:"tank",t:"B",a:"ラッシュ",fit:[-1,0,3,0,-1,0],
+ note:"盾を構えて正面から押し込む王道ラッシュタンク。狭いチョークと角が多いマップでは今も最前線の壁になれる。",
+ minor:[["クルセイダーの焔","Crusader's Fire","スタンさせるとファイア・ストライクが1回分戻る（最大3回分）",24,"シャターやチャージがよく当たる試合"],
+        ["クルセイダーの覚悟","Crusader's Resolve","バリア展開中、自然回復の開始が75%早くなる",76,"盾を張りながら粘る基本形"]],
+ major:[["シールド・スラム","Shield Slam","バリア展開中にメイン攻撃で敵を殴って吹き飛ばせる",65,"基本はこっち。盾を持ったまま圧をかけられる"],
+        ["燃え上がる憤怒","Ignited Fury","ファイア・ストライクを当てた敵1体ごとに攻撃速度+25%（2秒）",35,"敵が固まってハンマーが振り放題の時"]]},
+{id:"d-mon",n:"D.Mon",r:"tank",t:"B",a:"ラッシュ",fit:[1,0,3,1,-1,0],
+ note:"正面バリアと近接セイバーで陣地を守る重装タンク。チョークを塞ぐ力は高いが、上下の動きには付き合えない。",
+ minor:[["野獣","Beast Within","プラズマ・セイバーを当てるとパワー・バリアが40回復",73,"基本はこっち。殴りながら盾を維持できる"],
+        ["モビリティ強化","MEKA Mobility","バリア保持中の推進燃料コスト-30%",27,"移動しながら盾を張り続けたい時"]],
+ major:[["オーバーストライク","Overstrike","サージング・ストライクに125%のライフスティール",75,"基本はこっち。突進の継戦力が跳ね上がる"],
+        ["ヘビー・フュージョン","Focused Fusion","フュージョン・リピーターが拡散なしの高威力・低連射になる",25,"中距離の撃ち合いが多いマップ"]]},
+{id:"doomfist",n:"ドゥームフィスト",r:"tank",t:"C",a:"ダイブ",fit:[-1,1,2,-1,2,3],
+ note:"機動力で飛び込んで後衛をワンコンボで落とすダイブタンク。裏取りルートと高低差が多いマップほど真価を発揮する。",
+ minor:[["ワン・ツー","One-Two","ロケット・パンチで壁に当てるとリロード＋弾薬+2",45,"パンチ起点のコンボを回す時"],
+        ["適者生存","Survival of the Fittest","キルで追加体力25、追加体力の上限+50",55,"基本はこっち。飛び込んだ後の生存率が上がる"]],
+ major:[["アフターショック","Aftershock","サイズミック・スラムで敵を40%スロウ（2秒）",13,"味方と合わせて固めた敵を落とす時"],
+        ["パワー・マトリックス","Power Matrix","パワー・ブロックの最初の0.8秒、飛び道具を吸収する",87,"基本はこっち。CCや弾幕を無効化できる"]]},
+{id:"d-va",n:"D.Va",r:"tank",t:"C",a:"ダイブ",fit:[0,3,0,1,3,1],
+ note:"ブースターで高台を取り、ディフェンス・マトリックスで味方を守る万能ダイブタンク。上下の動きが多いマップ向き。",
+ minor:[["バニー・パワー","Bunny Power","脱出時に追加体力75、メック召喚のダメージ範囲+50%",13,"メックを落とされやすい・呼び出しキル狙い"],
+        ["延長ブースター","Extended Boosters","ブースター命中でダメージ+40%、持続+0.4秒",87,"基本はこっち。追いかけ回す力が上がる"]],
+ major:[["シールド・システム","Shield System","体力100をシールド化。マトリックスで吸収した25%分シールド回復",68,"基本はこっち。継戦力が安定する"],
+        ["フュージョン・エイム","Precision Fusion","リロードキーで3秒間、拡散-75%の精密射撃になる",32,"中距離の撃ち合い・飛んでる敵を落とす時"]]},
+{id:"mauga",n:"マウガ",r:"tank",t:"C",a:"ラッシュ",fit:[1,0,2,2,0,0],
+ note:"二丁のチェーンガンで正面火力と自己回復を両立する殴り合いタンク。開けた場所での正面戦に強い。",
+ minor:[["キネティック・バンドリア","Kinetic Bandolier","オーバーランの最初の1秒で弾薬を最大150リロード",18,"リロードの隙を突かれやすい時"],
+        ["灼熱のサモア魂","Pyromaniac","敵を炎上させると追加体力50を得る",82,"基本はこっち。撃ち続けるほど硬くなる"]],
+ major:[["炎のタックル","Firewalker","オーバーランで当たった敵を炎上させる",75,"基本はこっち。突進からそのまま火力が伸びる"],
+        ["みなぎる血","Combat Fuel","クリティカル1回ごとに4ずつ蓄積し、次のカーディアック・オーバードライブで自分に追加体力（最大150）",25,"ヘッドショットが安定して当たる時"]]},
+{id:"orisa",n:"オリーサ",r:"tank",t:"C",a:"ポーク",fit:[2,1,2,2,0,0],
+ note:"フォーティファイでCCを無効化しながら中距離で撃ち続ける不沈タンク。正面の押し合いとチョーク防衛が得意。",
+ minor:[["ディフェンス・プロトコル","Defense Protocol","テラ・サージのチャージ中、毎秒100回復",25,"ウルトを最後まで溜め切りたい時"],
+        ["移動要塞","Mobile Fortification","フォーティファイ中に速度低下なし・熱が発生しない",75,"基本はこっち。撃ちながら前に出られる"]],
+ major:[["ヘビー・ジャベリン","Heavy Javelin","エネルギー・ジャベリンのノックバック+25%、壁当てダメージ+15",81,"基本はこっち。落下キルと壁ドンが狙える"],
+        ["プロテクティブ・バリア","Protective Barrier","ジャベリン・スピンの代わりにバリアを発射する",19,"味方ごと射線を切りたいポーク戦"]]},
+{id:"ramattra",n:"ラマットラ",r:"tank",t:"D",a:"ラッシュ",fit:[1,0,3,1,0,0],
+ note:"ネメシス・フォームで殴り合う近距離タンク。狭い場所で敵と固まって戦うほど強く、開けた射線では削られやすい。",
+ minor:[["無慈悲たる覚悟","Relentless Form","ネメシス・フォーム中のキルで持続+2秒（アナイアレーション中は+1秒）",26,"殴り合いでキルが取れている試合"],
+        ["ロング・バリア","Prolonged Barrier","ヴォイド・バリアの持続とサイズ+25%",74,"射線を切って味方を守る基本形"]],
+ major:[["ヴォイド・サージ","Void Surge","撃ち続けると定期的に追加の弾を6発バースト発射",76,"基本はこっち。中距離火力が底上げされる"],
+        ["ナノ・リペア","Nanite Repair","貪欲な渦の中にいると毎秒100回復",24,"ポイント上で粘り続ける防衛戦"]]},
+{id:"roadhog",n:"ロードホッグ",r:"tank",t:"D",a:"ピック",fit:[0,0,3,0,0,2],
+ note:"チェイン・フックで1人引きずり込んで落とすピック型タンク。角と狭い通路が多いマップほどフックが刺さる。",
+ minor:[["スクラップ・フック","Scrap Hook","フック命中で弾薬4発リロード",44,"フック後の追撃を安定させたい時"],
+        ["こっちだ、子ブタちゃん","Here, Piggy Piggy","ホール・ホッグ中、フックのクールダウン-80%",56,"ウルト中にフックで捕まえ直したい時"]],
+ major:[["シェア・ザ・ブリーザー","Hogdrogen Exposure","回復ガスが近くの味方も50%分回復する",68,"基本はこっち。味方と固まる構成で強い"],
+        ["有毒排気ガス","Toxic Exhaust","トラッシュ・コンパクター中、正面の敵を30%スロウ＋毎秒20の継続ダメージ",32,"狭い場所で敵を押し留める時"]]},
+{id:"sigma",n:"シグマ",r:"tank",t:"D",a:"ポーク",fit:[3,2,2,2,1,-1],
+ note:"浮遊バリアと吸収で射線を管理するポークタンク。長い射線と高台のあるマップで真価を発揮し、裏取りには弱い。",
+ minor:[["運動量変換","Kinetic Cycle","キネティック・グラスプで吸収すると岩のクールダウン短縮",15,"岩を回して突進を止めたい時"],
+        ["ハイパー・リジェネーション","Hyper Regeneration","ハイパースフィアのダメージ30%分、バリアが回復",85,"基本はこっち。撃つほど盾が持つ"]],
+ major:[["ハイパー・ストライク","Hyper Strike","直撃5回ごとに次の近接攻撃で敵を浮かせて吹き飛ばす",31,"近づいてくる敵をいなしたい時"],
+        ["レヴィテーション","Levitation","ジャンプ長押しで短時間浮上できる",69,"基本はこっち。高台への移動と射線取りが楽になる"]]},
+{id:"hazard",n:"ハザード",r:"tank",t:"D",a:"ダイブ",fit:[-1,1,3,-1,2,2],
+ note:"壁登りとリープで飛び込む近距離ダイブタンク。狭い部屋と高低差のあるマップで暴れ、長い射線では近づけない。",
+ minor:[["再結合","Reconstitution","ジャギー・ウォール命中でスパイク・ガードのボーナスエネルギー+25%",9,"壁を当てて守りを回す時"],
+        ["アナーキスト・レイジ","Anarchic Zeal","スパイク・ガードの棘に40%のライフスティール",91,"基本はこっち。囲まれても回復しながら戦える"]],
+ major:[["ディープ・リープ","Deep Leap","バイオレント・リープの射程+20%",80,"基本はこっち。後衛まで届くようになる"],
+        ["棘爆弾","Explosive Impalements","ボーン・スティングで印を付け、近接かリープで起爆して30ダメージ",20,"コンボで確実に落とし切りたい時"]]},
+{id:"wrecking-ball",n:"レッキング・ボール",r:"tank",t:"D",a:"ダイブ",fit:[-1,1,1,0,3,3],
+ note:"高速で転がって陣形を崩す攪乱タンク。裏取りと高低差を活かせるマップで敵の注意を引っ張り続けられる。",
+ minor:[["底なしの頬袋","Pack Rat","ライフ・パックの回復量+100",56,"基本はこっち。単独行動の継戦力が上がる"],
+        ["マルチ・ボール","Multi-Ball","マインフィールド後5秒以内に再入力すると地雷を7個追加展開",44,"ウルトでエリアを完全に封鎖したい時"]],
+ major:[["ハング・タイム","Hang Time","パイルドライバーの滞空時間が伸び、空中制御可能。ダメージは最大+50%",60,"基本はこっち。着地の精度と威力が上がる"],
+        ["スチームローラー","Steamroller","転がり衝突の対タンクダメージ+125%",40,"相手タンクを押しのけて崩したい時"]]},
+/* ===== ダメージ ===== */
+{id:"soldier-76",n:"ソルジャー76",r:"dps",t:"S",a:"ポーク",fit:[2,1,0,1,1,1],
+ note:"安定した中〜遠距離火力と自己回復で、射線の通るマップならどこでも腐らない今シーズンの万能DPS。",
+ minor:[["ヘリックス・ブースト","Helix Propulsion","ヘリックス・ロケットの弾速+50%",81,"基本はこっち。当てやすさが段違い"],
+        ["戦術的掃射","Tactical Salvo","タクティカル・バイザー中、ヘリックスのクールダウン-80%。射撃を止めずに発射できる",19,"ウルトで一気に薙ぎ払いたい時"]],
+ major:[["フル・ストライド","Full Stride","スプリント中、1.5秒かけて移動速度ボーナスが+20%まで上がる",19,"裏取り・位置取りを速くしたい時"],
+        ["スティム・パック","Stim Pack","バイオティック・フィールドが毎秒30回復＋攻撃速度+20%（5秒）に変化",81,"基本はこっち。撃ち合いの火力が跳ねる"]]},
+{id:"shion",n:"シオン",r:"dps",t:"S",a:"ダイブ",fit:[-1,0,2,0,0,3],
+ note:"二丁拳銃の近距離火力で裏から一気に落とすガラスキャノン。横取りルートと遮蔽の多いマップで刺さる。",
+ minor:[["生存本能","Survival Instinct","回避で得る追加体力の持続+1秒",10,"落とし切る前に倒されやすい時"],
+        ["極刑","X Machina","ライフが半分未満の敵への罰のダメージ+20%",90,"基本はこっち。仕留め性能が上がる"]],
+ major:[["燃料チャージ","Refuel","凶走で即時50回復＋発動中毎秒20回復",29,"バイクで突っ込む立ち回りの時"],
+        ["死の怨念","Faces of Death","ダメージの他サブロールのパッシブを全て得る",71,"基本はこっち。汎用性が大きく上がる"]]},
+{id:"torbjorn",n:"トールビョーン",r:"dps",t:"A",a:"エリア防衛",fit:[2,1,3,1,0,0],
+ note:"タレットでエリアを封鎖する防衛の要。狭い入口と角が多いマップではタレットの置き場所に困らない。",
+ minor:[["ハンマー・タイム","Hammer Time","フォージ・ハンマー装備時の移動速度+15%",42,"修理と位置直しを速くしたい時"],
+        ["マグマ・ヒート","Pre-Heated","モルテン・コア発動時にオーバーロードも発動",58,"基本はこっち。ウルト中の生存率が上がる"]],
+ major:[["アンカー・ボルト","Anchor Bolts","タレットの投擲距離+25%、壁や天井にも設置可能",74,"基本はこっち。意表を突く設置ができる"],
+        ["タレット・オーバーロード","Overloaded Turret","オーバーロードでタレットが5秒間強化される",26,"タレットを中心に固めて守る時"]]},
+{id:"ashe",n:"アッシュ",r:"dps",t:"A",a:"ポーク",fit:[3,2,-1,1,0,0],
+ note:"スコープ射撃とダイナマイトで中〜遠距離を支配するヒットスキャン。高台と長い射線のあるマップ向き。",
+ minor:[["遠隔起爆","Remote Detonator","ダイナマイトを再入力で0.5秒後に起爆できる",89,"基本はこっち。起爆タイミングを自分で決められる"],
+        ["ダブルバレル","Double-Barreled","コーチ・ガンで敵をノックバックした後、2秒以内にもう一度使える",11,"ダイブに飛び込まれやすいマップ"]],
+ major:[["毒蛇の一撃","Viper's Sting","スコープ射撃を同じ敵に2連続で当てると追加25ダメージ",79,"基本はこっち。エイムが安定するほど強い"],
+        ["エア・バースト","Airburst","空中起爆の半径+40%、投げると弾薬6発回復",21,"敵が固まるチョーク戦"]]},
+{id:"junkrat",n:"ジャンクラット",r:"dps",t:"A",a:"エリア防衛",fit:[0,1,3,-1,1,1],
+ note:"跳ねるグレネードで狭い通路と部屋を制圧する。チョークが多いマップでは見えない場所から一方的に削れる。",
+ minor:[["ニトロ・ブースト","Nitro Boost","RIPタイヤ中に加速可能（ダメージ-50%）",54,"タイヤを確実に届かせたい時"],
+        ["ボン・ボヤージュ！","Bomb Voyage","コンカッション・マインで跳んだ後、攻撃速度+35%（3秒）",46,"跳び回って近距離で暴れる時"]],
+ major:[["地雷再利用","Mine Recycling","マインでキルするとチャージが1回復",11,"マインのキルが安定する時"],
+        ["フラグ・キャノン","Frag Cannon","グレネードの弾速+25%",89,"基本はこっち。中距離でも当てやすくなる"]]},
+{id:"tracer",n:"トレーサー",r:"dps",t:"A",a:"ダイブ",fit:[0,1,2,0,1,3],
+ note:"ブリンクとリコールで裏取りを繰り返すダイブDPSの代名詞。横道と遮蔽が多いマップほど捕まらない。",
+ minor:[["ファスト・リジェネレーション","Temporal Regen","自然回復の開始が100%早くなる",48,"回復パックに頼らず回りたい時"],
+        ["キネティック・リロード","Kinetic Reload","近接攻撃命中で弾薬12発リロード",52,"基本はこっち。近距離の火力維持に効く"]],
+ major:[["ブリンク・パック","Blink Packs","回復パックでブリンクが1回分回復",17,"パックを回るルートが取りやすいマップ"],
+        ["エンタングルメント","Quantum Entanglement","リコールで追加体力50＋減衰する弾薬20発",83,"基本はこっち。戻った直後も戦い続けられる"]]},
+{id:"hudson",n:"ハドソン",r:"dps",t:"A",a:"ダイブ",fit:[-1,1,2,-1,2,3],
+ note:"シーズン6の新ヒーロー。グラップルで飛び回り近距離で殴るダイブ型で、高低差と裏取りルートのあるマップ向き。",
+ minor:[["ストーム・プロテクション","Storm Protection","ウェザープルーフの持続+1秒",76,"基本はこっち。正面の撃ち合いに強くなる"],
+        ["ワイヤタップ","Wiretap","回復パックの回復+30、取った敵が見えるようになる",24,"パック管理で裏取りを潰したい時"]],
+ major:[["スタティック・リチャージ","Static Recharge","ライフ100をシールド化。ラフハウス命中で2秒かけてシールド75回復",60,"基本はこっち。突進の継戦力が上がる"],
+        ["ノックアウト","Knockout","キルでラフハウスのクールダウンがリセット",40,"連続キルを狙える乱戦マップ"]]},
+{id:"symmetra",n:"シンメトラ",r:"dps",t:"B",a:"ラッシュ",fit:[0,1,3,0,1,2],
+ note:"テレポーターで味方全員を運び、タレットで狭所を封鎖する。チョークの突破と防衛の両方で刺さるマップがある。",
+ minor:[["セントリー増強","Sentry Capacity","セントリー・タレットのチャージ+1",20,"タレットを張り巡らせたい防衛戦"],
+        ["秩序と調和","Perfect Alignment","ビームの射程+20%",80,"基本はこっち。届く距離が伸びて安定する"]],
+ major:[["ホバリング・バリア","Hovering Barrier","テレポーターの代わりに前方へ進むバリアを生成。再入力で移動が遅くなる",18,"射線を切りながら進みたい時"],
+        ["シールド・バッテリー","Shield Battery","テレポーターの半径10m以内で毎秒20シールド回復",82,"基本はこっち。テレポーター周りの継戦力が上がる"]]},
+{id:"mei",n:"メイ",r:"dps",t:"B",a:"ラッシュ",fit:[1,1,3,0,2,0],
+ note:"アイス・ウォールで敵を分断するラッシュDPS。狭い入口で1人だけ閉じ込める動きが決まるマップで強い。",
+ minor:[["スケート・リンク","Skating Rink","ブリザード内の味方が移動速度+20%＋毎秒50回復",16,"ウルトに合わせて全員で突っ込む時"],
+        ["アイシクル・ジャンプ","Glacial Propulsion","二段ジャンプで氷柱を出して跳び上がれる",84,"基本はこっち。高台への移動手段が増える"]],
+ major:[["ディープ・フリーズ","Deep Freeze","ビームを当て続けると敵が短時間凍結する",67,"基本はこっち。近距離の拘束力が上がる"],
+        ["クリオストーム","Cryo-Storm","クリオフリーズ中に周囲の敵をスロウ＋毎秒70ダメージ",33,"ポイント上で粘って時間を稼ぐ時"]]},
+{id:"echo",n:"エコー",r:"dps",t:"B",a:"ダイブ",fit:[1,3,-1,2,3,1],
+ note:"飛行で上空から奇襲するダイブDPS。開けた空と高低差のあるマップでは対空が薄い相手を一方的に狙える。",
+ minor:[["空襲シークエンス","Aerial Munitions","飛行中は弾薬が無限になる",9,"上空から撃ち続ける立ち回りの時"],
+        ["部分スキャン","Partial Scan","コピー開始時のウルトチャージ30%",91,"基本はこっち。コピーしたウルトがすぐ使える"]],
+ major:[["一斉発射","Full Salvo","スティッキー・ボムが2発追加で発射される",42,"一瞬のバーストで落とし切りたい時"],
+        ["フォーカス・ラッシュ","Focused Rush","フォーカス・ビームの射程+8m、発動中移動速度+20%",58,"基本はこっち。仕留めの射程が伸びる"]]},
+{id:"vendetta",n:"ヴェンデッタ",r:"dps",t:"B",a:"ダイブ",fit:[-2,1,3,-1,2,3],
+ note:"大剣で斬り込む近接ダイブDPS。高台から降って狭い部屋で暴れる展開が作れるマップ向きで、長い射線は天敵。",
+ minor:[["エクストラ・ウェーブ","Extra Edge","ブレード・ウェーブのエネルギー消費-25%",50,"遠距離の牽制を増やしたい時"],
+        ["レイジング・ストーム","Raging Storm","ワールウィンドの回転斬りが続き、広範囲に30ダメージをさらに3回与える",50,"敵の真ん中で暴れる乱戦マップ"]],
+ major:[["捕食者の牙","Siphoning Strike","縦斬りに40%のライフスティール",79,"基本はこっち。斬り合いの継戦力が上がる"],
+        ["虎狼の心","Relentless","猛狼の蓄積上限+3。蓄積ごとに攻撃速度+5%、移動速度+3%",21,"キルを重ねて雪だるま式に強くなりたい時"]]},
+{id:"freja",n:"フレイヤ",r:"dps",t:"C",a:"ポーク",fit:[3,2,-1,1,2,1],
+ note:"ダッシュと上昇気流で位置を変えながら精密射撃を当てる機動ポーク。高台と高低差のあるマップで真価を発揮する。",
+ minor:[["矢の雨","Relentless Barrage","テイク・エイム直撃で通常ボルトの弾薬5発回復",74,"基本はこっち。撃ち続けられる"],
+        ["ダッシュ・ブースト","Momentum Boost","クイック・ダッシュの距離+20%",26,"位置取りの幅を広げたい時"]],
+ major:[["エアリアル・リカバリー","Aerial Recovery","アップドラフト後、着地まで毎秒30回復",62,"基本はこっち。空中の継戦力が上がる"],
+        ["ライジング・ウィンド","Rising Winds","アップドラフトのチャージ+1",38,"上下の移動を多用するマップ"]]},
+{id:"anran",n:"アンラン",r:"dps",t:"C",a:"ダイブ",fit:[-1,0,2,-1,1,3],
+ note:"炎上させてから畳みかける近距離ダイブDPS。横道と遮蔽を使って近づけるマップで刺さり、長い射線では近づけない。",
+ minor:[["燻火","Smoulder","炎上した敵の燃焼が1.5秒長くなる",62,"基本はこっち。継続ダメージが伸びる"],
+        ["炎鎧","Heat Shield","ウルト発動時と、ウルトで炎上した敵1人ごとに50の追加ライフ",38,"ウルトで突っ込む展開が多い時"]],
+ major:[["怒火","Short Fuse","怒炎衝命中でクールダウン1秒短縮",36,"ダッシュを回して動き続けたい時"],
+        ["烈火","Hungering Blaze","熠閃舞の追撃の回復量+25",64,"基本はこっち。近距離の継戦力が上がる"]]},
+{id:"cassidy",n:"キャスディ",r:"dps",t:"C",a:"アンチダイブ",fit:[2,1,1,0,0,0],
+ note:"フラッシュバンで飛び込んできた敵を止めるアンチダイブ。中距離の射線が通る場所で味方の後衛を守れる。",
+ minor:[["バン・バン","Bang Bang","投擲距離の長い2発目のフラッシュバンを投げられる（両方ダメージ-40%）",63,"基本はこっち。ダイブ対策の回数が増える"],
+        ["タンブルウィード","Giddy Up","コンバット・ロール後に移動速度+45%（2秒かけて減衰）",37,"位置直しと追撃を速くしたい時"]],
+ major:[["ロール＆ヒール","Rollin' Round-Up","コンバット・ロールでリロードした弾1発ごとに15回復",11,"回復が薄い構成で粘りたい時"],
+        ["シルバー・バレット","Silver Bullet","サブ攻撃が貫通＋出血の弾に変化。コンバット・ロール／デッド・アイでクールダウンがリセット",89,"基本はこっち。決めの一撃が強くなる"]]},
+{id:"hanzo",n:"ハンゾー",r:"dps",t:"C",a:"ポーク",fit:[3,2,0,1,1,0],
+ note:"壁登りで高台を取り、弓の一撃で落とすポークDPS。長い射線と登れる壁のあるマップ向き。",
+ minor:[["無明長矢","Sonic Disruption","鳴響矢水が近くの回復パックを30秒ハック",73,"基本はこっち。裏取りの回復を潰せる"],
+        ["龍の怒り","Dragon Fury","通常攻撃命中後、攻撃速度+20%（1.5秒）",27,"連射で押し切りたい時"]],
+ major:[["氷結矢","Frost Arrow","Rで爆発する氷結矢を構える。命中した敵を2秒間35%スロウ",65,"基本はこっち。突進を止める手段が増える"],
+        ["矢散五裂","Scatter Arrows","電光石火が最初の跳弾で5発に分裂。分裂した矢は33%ダメージで、もう1回跳ねる",35,"狭い部屋に撃ち込むマップ"]]},
+{id:"genji",n:"ゲンジ",r:"dps",t:"C",a:"ダイブ",fit:[0,2,2,0,3,3],
+ note:"壁登りと風斬りで後衛を襲うダイブDPS。高低差と横道が多いマップほど捕まらず、龍撃剣の通りも良い。",
+ minor:[["旋風刃","Swift Cuts","近接攻撃命中で風斬りのクールダウン3秒短縮",26,"風斬りを回して動き続けたい時"],
+        ["龍の飢え","Dragon's Thirst","龍撃剣の斬撃に30%のライフスティール",74,"基本はこっち。ウルト中の生存率が上がる"]],
+ major:[["旋風剣","Blade Twisting","ライフが半分未満の敵に風斬りを当てると25の継続ダメージ追加",66,"基本はこっち。仕留め性能が上がる"],
+        ["無心","Meditation","木の葉返し中に毎秒50回復",34,"弾幕が濃くて返し続ける展開の時"]]},
+{id:"sierra",n:"シエラ",r:"dps",t:"C",a:"ポーク",fit:[3,2,-1,1,2,1],
+ note:"アンカー・ドローンへ飛んで高台を取り、追尾射撃で圧をかける機動ポーク。建物と高低差の多いマップ向き。",
+ minor:[["フル・フライト","Full Flight","アンカー・ドローンの飛行・グラップル範囲+20%",22,"遠くまで飛んで位置を取りたいマップ"],
+        ["タイト・グリップ","Tight Grip","射撃の拡散が70%速く締まり、30%遅く開く",78,"基本はこっち。撃ち続けるほど当たる"]],
+ major:[["メディドローン","Medi-Drone","アンカー・ドローンへグラップルするとライフ・パックを1個得る",10,"単独で高台に居座る時"],
+        ["ロック・イン","Locked In","トラッキング・ショット命中で攻撃速度+20%（2秒）",90,"基本はこっち。火力の伸びが大きい"]]},
+{id:"venture",n:"ベンチャー",r:"dps",t:"C",a:"ダイブ",fit:[-1,0,3,-1,1,3],
+ note:"地中を掘って近づく近距離ダイブDPS。短い通路と遮蔽が多いマップで暴れ、長い射線では近づく前に削られる。",
+ minor:[["深度掘削","Deep Burrow","地中でのドリル・ダッシュ距離+50%",32,"掘って大きく回り込みたい時"],
+        ["世紀の大発掘","Excavation Exhilaration","テクトニック・ショック中、クールダウン回復が300%速い",68,"基本はこっち。ウルト中ずっと動ける"]],
+ major:[["スマート・エクステンダー","SMART Extender","4秒間、メイン攻撃の最大射程+100%",79,"基本はこっち。中距離でも戦えるようになる"],
+        ["土の鎧","Covered In Dirt","近接ダメージで最大40のシールドを得る",21,"近距離の殴り合いが多いマップ"]]},
+{id:"sojourn",n:"ソジョーン",r:"dps",t:"C",a:"ポーク",fit:[3,1,-1,1,1,0],
+ note:"レールガンの一撃で落とす機動ポーク。スライドで高台を取り直せる、射線と高低差のあるマップ向き。",
+ minor:[["オーバーチャージ","Overcharged","オーバークロック中の最大エネルギー+50",67,"基本はこっち。ウルトの火力が伸びる"],
+        ["減速フィールド","Deceleration Field","ディスラプター・ショットが敵を25%スロウ",33,"突進を止める手段が欲しい時"]],
+ major:[["熱エネルギー変換","Friction Generators","パワー・スライドで最大75エネルギー生成",24,"レールガンの回転を上げたい時"],
+        ["デュアル・スラスター","Dual Thrusters","パワー・スライドをもう1回連続使用でき、スライド距離も伸びる（ジャンプ高低下、クールダウン+2秒）",76,"基本はこっち。位置取りの自由度が上がる"]]},
+{id:"pharah",n:"ファラ",r:"dps",t:"C",a:"ポーク",fit:[1,3,-1,2,3,1],
+ note:"空からロケットを撃ち下ろす飛行DPS。開けた空のあるマップで対空が薄ければ一方的に荒らせる。",
+ minor:[["コンカッシブ・フォース","Concussive Force","コンカッシブ・ブラストに最大30の爆発ダメージ",64,"基本はこっち。吹き飛ばし＋火力になる"],
+        ["ヘリックス・シールド","Helix Shields","体力125をシールド化。直撃でシールド回復が発動",36,"ヒットスキャンに狙われやすい時"]],
+ major:[["燃料補給","Fuel Stores","ジェット・ダッシュで燃料50%回復。最大の余剰燃料+100%",12,"空中に居続けたいマップ"],
+        ["ランチャー・ユニット","Rocket Salvo","移動アビリティ後のメイン射撃で、30ダメージの小型ロケット2発も同時発射",88,"基本はこっち。バースト火力が跳ねる"]]},
+{id:"reaper",n:"リーパー",r:"dps",t:"C",a:"ラッシュ",fit:[-1,1,3,0,1,3],
+ note:"影から現れて近距離で溶かすラッシュ／裏取りDPS。狭い部屋と角が多いマップで奇襲が決まりやすい。",
+ minor:[["霊魂奪取","Soul Reaving","倒れた敵の魂を拾って50回復",36,"乱戦でキルが取れている試合"],
+        ["銀光の死霊","Lingering Wraith","レイス・フォーム終了後に移動速度+20%（2秒）",64,"基本はこっち。離脱と追撃が速くなる"]],
+ major:[["瞬く影","Shadow Blink","シャドウ・ステップの発動とクールダウンが25%高速化（射程-25%）",64,"基本はこっち。奇襲の回転が上がる"],
+        ["トリガー・フィンガー","Trigger Finger","アビリティ使用で恐怖の引き金のクールダウンがリセット（リロードではリセットされない）",36,"近距離の火力を回し続けたい時"]]},
+{id:"emre",n:"エムレ",r:"dps",t:"D",a:"ポーク",fit:[3,1,-1,1,0,0],
+ note:"バースト射撃と吸血ピストルで戦う中距離ポーク。高台と射線のあるマップで安定して削れる。",
+ minor:[["敵性対象、抑制","Suppressive Security","オーバーライド・プロトコルのライト・ショットが敵を1.5秒間30%スロウ",39,"ウルトで敵の動きを止めたい時"],
+        ["俊敏性強化","Enhanced Agility","サイフォン・ブラスター装備中、撃っていない間の移動速度+15%",61,"基本はこっち。位置取りが速くなる"]],
+ major:[["放熱バレル","Heat Sink","サイフォン・ブラスター直撃で熱量が60%減り、持続+0.1秒",82,"基本はこっち。吸血し続けられる"],
+        ["スティッキー・フラグ","Cyber Adhesion","サイバー・フラグがくっつき、付着した敵に追加40ダメージ",18,"角の多いマップで奇襲する時"]]},
+{id:"widowmaker",n:"ウィドウメイカー",r:"dps",t:"D",a:"ポーク",fit:[3,3,-1,2,2,0],
+ note:"スナイパーの一撃で試合を決める遠距離ポーク。長い射線と高台のあるマップ専用で、狭いマップでは仕事がない。",
+ minor:[["狙撃効率向上","Scoped Efficiency","スコープ射撃の弾薬消費が5→3",76,"基本はこっち。撃てる回数が増える"],
+        ["スナイパーの本能","Sniper's Instinct","グラップル後2秒間、チャージが100%速くなる",24,"位置を変えてすぐ撃ちたい時"]],
+ major:[["シーカー・マイン","Seeker Mine","ヴェノム・マインが10m以内の敵に毒針を放ち、発動後も展開し続ける",10,"裏取り対策を置きたい時"],
+        ["蜘蛛の毒牙","Widow's Bite","スコープ射撃が125%までチャージでき、フルチャージで貫通",90,"基本はこっち。一撃の威力が上がる"]]},
+{id:"bastion",n:"バスティオン",r:"dps",t:"D",a:"ポーク",fit:[2,1,2,2,0,0],
+ note:"強襲モードの弾幕で正面を制圧する。チョークと開けた射線で盾やタンクを溶かす役回り。",
+ minor:[["スマート・ボム","Smart Bomb","A-36タクティカル・グレネードの自分へのノックバック+25%、自傷なし",27,"グレネードジャンプで高台に上がる時"],
+        ["変形リロード","Configuration Reload","形態変化でA-36タクティカル・グレネードのクールダウン4秒短縮",73,"基本はこっち。回転が上がる"]],
+ major:[["リンドホルム製爆薬","Lindholm Explosives","強襲モードが爆発弾をゆっくり撃つ形態に変化",25,"角の向こうへ撃ち込みたい時"],
+        ["自己修復","Self-Repair","キー入力で素早く自己回復できる",75,"基本はこっち。単独でも粘れる"]]},
+/* ===== サポート ===== */
+{id:"sombra",n:"ソンブラ",r:"support",t:"S",a:"ダイブ",fit:[0,1,0,0,1,3],
+ note:"サポートに転向し、ハックと回復で味方のダイブを支える今シーズンの上位サポート。裏取りルートのあるマップで暗躍できる。",
+ minor:[["ライフ・ハック","Life Hack","EMPで近くの味方全員にホットフィクスを付与",89,"基本はこっち。ウルトが攻防両用になる"],
+        ["Ctrl+Alt+Esc","CTRL ALT ESC","ライフ半分未満でトランズロケーターを使うと自己回復が始まる",11,"狙われて逃げる場面が多い時"]],
+ major:[["データ・パケット","Data Packet","ホットフィクスでライフ・パックをハックするとメインのクールダウン4秒短縮",41,"パックを回して回転を上げる時"],
+        ["サイバーセキュリティ","Cybersecurity","ライフ半分未満の味方へのサイバースペースの回復量が2倍",59,"基本はこっち。瀕死の味方を救える"]]},
+{id:"juno",n:"ジュノ",r:"support",t:"S",a:"ラッシュ",fit:[1,2,0,1,2,0],
+ note:"加速リングと滑空でチーム全体を動かすラッシュサポート。上下に動けるマップと、まとまって進む構成で真価を発揮する。",
+ minor:[["ファミリアー・バイタル","Familiar Vitals","パルサー・トーピードの味方ロックオンが35%速い",18,"味方への回復を優先したい時"],
+        ["ロックオン","Locked On","トーピードが敵に当たるごとにクールダウン1秒短縮",82,"基本はこっち。回転が上がる"]],
+ major:[["リフト・オフ","Lift Off","三段ジャンプができるようになる",60,"基本はこっち。高台への移動が自由になる"],
+        ["スピード・ブラスター","Faster Blaster","グライド・ブースト中、メディブラスターが連射になる",40,"滑空しながら撃ち続けたい時"]]},
+{id:"brigitte",n:"ブリギッテ",r:"support",t:"S",a:"ラッシュ",fit:[0,0,3,-1,-1,0],
+ note:"盾とフレイルで後衛を守りながら味方全体を回復するアンチダイブ。狭いマップとダイブ相手で鉄壁になる。",
+ minor:[["コンバット・メディック","Combat Medic","近接命中でリペア・パックのクールダウン0.75秒短縮",21,"殴り合いが続く乱戦マップ"],
+        ["士気向上","Morale Boost","ウィップ・ショットで発動したインスパイアの持続+3秒",79,"基本はこっち。回復の切れ目が減る"]],
+ major:[["奮起の一撃","Inspiring Strike","シールド・バッシュ後2秒間移動速度+25%。インスパイアの回復が即時適用",86,"基本はこっち。攻守の切り替えが速くなる"],
+        ["ウィップラッシュ","Whiplash","ウィップ・ショットで壁に当てると追加60ダメージ",14,"壁や落下ポイントの多いマップ"]]},
+{id:"zenyatta",n:"ゼニヤッタ",r:"support",t:"A",a:"ポーク",fit:[3,1,1,2,1,0],
+ note:"不和のオーブと高火力でポーク戦を制するサポート。長い射線で撃ち合えるマップ向きで、飛び込まれると脆い。",
+ minor:[["生気を司りし者","Discordant Repair","不和の敵へ与えたダメージの15%分を吸収回復",36,"撃ち合いで粘りたい時"],
+        ["沖天","Ascendance","ジャンプ長押しで最大3秒ホバーできる",64,"基本はこっち。射線取りと回避に使える"]],
+ major:[["集中破壊","Focused Destruction","サブ攻撃のチャージが20%速く、溜められる弾+1",44,"角待ちの一斉射撃を狙う時"],
+        ["二重の調和","Dual Harmony","調和のオーブを2つ付けられる（回復量は70%）",56,"基本はこっち。味方2人を同時に支えられる"]]},
+{id:"lucio",n:"ルシオ",r:"support",t:"B",a:"ラッシュ",fit:[0,1,2,0,2,1],
+ note:"速度ブーストでチームを一気に運ぶラッシュの心臓。壁の多いマップでは壁走りでどこへでも行ける。",
+ minor:[["サウンドウェーブ・ライダー","Soundwave Rider","壁走りで次のサウンドウェーブが強化（吹き飛ばし+25%・ダメージ+50%）",45,"落下キルが狙えるマップ"],
+        ["ビート・ドロップ","Beat Drop","サウンド・バリア後4秒間、アンプ・イット・アップが発動",55,"基本はこっち。ウルト後の追撃が強い"]],
+ major:[["メイク・サム・ノイズ","Noise Violation","アンプ中のクロスフェード範囲+150%",79,"基本はこっち。散らばった味方にも届く"],
+        ["アッチェレランド","Accelerando","スピードソング中に攻撃速度+15%（アンプ中は3倍）",21,"自分も火力を出したい時"]]},
+{id:"baptiste",n:"バティスト",r:"support",t:"B",a:"ポーク",fit:[2,1,0,1,1,0],
+ note:"イモータリティ・フィールドで味方を守りながら撃つポークサポート。高台と射線のあるマップで安定する。",
+ minor:[["拡張フィールド","Expanded Field","イモータリティ・フィールドの半径+30%",19,"味方が散らばるマップ"],
+        ["アサルト・バースト","Assault Burst","リジェネ・バーストで攻撃速度+20%（3秒）",81,"基本はこっち。回復しながら火力も出る"]],
+ major:[["自動回復","Automated Healing","アビリティ使用で肩のタレットが40回復の弾を最大3発、味方へ発射",64,"基本はこっち。回復の手数が増える"],
+        ["ロケット・ブーツ","Rocket Boots","エグゾブーツで跳んだ空中で水平ダッシュできる",36,"高低差の多いマップで位置を変えたい時"]]},
+{id:"kiriko",n:"キリコ",r:"support",t:"B",a:"ダイブ",fit:[0,1,1,0,2,1],
+ note:"壁登りと神出鬼没でダイブに付いていき、鈴でCCを消す万能サポート。高低差のあるマップでも味方に置いていかれない。",
+ minor:[["神速快気","Urgent Care","ライフ半分未満の味方への快気の御札の弾速+50%",24,"瀕死の味方を救う場面が多い時"],
+        ["巫女の占い","Fortune Teller","クナイ命中で前方の味方にお札2枚が飛ぶ",76,"基本はこっち。攻撃と回復を両立できる"]],
+ major:[["二の手の構え","Ready Step","神出鬼没後に攻撃・リロード速度+40%（3秒）",17,"飛んでいって一緒に落とす時"],
+        ["狐火","Foxtrot","鈴のご加護が味方の移動速度+25%（4秒）も付与",83,"基本はこっち。攻めの加速にも使える"]]},
+{id:"illari",n:"イラリー",r:"support",t:"B",a:"ポーク",fit:[3,1,0,1,0,0],
+ note:"パイロンに回復を任せて長距離射撃で削るポークサポート。射線が通り、パイロンの置き場所があるマップ向き。",
+ minor:[["急速展開","Rapid Construction","ヒーリング・パイロンの構築が300%速く、クールダウン-2秒",28,"パイロンを壊されやすい時"],
+        ["サマー・ソルスティス","Summer Solstice","キャプティブ・サン中の飛行・攻撃速度+20%、持続+3秒",72,"基本はこっち。ウルトが当てやすくなる"]],
+ major:[["ソーラー・フレア","Solar Flare","回復ビーム中にメイン攻撃で前方の味方全員を100回復",11,"味方が固まるラッシュ構成"],
+        ["サンバーン","Sunburn","アウトバーストで敵を炎上させ、3秒で追加50ダメージ",89,"基本はこっち。近づかれた時の反撃が強い"]]},
+{id:"moira",n:"モイラ",r:"support",t:"B",a:"ラッシュ",fit:[0,0,3,0,1,1],
+ note:"範囲回復と吸収で乱戦を支えるラッシュサポート。狭い部屋で味方と固まるほど回復効率が跳ね上がる。",
+ minor:[["一極集中","Destruction's Divide","コアレッセンスを回復専用／攻撃専用に切り替え可能（効果+30%）",19,"ウルトの役割をはっきりさせたい時"],
+        ["高濃度注入","Ethical Nourishment","バイオティック・オーブに触れた味方（自分を含む）は最初の30回復が即時",81,"基本はこっち。瀕死の味方に間に合う"]],
+ major:[["リバーサル","Reversal","オーブを再入力で進行方向を反転できる",24,"狭い部屋でオーブを往復させる時"],
+        ["ファントム・ステップ","Phantom Step","フェードの持続+0.5秒、ジャンプ高度+50%",76,"基本はこっち。逃げと高台移動が楽になる"]]},
+{id:"doctrine",n:"ドクトリン",r:"support",t:"B",a:"ポーク",fit:[2,1,0,1,2,0],
+ note:"中距離の杖と飛行で位置を変える機動ポークサポート。射線と高台のあるマップで、ダイブにも付いていける。",
+ minor:[["セービング・グレース","Saving Grace","ヴァイタル・ドローンを付けた時に40回復する",77,"基本はこっち。即時回復が安定する"],
+        ["ブラッド・ドレイン","Sanguine Siphon","エターナル・ステッキのダメージ50%分を自己回復",23,"撃ち合いで粘りたい時"]],
+ major:[["トランスフュージョン","Transfusion","与ダメージで強化のクールダウンが短縮される",92,"基本はこっち。強化の回転が上がる"],
+        ["生命の代償","Cost of Life","最大体力25を犠牲に、エターナル・ステッキの回復量+20%",8,"回復量を最優先する構成の時"]]},
+{id:"mizuki",n:"ミズキ",r:"support",t:"C",a:"ラッシュ",fit:[0,1,3,0,2,2],
+ note:"跳ねる刃とオーラで近距離の乱戦を支える攻撃的サポート。狭い部屋とチョークで味方と固まるほど強い。",
+ minor:[["溢れる泉","Wellspring","癒しの波動の生成量+25%",23,"オーラの回復を厚くしたい時"],
+        ["露魂","Exposed Soul","呪縛を当てた敵への自分のダメージが2秒間+30%",77,"基本はこっち。捕まえた敵を落とし切れる"]],
+ major:[["快気の共鳴","Resonant Return","快気の笠の跳ね返り+1回、跳ねるごとに回復+10",68,"基本はこっち。狭い場所で回復が回る"],
+        ["変幻出没","Quickstep","形代中、オーラ内の味方の移動速度+15%",32,"チームで一気に詰める時"]]},
+{id:"wuyang",n:"ウーヤン",r:"support",t:"C",a:"ポーク",fit:[2,1,2,1,1,0],
+ note:"曲げられる水のオーブで遮蔽の裏まで削る中距離ポークサポート。角の多いマップで一方的な圧をかけられる。",
+ minor:[["氾濫","Overflow","飛流歩で弾薬10発＋回復リソース50%回復",27,"リソース管理が苦しい時"],
+        ["均衡","Balance","オーブ命中で継続回復の効果+30%（2秒）",73,"基本はこっち。攻撃と回復が連動する"]],
+ major:[["引潮","Ebb and Flow","守衛波浪が元の位置へ戻ってくる",21,"狭い場所で波を往復させる時"],
+        ["降雨","Falling Rain","水球を3つ同時に操作できる（ダメージ-60%、強化時の爆発範囲-25%）",79,"基本はこっち。面制圧力が上がる"]]},
+{id:"lifeweaver",n:"ライフウィーバー",r:"support",t:"C",a:"ポーク",fit:[0,2,1,1,2,0],
+ note:"花びらで高台を作り、味方を引き寄せて救う守備的サポート。高低差のあるマップで味方の位置取りを書き換えられる。",
+ minor:[["癒しの花弁","Petal Protection","ペタル・プラットフォーム上の味方（自分を含む）が毎秒20回復",26,"花びらを陣地として使う時"],
+        ["追い風","Dashing Escape","若返りの風の距離+20%",74,"基本はこっち。逃げ性能が上がる"]],
+ major:[["活力の種","Sow the Seed","ヒーリング・ブロッサム中に近接攻撃で種を投げ、拾った味方に追加ライフと加速",13,"味方に拾ってもらえる連携がある時"],
+        ["スーパーブルーム","Superbloom","一定数の棘を2.5秒以内に同じ敵へ当てると爆発して40追加ダメージ",87,"基本はこっち。自衛の火力が上がる"]]},
+{id:"jetpack-cat",n:"ジェットパック・キャット",r:"support",t:"C",a:"ラッシュ",fit:[0,3,-1,2,3,0],
+ note:"常時飛行して味方を運ぶ空中サポート。開けた空と高台のあるマップで味方を好きな場所へ届けられる。",
+ minor:[["空中給油","Ulterior Motive","回復量の12%が燃料に変換される",95,"基本はこっち。飛び続けられる"],
+        ["運搬シールド","Transport Shielding","味方を運んでいる間、最大50のシールドを得る",5,"運搬中に狙われやすい時"]],
+ major:[["ゴロゴロゴロ","Purrfect Form","ゴロゴロの波動が1回につき3波になる",25,"味方が固まる場所で回復を厚くする時"],
+        ["ひっかき攻撃","Claws Out","6秒ごとにクイック近接が強化され、裂傷40ダメージ＋1秒間30%スロウ",75,"基本はこっち。自衛と追撃に使える"]]},
+{id:"mercy",n:"マーシー",r:"support",t:"D",a:"ポーク",fit:[0,2,-1,1,2,0],
+ note:"ダメージ増幅と蘇生で味方1人を輝かせるサポート。高台と飛行キャラのいるマップで安全に動き回れる。",
+ minor:[["エンジェリック・リザレクション","Angelic Resurrection","蘇生後に追加体力100を得る",43,"蘇生を狙われやすい時"],
+        ["天使の翼","Winged Reach","ガーディアン・エンジェルの射程+20%",57,"基本はこっち。離れた味方にも飛べる"]],
+ major:[["チェイン・ブースト","Chain Boost","ダメージ増幅+5%で、近くの味方もう1人にも繋がる",68,"基本はこっち。増幅の価値が跳ねる"],
+        ["ダブル・ドーズ","Double Dose","フラッシュ・ヒールのチャージ+1（基礎回復-10）",32,"回復の手数を増やしたい時"]]},
+{id:"ana",n:"アナ",r:"support",t:"D",a:"ポーク",fit:[3,2,1,2,0,0],
+ note:"睡眠と阻害で試合を決める遠距離ポークサポート。長い射線と安全な高台のあるマップ専用で、近づかれると脆い。",
+ minor:[["麻酔ガス","Local Anesthetic","スリープ・ダーツが着弾で爆発し、3秒で45継続ダメージ＋スロウ",27,"当てにくい相手・固まる敵が多い時"],
+        ["スピード・セラム","Speed Serum","ナノ・ブーストで自分と対象の移動速度+25%",73,"基本はこっち。ウルトの追撃が伸びる"]],
+ major:[["バイオティック・バウンス","Biotic Bounce","バイオティック・グレネードが跳ねて再爆発（60ダメージ／回復）",22,"角の向こうへ投げ込むマップ"],
+        ["ヘッド・ハンティング","Headhunter","スコープ射撃でクリティカルが出るようになる",78,"基本はこっち。遠距離の火力が上がる"]]}
+];
+/* 使用率データ: Blizzard公式ヒーロー統計 2026-12-19取得
+   条件: PC / アジア / ライバル・プレイ(ロールキュー) / 全ティア。値は [ピック率, 勝率, BAN率] % */
+var RATES = {
+"all":{"d-mon":[2.6,49.1,1.5],"d-va":[4.7,46.1,1.9],"ashe":[8.2,48.9,0.3],"ana":[22.1,45.8,3.9],"anran":[7.9,49.9,7.9],"illari":[3.4,49.6,0.1],"wuyang":[7.8,51.9,0.2],"widowmaker":[2.8,48,1.5],"winston":[9.7,50.7,10.6],"vendetta":[4,53,30.4],"echo":[6,49.5,1.7],"emre":[3.8,47.9,0.1],"orisa":[13.9,47.2,20.6],"cassidy":[17.3,46.5,3.4],"kiriko":[52.7,49.1,1],"genji":[11.9,51.4,2.5],"zarya":[5.4,48.3,32.7],"sierra":[15.3,50,5.1],"shion":[19.7,53.5,4.6],"sigma":[10.4,51.2,2.7],"symmetra":[3.9,54.2,5.5],"jetpack-cat":[3.6,48.1,28.6],"junker-queen":[8.8,55.8,20.7],"junkrat":[6.2,51.3,3.1],"juno":[13.8,51,0.2],"zenyatta":[12.3,53.2,3.6],"sojourn":[14.1,44.9,0.3],"soldier-76":[6.4,46.6,0.1],"sombra":[5.2,49.9,3.9],"torbjorn":[5.8,53.6,1.9],"tracer":[9.9,47.7,6],"doomfist":[6.3,49.4,42.3],"doctrine":[18.6,48.3,1],"domina":[5.2,53.5,2.5],"hazard":[4.2,46.3,1.5],"hudson":[18.7,50,7],"hanzo":[3.5,48.4,0.4],"bastion":[5.7,44.4,1.8],"baptiste":[3.3,45,0.1],"pharah":[4.6,53,52.9],"freja":[3.3,47,4.5],"brigitte":[9.9,52.2,1.2],"venture":[1.7,53.5,0.3],"mercy":[2.4,45.7,0.4],"mauga":[4.3,43.1,5.4],"mizuki":[9.4,50.3,5.2],"mei":[6.9,51.5,5.1],"moira":[26.4,51.9,5.2],"lifeweaver":[5.2,47.2,0.4],"reinhardt":[11.8,54.3,4.6],"ramattra":[6.4,47.5,3],"reaper":[12.5,50.7,5.3],"lucio":[3.9,49,0.2],"wrecking-ball":[2.4,45.7,5.7],"roadhog":[3.9,44.7,1.5]},
+"antarctic-peninsula":{"d-mon":[2.9,48.7,1.4],"d-va":[3.5,44.9,1.5],"ashe":[4,47.3,0.1],"ana":[19.1,44.5,4.2],"anran":[7.8,50.9,7.3],"illari":[2.1,49.4,0.1],"wuyang":[7.9,53.7,0.1],"widowmaker":[0.8,38.1,0.6],"winston":[8.3,48.6,8.4],"vendetta":[4.2,54.6,29.3],"echo":[5.6,48.6,1.6],"emre":[2.6,47.4,0],"orisa":[14.4,48.6,22.4],"cassidy":[22.6,49.3,4],"kiriko":[54.3,49.4,1],"genji":[12.8,49,2.2],"zarya":[6.4,50.4,32],"sierra":[12.5,50.3,4.6],"shion":[24.6,54.3,5.5],"sigma":[7.5,50.8,2.2],"symmetra":[3.2,54.9,5.3],"jetpack-cat":[3.3,47.2,28],"junker-queen":[11.6,58,23.9],"junkrat":[5.1,49.6,3],"juno":[14.2,50.8,0.1],"zenyatta":[11.6,52.9,4.1],"sojourn":[14.2,45.9,0.3],"soldier-76":[6,48.3,0.1],"sombra":[5.3,49.9,3.3],"torbjorn":[4.9,54.6,1.7],"tracer":[13,50.2,5.9],"doomfist":[7,46.7,42.3],"doctrine":[17.7,49.3,0.7],"domina":[3.9,55.6,2.2],"hazard":[5.1,47.8,1.6],"hudson":[21.3,48.5,6.9],"hanzo":[2.2,45.8,0.3],"bastion":[4.9,46,1.6],"baptiste":[2.7,43,0.1],"pharah":[3.9,46.9,51.5],"freja":[2.5,46.4,4.2],"brigitte":[12.7,54,1.5],"venture":[1.8,51,0.3],"mercy":[1.8,43,0.4],"mauga":[5.1,45.6,5.5],"mizuki":[10.2,50.7,5.6],"mei":[6.7,52.2,5.2],"moira":[28,52.1,5.1],"lifeweaver":[4.5,47.2,0.4],"reinhardt":[12.8,53.5,4.1],"ramattra":[5.8,49,2.8],"reaper":[12.6,52.3,5.6],"lucio":[4.7,50.7,0.1],"wrecking-ball":[2.3,42,5],"roadhog":[3.5,44.9,0.8]},
+"busan":{"d-mon":[3.1,51.6,1.7],"d-va":[4.7,47.5,1.9],"ashe":[7.1,49.4,0.2],"ana":[21.7,45.5,4],"anran":[8.5,48.4,7.4],"illari":[2.2,48.5,0.1],"wuyang":[7.9,52,0.1],"widowmaker":[2.6,48.3,1.2],"winston":[10.9,50.7,9.2],"vendetta":[4,52.8,28.6],"echo":[4.9,48.6,1.8],"emre":[3.5,47.9,0.1],"orisa":[14,50,22.9],"cassidy":[20,47.6,4.2],"kiriko":[54.2,49.4,0.9],"genji":[13,51.7,2.3],"zarya":[5.4,49.8,31.6],"sierra":[14,50.7,4.4],"shion":[23,54.4,5.2],"sigma":[7.3,49,1.9],"symmetra":[3.1,54.8,4.7],"jetpack-cat":[3.5,47.8,28.8],"junker-queen":[10.4,55.9,23.1],"junkrat":[4.9,49.7,2.8],"juno":[13.2,51.5,0.1],"zenyatta":[11.5,54.5,4.1],"sojourn":[13.8,46.2,0.3],"soldier-76":[6.8,51,0.1],"sombra":[5.6,48.4,3.6],"torbjorn":[4.7,56.4,1.7],"tracer":[13.2,47.5,5.8],"doomfist":[7.4,45.6,41.6],"doctrine":[18.1,48.8,0.8],"domina":[3.9,53.6,2.1],"hazard":[4.6,45.5,1.5],"hudson":[20.4,49.3,7.3],"hanzo":[2.5,45.7,0.4],"bastion":[4.4,47,1.7],"baptiste":[2.5,47.2,0.1],"pharah":[3.5,51.2,52.9],"freja":[2.8,45,4.7],"brigitte":[12.1,53.9,1.3],"venture":[1.7,52.1,0.3],"mercy":[1.9,42.3,0.5],"mauga":[4.7,46.2,5.8],"mizuki":[9.7,50.6,5.5],"mei":[5.7,51,4.6],"moira":[27,52.4,4.9],"lifeweaver":[4.7,48.8,0.5],"reinhardt":[11.5,53.6,4.3],"ramattra":[5.6,49.2,2.8],"reaper":[12.2,51.3,5.7],"lucio":[4.1,46.8,0.2],"wrecking-ball":[2.6,43.1,5.3],"roadhog":[3.7,47.7,1]},
+"ilios":{"d-mon":[2.3,50.5,1.3],"d-va":[5.6,44,2.1],"ashe":[5.4,45.8,0.3],"ana":[17.9,45.7,4.4],"anran":[8.5,50.4,6.8],"illari":[2.1,46.5,0.1],"wuyang":[5.7,53.7,0.2],"widowmaker":[1.9,45.9,0.8],"winston":[12.1,52.6,8.9],"vendetta":[4.5,55.1,26.7],"echo":[11.4,51.4,2.5],"emre":[2.7,47.5,0.1],"orisa":[13.6,48.8,21.2],"cassidy":[19.7,45.8,3.6],"kiriko":[52.7,49.3,1],"genji":[13,51.7,2.1],"zarya":[4.4,44.5,29.5],"sierra":[12.2,48.8,3.9],"shion":[20.4,54.1,4.2],"sigma":[5,48.3,2],"symmetra":[4.1,55.2,4.8],"jetpack-cat":[6.8,51,31.7],"junker-queen":[9.6,56.3,20.4],"junkrat":[5.4,54.8,2.5],"juno":[13.6,49.8,0.1],"zenyatta":[9.1,51.7,3.6],"sojourn":[9.9,44.3,0.2],"soldier-76":[5.1,46,0.1],"sombra":[6,51.6,3.3],"torbjorn":[4.4,56.8,1.5],"tracer":[11.4,45.3,5.1],"doomfist":[7.8,49.9,41],"doctrine":[15.3,46.6,0.9],"domina":[3.6,52.6,1.9],"hazard":[6,48.5,1.5],"hudson":[21.8,50,7.1],"hanzo":[2.2,51.1,0.4],"bastion":[3.9,43.9,1.6],"baptiste":[2.9,46.8,0],"pharah":[6.8,56.5,58.2],"freja":[3.9,45.2,4.8],"brigitte":[14.8,54.7,1.6],"venture":[2.1,54.5,0.3],"mercy":[2.1,48.1,0.5],"mauga":[4,40.9,5.7],"mizuki":[9.9,49.7,5.8],"mei":[5.4,49.7,3.9],"moira":[27.7,51.6,4.5],"lifeweaver":[5.4,46.3,0.5],"reinhardt":[10.3,54,3.6],"ramattra":[4,47.3,2.4],"reaper":[14.1,52.3,5.3],"lucio":[8,54.1,0.8],"wrecking-ball":[2.9,46.1,5.5],"roadhog":[8.8,51.9,9.2]},
+"lijiang-tower":{"d-mon":[2.9,50.1,1.4],"d-va":[3,42.4,1.5],"ashe":[3.4,41.6,0.1],"ana":[19.6,43.8,3.9],"anran":[7.7,48.3,6.7],"illari":[2.1,50.3,0.1],"wuyang":[7.3,51.4,0.1],"widowmaker":[0.9,37.1,0.5],"winston":[6.5,48.1,8.3],"vendetta":[3.9,51.7,25.5],"echo":[7.3,47.1,1.9],"emre":[2.6,45.8,0.1],"orisa":[15.8,47.8,23.1],"cassidy":[19.7,46.4,3.8],"kiriko":[52.1,49.5,0.9],"genji":[11.9,52.7,2.1],"zarya":[6.2,48.8,31],"sierra":[11.6,50.3,4.2],"shion":[21.9,53.2,4.5],"sigma":[6,49.2,1.9],"symmetra":[7.8,60.3,7.6],"jetpack-cat":[4.5,53.5,28.8],"junker-queen":[11,56.3,21.4],"junkrat":[9.8,54.5,5],"juno":[13.7,50.4,0.1],"zenyatta":[11.1,51.3,3.4],"sojourn":[13.6,46.5,0.3],"soldier-76":[5.2,46.2,0.1],"sombra":[4.8,50.3,3.3],"torbjorn":[4.6,55.4,1.5],"tracer":[10.8,46.4,5.2],"doomfist":[8,51.5,43.6],"doctrine":[16.8,46.2,1],"domina":[4.2,56.2,1.9],"hazard":[4.4,45.2,1.5],"hudson":[20.2,48,6.3],"hanzo":[2.4,50.2,0.4],"bastion":[4.5,44.2,1.6],"baptiste":[2.6,45.9,0.1],"pharah":[7.1,56.8,59.3],"freja":[2.6,45.3,4.3],"brigitte":[12.7,55,1.5],"venture":[2.1,55.5,0.2],"mercy":[1.8,40.9,0.3],"mauga":[4.7,42.8,5.7],"mizuki":[10.4,51.7,5.7],"mei":[6.3,52.8,4.7],"moira":[28.8,54.9,4.8],"lifeweaver":[4.1,47,0.5],"reinhardt":[14,55.8,4.5],"ramattra":[5.8,48.4,2.7],"reaper":[12,50.4,4.8],"lucio":[7.6,49,0.5],"wrecking-ball":[3.3,45.9,5.4],"roadhog":[4.4,46.7,1.9]},
+"nepal":{"d-mon":[2.8,52,1.4],"d-va":[3,39.1,1.4],"ashe":[4.2,44.4,0.2],"ana":[19.9,43.2,4.2],"anran":[8.2,50.5,7.8],"illari":[2.2,53.1,0.1],"wuyang":[8,52.3,0.2],"widowmaker":[0.8,40.7,0.5],"winston":[6.8,47,8.2],"vendetta":[4.3,51.7,28.7],"echo":[6.5,49.3,1.7],"emre":[2.8,48.8,0.1],"orisa":[14.7,48.8,23.3],"cassidy":[19.1,45.8,3.9],"kiriko":[53.1,49.6,1.2],"genji":[12.3,50.9,2.3],"zarya":[5.7,47,31.6],"sierra":[12,50.8,4.5],"shion":[22.5,54.1,5],"sigma":[7.2,51,2],"symmetra":[6.7,60.1,6.8],"jetpack-cat":[3.7,51.7,28.3],"junker-queen":[11,55.8,22.6],"junkrat":[8.2,54.8,4.9],"juno":[13.9,50.6,0.2],"zenyatta":[11.2,53.5,4.2],"sojourn":[14.6,46.6,0.3],"soldier-76":[5.5,44,0.1],"sombra":[5.3,49.6,3.2],"torbjorn":[4.8,56.9,1.9],"tracer":[10.9,46.3,5.6],"doomfist":[7.1,50.2,41.3],"doctrine":[16.7,47.4,1],"domina":[4.2,54.7,2.2],"hazard":[5,47.9,1.6],"hudson":[20.8,47.6,6.2],"hanzo":[2.4,45.7,0.3],"bastion":[4.6,45.7,1.6],"baptiste":[2.6,45.7,0.1],"pharah":[5.6,52.1,50.3],"freja":[2.5,49.4,4.6],"brigitte":[12.4,52.9,1.5],"venture":[2,56.2,0.3],"mercy":[1.8,45.9,0.3],"mauga":[4.8,45.8,5.7],"mizuki":[10.3,51.1,5.3],"mei":[6.5,53.7,5.1],"moira":[29.3,53.9,5],"lifeweaver":[4.3,45,0.3],"reinhardt":[13.9,55.9,4.5],"ramattra":[6.3,47.9,2.9],"reaper":[12.1,50.8,5.6],"lucio":[5.3,50.5,0.3],"wrecking-ball":[2.3,43.6,6.1],"roadhog":[5.3,46.2,2.8]},
+"oasis":{"d-mon":[3,47.4,1.6],"d-va":[4.2,45.8,1.5],"ashe":[3.1,43.8,0.1],"ana":[18.3,43.7,4.3],"anran":[8.1,50.3,7],"illari":[2.1,50.8,0],"wuyang":[7.4,52,0.2],"widowmaker":[0.6,36.6,0.6],"winston":[9.4,50.9,8.3],"vendetta":[4.3,53.4,28.9],"echo":[7.2,47.7,2.1],"emre":[2.4,44.8,0.1],"orisa":[14.3,47.7,22.9],"cassidy":[23,48.9,4.1],"kiriko":[54,49.4,1.2],"genji":[12.9,50.9,2.5],"zarya":[5.9,48.2,32.1],"sierra":[12.9,50.3,4.6],"shion":[23.4,54.1,5.1],"sigma":[6.7,52.1,1.9],"symmetra":[3.7,57.2,5.5],"jetpack-cat":[3.8,47,28.2],"junker-queen":[11,55.4,23.6],"junkrat":[5.2,49.4,2.6],"juno":[13.8,51.6,0.1],"zenyatta":[10.2,52.2,4],"sojourn":[12.9,45,0.3],"soldier-76":[5.8,48.3,0.1],"sombra":[5.9,49.8,3.1],"torbjorn":[4.6,53.7,1.7],"tracer":[13.1,47.4,5.6],"doomfist":[7.5,50.5,42.6],"doctrine":[16.9,47.3,0.9],"domina":[3.8,55.5,2],"hazard":[5.2,47.8,1.4],"hudson":[21.1,51.6,7.4],"hanzo":[2.3,49.3,0.4],"bastion":[4.6,43.3,1.5],"baptiste":[2.9,47.5,0.1],"pharah":[5,55.2,53.1],"freja":[2.6,43,4.4],"brigitte":[13.8,51.9,1.3],"venture":[1.8,53.8,0.2],"mercy":[2,47,0.4],"mauga":[4.7,43.5,5.8],"mizuki":[10.9,51.3,6],"mei":[6.1,51.1,4.8],"moira":[28.2,54.8,5],"lifeweaver":[4.5,48,0.4],"reinhardt":[12.1,55.2,4.4],"ramattra":[5.5,48.6,2.7],"reaper":[13.5,51.3,5.3],"lucio":[5.2,49.1,0.1],"wrecking-ball":[2.7,42.9,5.1],"roadhog":[3.9,45,1.3]},
+"samoa":{"d-mon":[3.1,49.4,1.5],"d-va":[3.1,42.3,1.4],"ashe":[5.1,46.3,0.3],"ana":[21.1,44.5,4.1],"anran":[8.5,52.4,7.7],"illari":[2.1,50.7,0.1],"wuyang":[7.9,52,0.2],"widowmaker":[0.7,35.6,0.6],"winston":[8.2,50.2,8],"vendetta":[4.4,54.3,28.1],"echo":[5.5,48.2,1.8],"emre":[2.9,49.5,0.1],"orisa":[14.4,48.7,23.6],"cassidy":[21.9,48,3.8],"kiriko":[52.9,48.7,1.3],"genji":[12.1,50.4,2.5],"zarya":[6.4,48.9,31.4],"sierra":[12.6,51.3,4.3],"shion":[23.4,53.9,5.3],"sigma":[7.1,51.9,1.9],"symmetra":[3.5,56.4,4.5],"jetpack-cat":[3.2,49.5,28.4],"junker-queen":[12.1,57.8,23.2],"junkrat":[5.2,48.6,2.9],"juno":[14,51.7,0.1],"zenyatta":[11.2,52.8,4.6],"sojourn":[14.2,45.2,0.3],"soldier-76":[5.5,47.8,0.1],"sombra":[5.4,50.9,3.4],"torbjorn":[5.2,56.8,1.9],"tracer":[13.8,48.6,5.6],"doomfist":[7.5,45.9,41.3],"doctrine":[17.3,47.3,0.9],"domina":[4.1,52.4,2],"hazard":[4.4,45.6,1.7],"hudson":[20.6,49,7.6],"hanzo":[2.5,46.3,0.3],"bastion":[4.6,46,1.7],"baptiste":[2.8,42.9,0.1],"pharah":[4.1,51.5,52.4],"freja":[2.5,46,4.8],"brigitte":[12.9,53.6,1.5],"venture":[1.6,50.3,0.3],"mercy":[1.8,47.1,0.4],"mauga":[5.5,46.3,7.2],"mizuki":[10.2,52.1,5.7],"mei":[6.1,53.2,4.6],"moira":[28.4,54.2,5],"lifeweaver":[4.5,47.2,0.3],"reinhardt":[12.2,53.7,4.3],"ramattra":[5.9,48.9,2.8],"reaper":[13.4,51.4,5.6],"lucio":[4.2,47.9,0.2],"wrecking-ball":[2.5,43.5,5.1],"roadhog":[3.5,47.8,1.2]},
+"circuit-royal":{"d-mon":[1.6,40.2,1.8],"d-va":[3.4,43.4,1.4],"ashe":[18.3,51.7,1.1],"ana":[30.5,47.9,2.9],"anran":[6.5,47.9,8.4],"illari":[6.3,51.9,0.1],"wuyang":[8.2,51.4,0.2],"widowmaker":[9.8,53.1,10.6],"winston":[9.2,46.6,12.4],"vendetta":[3,51.5,33.1],"echo":[5,52.8,1.2],"emre":[6.9,52.4,0.1],"orisa":[13.5,48.8,15.1],"cassidy":[9.6,45.6,2.1],"kiriko":[46.5,48.1,0.9],"genji":[11,50.1,2.8],"zarya":[5.1,53,33.6],"sierra":[19.3,52.7,6.1],"shion":[11.3,49.8,3.2],"sigma":[21.9,54.9,8.3],"symmetra":[3,51.3,5],"jetpack-cat":[2.8,41.3,29.8],"junker-queen":[4.2,52.3,14.3],"junkrat":[6.1,51.5,2.6],"juno":[13.9,54.8,0.1],"zenyatta":[18.1,56.1,3.2],"sojourn":[16,45.2,0.5],"soldier-76":[6.7,46.3,0.1],"sombra":[3.7,49.1,4.9],"torbjorn":[6.5,51.4,1.8],"tracer":[4,46.3,5],"doomfist":[4.3,46.9,40.9],"doctrine":[22.3,50.5,1.1],"domina":[8.3,57.1,4.1],"hazard":[1.7,39.8,1.1],"hudson":[12.2,50.7,6.3],"hanzo":[6.7,48.4,1],"bastion":[7.8,48.8,1.7],"baptiste":[4.7,46,0.1],"pharah":[4.3,50.4,53.7],"freja":[5.4,49.8,5],"brigitte":[3.8,46.9,0.7],"venture":[1.3,54.3,0.5],"mercy":[3.3,48.6,0.3],"mauga":[3.3,43,4.2],"mizuki":[6.8,51.9,3.8],"mei":[9.2,52.9,5.7],"moira":[21.5,50.3,4.9],"lifeweaver":[6.2,43,0.4],"reinhardt":[11.2,52.5,5.3],"ramattra":[7.9,48.6,4],"reaper":[10,48.7,3.9],"lucio":[1.6,47.8,0.1],"wrecking-ball":[1.8,38.5,6.5],"roadhog":[2.7,43.6,0.8]},
+"dorado":{"d-mon":[1.7,47.8,1.1],"d-va":[11.2,47.3,4.8],"ashe":[10.9,49.9,0.4],"ana":[21,48.5,3.5],"anran":[7.6,45.9,9.1],"illari":[4.4,49.3,0.1],"wuyang":[7.4,51.6,0.2],"widowmaker":[2.8,51.7,1.5],"winston":[15.8,54.2,15.3],"vendetta":[4.1,51.3,36.1],"echo":[8.6,49.1,1.7],"emre":[4.5,49.7,0.1],"orisa":[11.1,46.7,16.1],"cassidy":[13.7,45.1,2.5],"kiriko":[54.9,51.9,0.8],"genji":[12.4,51.2,2.9],"zarya":[3.5,46.7,33.8],"sierra":[19.4,50,6.3],"shion":[12.2,49.3,3.4],"sigma":[12.2,52,2.6],"symmetra":[4.7,52.5,6.3],"jetpack-cat":[4.3,53.5,30.4],"junker-queen":[4.5,49.8,15.1],"junkrat":[7.1,54.3,2.9],"juno":[13.3,49.5,0.1],"zenyatta":[10.8,50.3,2],"sojourn":[11.8,45.1,0.4],"soldier-76":[6.5,45.3,0.1],"sombra":[6.2,52.1,4.9],"torbjorn":[6.4,52.5,2],"tracer":[5.7,43.5,5.7],"doomfist":[5.4,49,44.8],"doctrine":[19.2,50.1,1.3],"domina":[5.3,55.1,2.5],"hazard":[5.2,50.5,1.6],"hudson":[18.4,55.2,6.2],"hanzo":[3.5,52.1,0.4],"bastion":[6.2,44.6,1.8],"baptiste":[4.8,47.8,0.1],"pharah":[5,56.4,54.7],"freja":[4.2,49.3,4.3],"brigitte":[7.6,48.8,1],"venture":[1.1,61.2,0.5],"mercy":[3.4,47.8,0.5],"mauga":[3.5,42.9,4.1],"mizuki":[8.6,49.4,4.8],"mei":[6.4,51.4,4.3],"moira":[25.2,50.4,5.8],"lifeweaver":[6.7,47.4,0.4],"reinhardt":[8.9,52.5,4.7],"ramattra":[5.7,49.6,3],"reaper":[16.9,53.3,5.5],"lucio":[2.3,43.1,0.2],"wrecking-ball":[2.3,57.1,6.2],"roadhog":[3.8,41.1,0.9]},
+"havana":{"d-mon":[1.9,51.6,1.9],"d-va":[5.3,45,2.3],"ashe":[15.9,52.8,1.1],"ana":[30.7,49.5,3.1],"anran":[7.1,48.6,9.6],"illari":[5.5,50.2,0.1],"wuyang":[7.3,51.2,0.1],"widowmaker":[9.8,53.3,9.1],"winston":[9.5,48.3,14.5],"vendetta":[3.6,54,33.1],"echo":[3.7,47.1,1.3],"emre":[5.9,49,0.1],"orisa":[13.9,49.1,16.1],"cassidy":[10.9,47,2.2],"kiriko":[50.8,48.1,0.9],"genji":[10.7,50,3.1],"zarya":[4.7,47.4,35.1],"sierra":[20.3,51.5,6.2],"shion":[13.9,50.8,3.6],"sigma":[18.6,54.2,4.8],"symmetra":[3.1,51.5,5.7],"jetpack-cat":[2.7,41.7,27.9],"junker-queen":[4.3,51.8,14.7],"junkrat":[5,46.4,2.8],"juno":[11.7,49.3,0.2],"zenyatta":[17.7,57.3,2.5],"sojourn":[14.8,44.3,0.2],"soldier-76":[6.1,44.9,0.1],"sombra":[3.9,48.6,4.7],"torbjorn":[6.8,53.5,1.2],"tracer":[6.7,47.1,6.1],"doomfist":[4.9,50.9,42.2],"doctrine":[20.7,49.3,1.1],"domina":[7.6,54.8,3.8],"hazard":[2.3,44.8,1.1],"hudson":[14.4,52.9,6.4],"hanzo":[6.6,48.8,1.2],"bastion":[7,46.3,1.7],"baptiste":[3.9,46.4,0.1],"pharah":[3.2,51.5,52.9],"freja":[4.2,49.5,4],"brigitte":[4.9,46.4,0.5],"venture":[1.2,48.7,0.3],"mercy":[3.1,51,0.3],"mauga":[4,42.7,4.3],"mizuki":[7.6,49.3,4.3],"mei":[7.5,54.4,5.3],"moira":[21.9,51.9,6.2],"lifeweaver":[6,49.8,0.4],"reinhardt":[10.4,53.9,4],"ramattra":[7.9,49.6,3.2],"reaper":[11.7,51.2,4.2],"lucio":[1.8,42,0.1],"wrecking-ball":[1.7,42.2,6],"roadhog":[3.3,40.3,1.3]},
+"junkertown":{"d-mon":[1.9,41.5,1.9],"d-va":[6.1,49,2.2],"ashe":[13.3,51,0.6],"ana":[26.8,47,3.4],"anran":[7.2,50.8,9.3],"illari":[4.4,54.3,0.1],"wuyang":[7.8,53.3,0.1],"widowmaker":[8,51.3,5],"winston":[11.9,52.7,14.4],"vendetta":[3.8,52.6,33.3],"echo":[4.8,52.1,1],"emre":[5.4,44.9,0],"orisa":[13.4,45.2,16],"cassidy":[14.1,48.9,2.7],"kiriko":[50.7,48.7,0.6],"genji":[10.8,49.9,3.2],"zarya":[4.7,55.3,33.6],"sierra":[19.6,54.1,6.8],"shion":[14.9,53.9,3.7],"sigma":[16.5,51.5,4.6],"symmetra":[2.7,44.5,5.4],"jetpack-cat":[2.7,41.2,28.1],"junker-queen":[5,50.6,16.1],"junkrat":[5.6,51.3,3.4],"juno":[13.5,50.5,0.3],"zenyatta":[14.6,56.5,3.3],"sojourn":[14.2,44.2,0.2],"soldier-76":[7.6,46.5,0.1],"sombra":[5.1,48.7,5],"torbjorn":[6.6,51.6,1.6],"tracer":[6.2,44.3,6],"doomfist":[4.8,49.9,43.7],"doctrine":[20.3,52.2,1.3],"domina":[6.2,56.6,3],"hazard":[3.4,39.9,1.1],"hudson":[15.1,52.9,6],"hanzo":[4.6,48.8,0.7],"bastion":[6.6,46.4,1.7],"baptiste":[4,44,0.1],"pharah":[3.6,52.5,53.1],"freja":[4.2,50.4,4.7],"brigitte":[5.5,47.3,0.7],"venture":[1.3,56.9,0.4],"mercy":[3.4,46.3,0.4],"mauga":[3.8,47,4.8],"mizuki":[8.4,48.4,4.1],"mei":[7.3,49.4,5.4],"moira":[24.9,51.9,5.4],"lifeweaver":[6.2,48.1,0.4],"reinhardt":[9.5,55.5,4.3],"ramattra":[6.6,44.1,3.2],"reaper":[12.7,48.8,4.6],"lucio":[1.6,46.4,0.1],"wrecking-ball":[2.4,52.6,6.2],"roadhog":[4,49.4,1.2]},
+"rialto":{"d-mon":[1.9,47.5,1.5],"d-va":[5.9,47.3,2.5],"ashe":[13.7,53.7,0.6],"ana":[28.1,49.4,3.8],"anran":[7.9,48.3,8],"illari":[5.8,54.2,0.1],"wuyang":[7.8,51,0.2],"widowmaker":[7.5,48.9,2.9],"winston":[10.4,47.3,13.3],"vendetta":[3.1,52.7,32.3],"echo":[6.1,51.3,1.5],"emre":[4.8,54,0.1],"orisa":[13.5,49.7,16.4],"cassidy":[11.6,47.7,2.2],"kiriko":[50.7,50.4,0.7],"genji":[10.9,54.3,3.3],"zarya":[4.8,52.3,34.5],"sierra":[18.2,49.3,6],"shion":[13.2,50.2,3.9],"sigma":[14.4,51.4,3.9],"symmetra":[3.5,48,5.6],"jetpack-cat":[3.8,48,31.9],"junker-queen":[5.2,55.3,17],"junkrat":[7,52.8,3],"juno":[12.2,47.9,0.3],"zenyatta":[15,53.9,2.9],"sojourn":[14.1,43.6,0.1],"soldier-76":[6.6,44.6,0.1],"sombra":[4.7,50.7,4.9],"torbjorn":[7.1,52.2,2],"tracer":[6,46.6,6.2],"doomfist":[4.6,50.1,43.3],"doctrine":[20.3,49.4,1.1],"domina":[7.2,54.4,3.2],"hazard":[3.2,50.8,1.5],"hudson":[16.2,51.4,6.5],"hanzo":[5.5,50,0.5],"bastion":[7.7,48.7,2.2],"baptiste":[4.2,45.6,0.1],"pharah":[4.4,53.2,55.3],"freja":[3.6,46,4.4],"brigitte":[5.8,50.4,0.7],"venture":[1.7,47.5,0.4],"mercy":[3.2,45.9,0.6],"mauga":[3.6,41.6,4.6],"mizuki":[8.1,55.3,3.7],"mei":[7.7,50.3,5.8],"moira":[22.6,46.3,5],"lifeweaver":[5.8,51.9,0.6],"reinhardt":[11.5,56.1,5.6],"ramattra":[7.7,45.1,3],"reaper":[12.1,52.3,4.9],"lucio":[1.9,49.4,0.1],"wrecking-ball":[1.8,40.5,5.6],"roadhog":[4.4,46,1.6]},
+"route-66":{"d-mon":[2,48.1,1],"d-va":[7.4,47.1,2.9],"ashe":[14,47.6,0.7],"ana":[25,47.9,3.6],"anran":[7.5,50.6,8.7],"illari":[4.9,50.6,0.2],"wuyang":[7.2,53.9,0.1],"widowmaker":[4.6,50,2.3],"winston":[13.5,52.9,15.3],"vendetta":[3.7,51.8,34.5],"echo":[6.3,50.5,1.5],"emre":[5.1,47.8,0.1],"orisa":[12.4,46.3,15.9],"cassidy":[14.2,47.7,2.8],"kiriko":[51.1,50.3,0.9],"genji":[11.6,53.5,2.9],"zarya":[4.3,52.1,35.6],"sierra":[19,50.5,6.5],"shion":[13.9,51.6,3.4],"sigma":[15.4,51.1,4.2],"symmetra":[3,52,4.9],"jetpack-cat":[3.5,50.7,29.8],"junker-queen":[5.2,52.6,15.3],"junkrat":[6.1,50.2,2.9],"juno":[14.4,52.1,0.3],"zenyatta":[13.3,51.5,2.3],"sojourn":[13.6,46.9,0.1],"soldier-76":[7.4,44.5,0.1],"sombra":[5.2,51.5,4.5],"torbjorn":[6.8,52.1,1.7],"tracer":[6,48,6.1],"doomfist":[4.8,49.6,43.2],"doctrine":[20.6,49,1.1],"domina":[6,57.8,3.2],"hazard":[3.6,46.1,1.5],"hudson":[15.7,52.1,7.4],"hanzo":[3.8,49.7,0.5],"bastion":[6.9,45.6,1.8],"baptiste":[4.1,47.5,0.1],"pharah":[4.1,53,56.4],"freja":[4.4,51.2,4],"brigitte":[6.8,50.4,0.8],"venture":[1.5,52.2,0.3],"mercy":[3.4,47.2,0.7],"mauga":[3.7,44.3,4.4],"mizuki":[8.6,49.8,4.1],"mei":[7.3,50.6,4.3],"moira":[24,49.5,5.3],"lifeweaver":[6.2,49.5,0.4],"reinhardt":[8.9,51.4,4.2],"ramattra":[6.6,48.6,3],"reaper":[13.5,52.8,5.2],"lucio":[1.7,44.2,0.1],"wrecking-ball":[2.4,54.9,6.1],"roadhog":[3.8,41.5,1.4]},
+"shambali-monastery":{"d-mon":[2.6,45.6,1.6],"d-va":[3.9,42,1.9],"ashe":[12.3,47.5,0.5],"ana":[24.2,49.6,3.5],"anran":[7.5,49.1,9.8],"illari":[5.2,51.3,0.1],"wuyang":[7.9,48.9,0.1],"widowmaker":[4,46.2,1.5],"winston":[7.9,51.5,12.5],"vendetta":[3.6,53.4,33.6],"echo":[6.6,52.7,2.2],"emre":[5.2,45.7,0],"orisa":[14.7,48.4,16.9],"cassidy":[14.5,45.6,2.6],"kiriko":[51,50.4,0.9],"genji":[10,54.4,2.6],"zarya":[4.9,44,36],"sierra":[17.8,52.2,6],"shion":[14.9,52.5,3.9],"sigma":[15.4,53.3,3.4],"symmetra":[3.5,51.3,5.7],"jetpack-cat":[3.1,44.8,29.5],"junker-queen":[6.1,53.1,17.1],"junkrat":[7.8,52.7,3.1],"juno":[13.4,49.5,0.1],"zenyatta":[14.1,56.7,2.7],"sojourn":[15,44.2,0.4],"soldier-76":[6.6,46.2,0.1],"sombra":[4.5,45.3,4.8],"torbjorn":[7,53.5,1.6],"tracer":[6.3,49,6.3],"doomfist":[4.9,48.5,43.8],"doctrine":[20.7,50.6,1.1],"domina":[7.2,51.4,3.5],"hazard":[2.5,48.2,1.4],"hudson":[16.4,51.9,6.5],"hanzo":[4.7,50.1,0.5],"bastion":[7.2,44.2,2.1],"baptiste":[4,43.1,0.1],"pharah":[4.6,50.5,53.2],"freja":[3.8,53.4,4.7],"brigitte":[6.3,52.4,0.6],"venture":[1.5,51.8,0.3],"mercy":[3,44,0.5],"mauga":[4.2,43.3,4.5],"mizuki":[8.9,51.4,3.9],"mei":[8,54.1,5.6],"moira":[26.1,49.1,5.7],"lifeweaver":[5.7,47.2,0.4],"reinhardt":[11.7,56.7,5],"ramattra":[8.5,50.1,3.7],"reaper":[11.4,50.5,4],"lucio":[2.1,46.2,0.2],"wrecking-ball":[2.2,51,6.1],"roadhog":[3.4,40.8,1.8]},
+"watchpoint-gibraltar":{"d-mon":[2,55,1.5],"d-va":[12.3,50.9,7.3],"ashe":[13.7,50.7,0.5],"ana":[21.9,45.7,2.6],"anran":[6.8,49.2,7.9],"illari":[4.7,51.7,0.1],"wuyang":[6.1,51.9,0.1],"widowmaker":[5.5,53.3,2.4],"winston":[18,58.3,23.9],"vendetta":[4.4,54.2,32.1],"echo":[7,52,2.1],"emre":[4.2,46.3,0.1],"orisa":[11.6,45.6,13.1],"cassidy":[12.1,44.4,3],"kiriko":[56.1,50.1,0.7],"genji":[13.7,51.9,2.7],"zarya":[3.9,49.5,29.4],"sierra":[20,52.9,5.9],"shion":[11.4,54.5,2.7],"sigma":[10.8,47,2.7],"symmetra":[3.4,50.2,5.4],"jetpack-cat":[5.3,46.9,30.7],"junker-queen":[3.8,50.3,12.2],"junkrat":[5.7,50.9,3],"juno":[13.9,49.2,0.3],"zenyatta":[10.1,53.9,2.5],"sojourn":[11,43.4,0.3],"soldier-76":[7.4,43.5,0.2],"sombra":[5.7,55.4,4.9],"torbjorn":[6.3,51.3,2.3],"tracer":[6.8,49,5.1],"doomfist":[5.7,50.3,45],"doctrine":[19.5,50.4,1.2],"domina":[4.4,48.4,2.5],"hazard":[6,54.9,2.2],"hudson":[17.9,52.5,6.8],"hanzo":[5,48.9,0.9],"bastion":[5.8,50,1.6],"baptiste":[4.5,44.9,0],"pharah":[4.1,54.2,55.5],"freja":[4.2,46.9,5],"brigitte":[7.9,51.4,0.8],"venture":[1.3,53.9,0.3],"mercy":[3.5,42.4,0.4],"mauga":[3.4,43.9,4.1],"mizuki":[7.4,48.9,4.4],"mei":[6.1,48.7,4.3],"moira":[24.2,52.9,5.5],"lifeweaver":[7.5,50.3,0.3],"reinhardt":[7.3,50.6,3.4],"ramattra":[5.3,46.3,2.2],"reaper":[16.2,48.9,7.5],"lucio":[1.6,48.6,0],"wrecking-ball":[2.2,40.5,6.5],"roadhog":[3.5,42.5,1.4]},
+"watchpoint-grimsvotn":{"d-mon":[2.6,45.1,1.7],"d-va":[2.7,43.2,1.7],"ashe":[11.7,52.9,0.3],"ana":[27.1,47,3.6],"anran":[7.8,48.7,9.1],"illari":[4.6,48.3,0.1],"wuyang":[9.2,52.9,0.3],"widowmaker":[3.2,43.1,1.1],"winston":[5.5,45.7,11.8],"vendetta":[3.3,48.6,33.5],"echo":[4.7,48.8,1.3],"emre":[4.6,49,0.1],"orisa":[14.4,49,20.2],"cassidy":[14.4,45.5,2.6],"kiriko":[48.6,47.5,0.7],"genji":[9.5,51.6,2.4],"zarya":[5.5,48.7,35.4],"sierra":[18.3,49.5,7.2],"shion":[17,52.9,4.3],"sigma":[15.1,54.1,3.3],"symmetra":[3.1,49.5,5.3],"jetpack-cat":[2,39.6,27.5],"junker-queen":[6.7,52.5,17.1],"junkrat":[8,53.1,4.4],"juno":[13.1,50.7,0.1],"zenyatta":[16.6,57.7,3.1],"sojourn":[17.6,44.9,0.5],"soldier-76":[6.4,48.7,0.1],"sombra":[3.6,46.1,5.5],"torbjorn":[7.2,53.7,1.5],"tracer":[5.6,48.4,6.3],"doomfist":[4.5,48.3,42.7],"doctrine":[22.4,52.1,1.3],"domina":[8.3,55.6,3.3],"hazard":[2.1,43.9,1.2],"hudson":[13.5,54.4,7],"hanzo":[5.3,53.9,0.4],"bastion":[9.5,44,2.2],"baptiste":[4.1,43.3,0],"pharah":[4.5,53.6,54.1],"freja":[3.5,48.4,4.7],"brigitte":[5.9,49.4,0.9],"venture":[1.4,57.9,0.3],"mercy":[2.8,53.5,0.5],"mauga":[3.9,40.8,4.6],"mizuki":[8.9,54.1,3.6],"mei":[9.7,52.2,5.8],"moira":[23.6,49.3,5.6],"lifeweaver":[5.4,50.8,0.6],"reinhardt":[14.3,54.2,6],"ramattra":[9.3,48.4,3.6],"reaper":[10.4,50.7,4.3],"lucio":[2.3,44.1,0.1],"wrecking-ball":[1.5,49.9,5.6],"roadhog":[3.6,44.2,0.9]},
+"aatlis":{"d-mon":[3.5,55.9,1.8],"d-va":[2.9,46.6,1.3],"ashe":[2.1,45.7,0.1],"ana":[15.8,45.1,4.5],"anran":[10.2,50.7,7.4],"illari":[1.4,44.6,0.1],"wuyang":[7.4,52.6,0.3],"widowmaker":[0.4,30.7,0.4],"winston":[6.3,48.3,7.8],"vendetta":[4.7,53.1,29.4],"echo":[4.6,47.1,1.5],"emre":[1.9,44.8,0.1],"orisa":[13.7,44.6,24.2],"cassidy":[22,45,4.5],"kiriko":[55.5,47.8,1.3],"genji":[13.8,52.7,2.5],"zarya":[6.3,46.2,31.8],"sierra":[11,46.4,4.4],"shion":[25.9,56,5.8],"sigma":[5.7,48.2,1.9],"symmetra":[2.6,55.1,4.7],"jetpack-cat":[2.7,46.9,26.3],"junker-queen":[14.8,60,24.9],"junkrat":[6.9,53.4,3.7],"juno":[14,50.6,0.3],"zenyatta":[8.6,52.3,4],"sojourn":[14.2,46.9,0.3],"soldier-76":[5.5,45.2,0.1],"sombra":[5.8,50.4,3.2],"torbjorn":[4.2,54.9,1.9],"tracer":[13.1,47.2,6.4],"doomfist":[7.9,50.7,42.1],"doctrine":[14.3,43.8,0.7],"domina":[3.4,48.1,1.8],"hazard":[6.5,49.8,2.1],"hudson":[22.7,50.8,7.4],"hanzo":[1.7,43.9,0.3],"bastion":[3.6,41.9,1.4],"baptiste":[2.1,43.4,0.1],"pharah":[3.7,49.6,47],"freja":[1.7,42.1,4.3],"brigitte":[15.8,55.1,1.7],"venture":[2.3,54.6,0.4],"mercy":[1.5,48.6,0.4],"mauga":[5.1,45.8,6.3],"mizuki":[12.2,52.2,6.2],"mei":[6,54.2,5.1],"moira":[33.4,55.5,4.8],"lifeweaver":[3.5,41.6,0.3],"reinhardt":[12.6,54.7,4.3],"ramattra":[5.5,47.4,2.8],"reaper":[14.9,53,6.3],"lucio":[5.9,50.3,0.2],"wrecking-ball":[2.4,43.9,4.8],"roadhog":[3.3,43.9,1]},
+"new-junk-city":{"d-mon":[3.4,53.8,1.5],"d-va":[2.8,46,1.2],"ashe":[2.2,47.7,0.1],"ana":[16.7,45,4.2],"anran":[9.2,50.6,8.1],"illari":[1.5,46.9,0.1],"wuyang":[7.7,52.1,0.2],"widowmaker":[0.4,40.3,0.6],"winston":[5.8,50.6,7.6],"vendetta":[4.4,52.8,29.7],"echo":[3.9,50.7,1.7],"emre":[2,44.2,0],"orisa":[14.5,45.2,24.2],"cassidy":[22.3,45,4.1],"kiriko":[56.1,50.4,1.2],"genji":[13.7,52.9,2.2],"zarya":[6.9,47.8,32.7],"sierra":[11.9,48.5,4.3],"shion":[27.4,54.4,5.2],"sigma":[5.6,47.6,1.8],"symmetra":[2.5,54.5,4.5],"jetpack-cat":[2.6,44.9,27.2],"junker-queen":[16.1,61.1,25.9],"junkrat":[6.3,55.3,4],"juno":[13.8,52.4,0.2],"zenyatta":[9.7,51.2,4.3],"sojourn":[15.2,45.6,0.3],"soldier-76":[6.1,46.6,0.1],"sombra":[5.4,55.3,3.6],"torbjorn":[4.7,56.5,1.7],"tracer":[13.5,50,6.4],"doomfist":[7.4,50,41.1],"doctrine":[15.4,43.5,0.7],"domina":[3.3,47.4,1.9],"hazard":[5.2,45.3,1.9],"hudson":[21.2,51.2,7.1],"hanzo":[2.5,46.6,0.4],"bastion":[3.7,39.9,1.5],"baptiste":[2.3,42.5,0],"pharah":[3.5,47.9,46],"freja":[1.8,46.6,4.3],"brigitte":[14,53.1,1.8],"venture":[2,58.6,0.3],"mercy":[1.5,44.2,0.5],"mauga":[4.9,41.7,6],"mizuki":[12.1,47.7,5.5],"mei":[6.3,50.9,5.4],"moira":[31.2,54.5,5.3],"lifeweaver":[3.8,46.7,0.5],"reinhardt":[12.8,55.4,4.7],"ramattra":[5.7,47.7,3],"reaper":[13.2,49.8,6.1],"lucio":[6.3,51.5,0.2],"wrecking-ball":[2.4,46.5,5],"roadhog":[3.3,41,0.9]},
+"suravasa":{"d-mon":[3.3,49.3,1.5],"d-va":[3.3,45.9,1.3],"ashe":[3,48.8,0.1],"ana":[17.2,43.1,4.1],"anran":[9.2,53.2,7.5],"illari":[1.9,51.3,0.1],"wuyang":[7.7,53.2,0.2],"widowmaker":[0.6,31.9,0.4],"winston":[8.9,50.5,7.6],"vendetta":[4.1,51.3,29.7],"echo":[4.9,47.2,1.5],"emre":[2.3,48.4,0.1],"orisa":[14.1,44.1,23.7],"cassidy":[22.6,46.4,4],"kiriko":[55.2,49.2,1.1],"genji":[13.5,50.9,2.2],"zarya":[5.9,48.2,32.5],"sierra":[12.1,51.3,4.5],"shion":[26.8,54.1,5.6],"sigma":[6,48.7,1.8],"symmetra":[2.5,58.1,4.8],"jetpack-cat":[3.2,47.1,27],"junker-queen":[13.1,59.6,25.4],"junkrat":[4.8,50.5,3.1],"juno":[14.4,52.6,0.2],"zenyatta":[9.9,51.1,4.4],"sojourn":[15,43.6,0.2],"soldier-76":[6.3,49.7,0.1],"sombra":[5.9,50.9,2.9],"torbjorn":[5,57.7,1.8],"tracer":[13.4,49.9,6.7],"doomfist":[7.7,52.8,41.5],"doctrine":[17.4,48.7,0.8],"domina":[3.7,51.8,1.7],"hazard":[4.7,45.6,1.6],"hudson":[21.5,50.2,7.7],"hanzo":[2.1,47.3,0.4],"bastion":[4.1,44.5,1.9],"baptiste":[2.1,43.6,0.1],"pharah":[3.7,52.5,48],"freja":[2.2,41.2,4.1],"brigitte":[13.3,51.5,1.6],"venture":[1.8,52.7,0.4],"mercy":[1.6,44,0.4],"mauga":[5,45.2,6.3],"mizuki":[10.8,48.5,5.9],"mei":[5.8,49.1,4.8],"moira":[29.4,54.1,5],"lifeweaver":[4.5,47.8,0.4],"reinhardt":[12.4,56.7,4.3],"ramattra":[5.4,46.7,3.1],"reaper":[12.8,51.5,5.9],"lucio":[5.5,53.4,0.2],"wrecking-ball":[2.9,45.1,5.4],"roadhog":[3.6,43,1.1]},
+"blizzard-world":{"d-mon":[2.2,45,1.7],"d-va":[5.5,48.1,2.4],"ashe":[11.2,49.4,0.6],"ana":[23.1,45.1,3.4],"anran":[8,49.4,8.6],"illari":[5,47.1,0.1],"wuyang":[7.8,50.5,0.2],"widowmaker":[3.3,46.7,2.2],"winston":[11.5,52.4,14.8],"vendetta":[3.9,54.9,32.3],"echo":[5.6,49,1.6],"emre":[4.8,47.4,0.1],"orisa":[13.4,45.6,17.2],"cassidy":[13.6,45.8,2.7],"kiriko":[53.2,48.4,0.6],"genji":[10.2,49,2.6],"zarya":[4.8,44.8,33.8],"sierra":[18.1,46.7,5.6],"shion":[17,52.4,3.9],"sigma":[14.1,51.2,3.5],"symmetra":[4.5,51.9,7],"jetpack-cat":[3.5,46.4,28.7],"junker-queen":[5.7,53.9,16.4],"junkrat":[6.5,48.5,3.2],"juno":[14,52.3,0.2],"zenyatta":[13.2,51.1,2.9],"sojourn":[14.6,44.2,0.3],"soldier-76":[6.6,45.1,0.1],"sombra":[5.3,50.2,4.6],"torbjorn":[7.7,50.7,2.6],"tracer":[8.1,48.7,6.3],"doomfist":[5,47.6,43],"doctrine":[19.6,49.3,1.2],"domina":[6.6,52.1,3.2],"hazard":[3.2,45.3,1.3],"hudson":[14.8,49.2,6.2],"hanzo":[4.2,47.3,0.5],"bastion":[6.8,41.8,1.7],"baptiste":[3.9,43.7,0.1],"pharah":[4.3,52.1,55.3],"freja":[4,48.6,4.4],"brigitte":[6.6,49.4,0.7],"venture":[1.5,52.5,0.4],"mercy":[2.9,42.6,0.4],"mauga":[4.1,38.7,4.4],"mizuki":[8.5,48.7,4.4],"mei":[7.8,48.8,6.1],"moira":[25.4,48.6,5.7],"lifeweaver":[5.8,48.1,0.4],"reinhardt":[10.6,52.5,5.1],"ramattra":[7.6,45.8,3.4],"reaper":[12.8,50.6,5],"lucio":[2.3,45.1,0.1],"wrecking-ball":[2.4,44.3,5.7],"roadhog":[3.3,40.8,1.1]},
+"eichenwalde":{"d-mon":[2,42.6,1.4],"d-va":[4.3,44.2,1.9],"ashe":[8.4,47.3,0.2],"ana":[23,48.1,3.7],"anran":[8.2,51.2,8.7],"illari":[5.8,49.6,0.1],"wuyang":[8.4,50.8,0.2],"widowmaker":[1.6,40.2,1],"winston":[7.9,46.5,12.8],"vendetta":[3.4,51.1,31.8],"echo":[6.9,48.9,2],"emre":[4.5,48.4,0.1],"orisa":[14,47,17.3],"cassidy":[13.5,45.7,2.5],"kiriko":[50.6,48,0.6],"genji":[9.8,52.5,2.4],"zarya":[5.4,46.2,34.2],"sierra":[17.6,49.1,5.2],"shion":[13.5,48.6,3],"sigma":[14.5,52.5,3.7],"symmetra":[6.1,53.1,8.6],"jetpack-cat":[4.5,49.3,30.7],"junker-queen":[6,50.2,16],"junkrat":[8.8,50.7,3.8],"juno":[12.8,49.1,0.2],"zenyatta":[14.7,51,2.3],"sojourn":[13.9,41.3,0.4],"soldier-76":[6.4,41.9,0.2],"sombra":[4.5,50.2,4.7],"torbjorn":[9.6,53.5,6.2],"tracer":[6.7,45.2,5.9],"doomfist":[4.9,47.4,42.8],"doctrine":[18.9,46.3,1],"domina":[7,52.9,3.3],"hazard":[2.5,39.9,1.4],"hudson":[16.1,51,6.7],"hanzo":[5.4,40.7,0.7],"bastion":[8.2,43,2.3],"baptiste":[4.4,43.9,0.1],"pharah":[5.9,57.6,54.9],"freja":[3.6,45.9,4.3],"brigitte":[6.1,51.6,0.8],"venture":[1.6,50.2,0.3],"mercy":[3.1,41.9,0.4],"mauga":[3.9,38.6,4],"mizuki":[9.5,50.4,4.1],"mei":[9.1,51,6],"moira":[26,49.8,5.1],"lifeweaver":[5.2,42.9,0.4],"reinhardt":[13.8,52.5,5.5],"ramattra":[8.3,52.3,3.9],"reaper":[11.1,49,4.3],"lucio":[2.4,45.9,0.2],"wrecking-ball":[2.2,42.6,6.2],"roadhog":[3.4,40.4,1.4]},
+"hollywood":{"d-mon":[1.9,56.1,2],"d-va":[7.2,47.2,2.5],"ashe":[12,46.2,0.7],"ana":[25.4,46.6,3.2],"anran":[7.4,45.4,9],"illari":[6.1,50,0.1],"wuyang":[7.8,51.7,0.1],"widowmaker":[3.8,46.8,1.7],"winston":[11.8,52.5,14.7],"vendetta":[4.1,56.9,33.4],"echo":[5.9,51.1,1.5],"emre":[4.7,43.3,0.2],"orisa":[12.4,40.8,14.9],"cassidy":[12.7,43.9,2.3],"kiriko":[50.9,46.8,0.8],"genji":[10.8,49.9,2.9],"zarya":[5.2,48.1,34.8],"sierra":[17.8,48.3,5.9],"shion":[13.7,53.7,3.2],"sigma":[14.4,49.2,2.9],"symmetra":[6,52.5,8.3],"jetpack-cat":[2.9,42.3,29.3],"junker-queen":[5.3,50.8,14.9],"junkrat":[7,51.5,2.9],"juno":[12.8,50.1,0.2],"zenyatta":[13.3,51.1,2.5],"sojourn":[13.6,42,0.3],"soldier-76":[6.1,43,0.1],"sombra":[4.7,46.7,5.4],"torbjorn":[8,55,2.8],"tracer":[6.4,47.6,5.2],"doomfist":[5.1,46.3,43],"doctrine":[18.9,48.6,1.5],"domina":[6.3,52.6,3.6],"hazard":[3.5,43.3,1.3],"hudson":[16.8,47.3,7.5],"hanzo":[4.4,49.6,0.5],"bastion":[7.2,40.3,2.2],"baptiste":[4.1,44.2,0.1],"pharah":[4.5,50.8,55.3],"freja":[3.8,43.5,4.1],"brigitte":[6.8,51.7,0.7],"venture":[1.6,51.2,0.4],"mercy":[3.1,43.4,0.6],"mauga":[3.3,40,4.6],"mizuki":[8.9,47.2,4.5],"mei":[8.1,49.2,5.6],"moira":[26.3,50.3,5.7],"lifeweaver":[6.2,42.8,0.3],"reinhardt":[11.2,52.7,4.2],"ramattra":[7.3,45.9,3.3],"reaper":[13.9,49.5,4.5],"lucio":[2,45.8,0.2],"wrecking-ball":[1.9,47.9,6.9],"roadhog":[3.3,43.6,1.2]},
+"kings-row":{"d-mon":[1.9,43.4,1.7],"d-va":[4.4,43.5,1.4],"ashe":[11,51,0.2],"ana":[28.5,47.7,3.5],"anran":[7.3,47,7.9],"illari":[5.3,49.6,0],"wuyang":[8,47.9,0.1],"widowmaker":[7.7,52.8,3.9],"winston":[9,45.7,12],"vendetta":[3.4,51.8,31.1],"echo":[5,48.7,1.3],"emre":[4.3,49.4,0.1],"orisa":[13.5,45.1,18.6],"cassidy":[12.3,42.7,2.5],"kiriko":[50.5,49.4,1.1],"genji":[10.9,51,2.4],"zarya":[5.6,51.1,34.6],"sierra":[15.9,48.4,5.5],"shion":[13.9,50.5,3.9],"sigma":[13.4,52.8,3.5],"symmetra":[5.3,49.7,8.1],"jetpack-cat":[2.5,50.4,26.9],"junker-queen":[6.2,52.6,17.4],"junkrat":[7.2,49.5,3.7],"juno":[12.2,49.1,0.3],"zenyatta":[16.4,56,3.3],"sojourn":[13.9,43.3,0.3],"soldier-76":[5.4,45,0.1],"sombra":[3.9,40,4.3],"torbjorn":[7.1,50.7,1.7],"tracer":[6,40.4,4.9],"doomfist":[5.1,52.5,42.4],"doctrine":[19.4,48.3,1.1],"domina":[6.4,52.9,3.3],"hazard":[2.7,42.1,1.2],"hudson":[15.3,49.9,7.6],"hanzo":[5.3,47.6,0.4],"bastion":[8.4,43.3,1.9],"baptiste":[4.4,44.6,0.1],"pharah":[5.3,56.1,52.3],"freja":[3.5,48.6,4.1],"brigitte":[6.5,46.5,0.8],"venture":[1.5,54.1,0.3],"mercy":[2.7,46.9,0.4],"mauga":[3.8,42.1,4.7],"mizuki":[8.1,49.6,4.7],"mei":[11.6,55.2,10.8],"moira":[24.3,50.2,5.4],"lifeweaver":[5.2,41.6,0.3],"reinhardt":[14.2,55.6,5.1],"ramattra":[8.6,46,3.7],"reaper":[12.5,49.4,4.9],"lucio":[2.1,43.4,0.1],"wrecking-ball":[1.9,43,5.7],"roadhog":[3.2,39.5,1.3]},
+"midtown":{"d-mon":[1.9,36.9,1.5],"d-va":[3.3,46.6,1.6],"ashe":[12.7,50.8,0.5],"ana":[25.1,46,4.2],"anran":[7.1,51.6,8.6],"illari":[6.6,49.6,0.1],"wuyang":[8.7,51.3,0.2],"widowmaker":[3,46.2,1.4],"winston":[6,45.9,11.4],"vendetta":[3.1,52.1,32.9],"echo":[4.3,47.4,1.8],"emre":[5.1,48.1,0.2],"orisa":[14.5,48.3,16.6],"cassidy":[13.8,45.5,2.1],"kiriko":[51.4,48.7,0.8],"genji":[9.6,52.8,2.5],"zarya":[5.5,49.1,36.9],"sierra":[18.2,46.7,6.1],"shion":[15.8,50.6,3.7],"sigma":[17.2,51.8,4.1],"symmetra":[5.5,54.8,9.8],"jetpack-cat":[2.2,41.6,28.5],"junker-queen":[6.3,56.7,17.1],"junkrat":[6.6,49.8,3],"juno":[12.6,47.4,0.1],"zenyatta":[15.5,52.2,2.8],"sojourn":[16.4,45.7,0.4],"soldier-76":[6.9,43.3,0.2],"sombra":[4.3,49.2,5],"torbjorn":[7.6,51.1,2.3],"tracer":[7.2,47.4,6.2],"doomfist":[4.6,49.9,42.4],"doctrine":[20.7,48.4,1.5],"domina":[8,56.3,4.1],"hazard":[2.3,38,1.1],"hudson":[16.2,47.9,6.6],"hanzo":[5.7,50.7,0.5],"bastion":[8,42.3,1.9],"baptiste":[4,45.6,0],"pharah":[4.2,52.8,52.9],"freja":[2.9,47.7,3.8],"brigitte":[5.4,53.3,0.7],"venture":[1.3,53,0.4],"mercy":[2.4,47.4,0.5],"mauga":[4.3,40.2,4.1],"mizuki":[9.2,43.9,4.2],"mei":[8.6,49,6.7],"moira":[24.5,50.1,5.9],"lifeweaver":[5.4,45.2,0.3],"reinhardt":[12.3,48.6,5.4],"ramattra":[8.9,44.4,3.1],"reaper":[10.4,47.1,3.6],"lucio":[2.1,48.8,0],"wrecking-ball":[1.7,43.1,6],"roadhog":[3.3,43.9,1.3]},
+"neon-junction":{"d-mon":[2.3,48.5,1.6],"d-va":[3,40.1,1.2],"ashe":[12.7,48.6,0.5],"ana":[26.5,49.9,3.9],"anran":[7.8,49.7,8.4],"illari":[4.5,46.7,0.3],"wuyang":[9.3,52.2,0.2],"widowmaker":[4.8,51.9,2],"winston":[6.2,46.4,11.2],"vendetta":[3.2,50.7,31.6],"echo":[3.7,47.8,1.6],"emre":[4.4,48.3,0.2],"orisa":[15.9,48.2,17.6],"cassidy":[13.2,47.7,3],"kiriko":[49.7,47.4,0.8],"genji":[8.7,48.4,3.1],"zarya":[6.1,47.5,36.5],"sierra":[17.7,47.9,7],"shion":[17.2,54.8,3.8],"sigma":[13.6,51.4,4],"symmetra":[4.1,52.6,6.1],"jetpack-cat":[2.1,45.7,26.6],"junker-queen":[6.8,56,18.6],"junkrat":[7.4,51.4,3],"juno":[14,51.1,0.3],"zenyatta":[15.8,52.1,3.4],"sojourn":[16.3,43.6,0.4],"soldier-76":[5.9,43.9,0],"sombra":[4.2,46.5,5.4],"torbjorn":[7.1,49.8,1.4],"tracer":[6.4,45.8,6.2],"doomfist":[4.3,46.5,42.2],"doctrine":[20.3,46.8,1.4],"domina":[8.2,50.4,3.8],"hazard":[2.4,46.8,1.1],"hudson":[15,50.3,6.2],"hanzo":[5.1,51.4,0.6],"bastion":[9,46.3,2],"baptiste":[3.5,47.8,0.1],"pharah":[4.2,49.6,51.8],"freja":[3.7,41.8,5.1],"brigitte":[6.2,46.8,0.8],"venture":[1.6,60,0.3],"mercy":[2.7,47.2,0.7],"mauga":[4.1,44.5,4.5],"mizuki":[9.2,52.8,4.4],"mei":[10,53.4,6.9],"moira":[24.9,50.1,5.8],"lifeweaver":[5.5,44,0.4],"reinhardt":[13.4,54.2,5.3],"ramattra":[8.7,48.7,3.5],"reaper":[11,47.9,4],"lucio":[1.7,43.1,0.2],"wrecking-ball":[1.6,49.9,5.8],"roadhog":[3.5,37.9,0.8]},
+"numbani":{"d-mon":[1.9,53.5,1],"d-va":[11,49.2,5.3],"ashe":[12.3,48.7,0.6],"ana":[20.1,44.8,3.6],"anran":[7.3,47.5,8.4],"illari":[4.5,43.5,0.1],"wuyang":[6.6,52.7,0.2],"widowmaker":[2,43.1,1.4],"winston":[14.3,52,17.5],"vendetta":[3.8,54.3,34.9],"echo":[8.4,51.2,2],"emre":[4.7,44.6,0.1],"orisa":[12.6,47.3,15.4],"cassidy":[12.9,43.9,2.2],"kiriko":[54.5,48.3,0.7],"genji":[11.9,55.3,2.6],"zarya":[4.6,45.3,32.6],"sierra":[21,49.9,6],"shion":[12.8,51.7,3.1],"sigma":[11.4,49.1,3.2],"symmetra":[4.1,50,6.6],"jetpack-cat":[5,51.6,29.8],"junker-queen":[4.3,48,14],"junkrat":[6.6,49.6,3.3],"juno":[15.3,52.3,0.2],"zenyatta":[10.6,51,1.9],"sojourn":[12.2,40.2,0.4],"soldier-76":[7.6,47.5,0.1],"sombra":[5.2,50.1,4.9],"torbjorn":[7.4,52.6,2.3],"tracer":[5.9,48.5,6.2],"doomfist":[4.6,47.5,46.2],"doctrine":[21.1,48.8,1.2],"domina":[5.7,50.3,3.7],"hazard":[4.5,47.6,1.6],"hudson":[17.1,48.6,7.3],"hanzo":[3.8,49.2,0.6],"bastion":[6.9,46.1,1.9],"baptiste":[4.8,43.2,0.1],"pharah":[4.8,54.3,53.9],"freja":[4.4,46.4,4.2],"brigitte":[5.6,44.8,1],"venture":[1.2,52.1,0.2],"mercy":[4.1,43,0.3],"mauga":[3.7,45.8,2.7],"mizuki":[8,52.1,4.7],"mei":[6.6,46.5,3.9],"moira":[25.1,50,5.9],"lifeweaver":[7.7,47.4,0.2],"reinhardt":[9.3,51.1,3.9],"ramattra":[6,46,3.4],"reaper":[14.2,48.5,4.8],"lucio":[2.1,51,0],"wrecking-ball":[2.4,46.9,6.8],"roadhog":[3.6,45.1,1.3]},
+"paraiso":{"d-mon":[2.4,46.5,1.4],"d-va":[7.2,50.7,2.3],"ashe":[12.7,49.4,0.4],"ana":[24,46.9,3.6],"anran":[7.7,50.1,9.4],"illari":[5,45.2,0.1],"wuyang":[8,49.2,0.1],"widowmaker":[3.8,46.8,1.6],"winston":[12.2,53.9,13.6],"vendetta":[4,53.1,35.7],"echo":[6.2,52.7,2],"emre":[4.6,46.5,0.1],"orisa":[13.8,43.2,16.3],"cassidy":[13.8,42.9,2.3],"kiriko":[52.6,48.8,1.1],"genji":[11,51.7,2.6],"zarya":[4.8,48.6,33.9],"sierra":[18.9,49.8,6.1],"shion":[15,53.4,3.4],"sigma":[13.7,51.8,2.5],"symmetra":[4.1,51.4,5.9],"jetpack-cat":[3.2,52.5,30.2],"junker-queen":[5.5,54,15.7],"junkrat":[5.6,47.9,2.9],"juno":[13.5,50,0.1],"zenyatta":[12.3,53.2,2.7],"sojourn":[13.7,44.4,0.4],"soldier-76":[6.7,45.1,0.2],"sombra":[5.2,44.9,4.8],"torbjorn":[7.5,52.4,1.9],"tracer":[6.8,47.5,6.2],"doomfist":[4.6,49.1,45.1],"doctrine":[19.5,49.4,1.3],"domina":[6.3,51.6,3.3],"hazard":[4.2,46.8,1.8],"hudson":[16.9,49,6.9],"hanzo":[4.1,47.1,0.4],"bastion":[6.9,45.6,1.5],"baptiste":[3.8,43.6,0.1],"pharah":[4.3,56.3,55.9],"freja":[4,44.4,4.4],"brigitte":[6.5,50.7,0.8],"venture":[1.6,52.3,0.4],"mercy":[3.3,52.1,0.4],"mauga":[3.5,37.7,4.3],"mizuki":[8.6,48.7,4.1],"mei":[7,47.5,4.3],"moira":[25.7,49,5.4],"lifeweaver":[6.6,46.2,0.5],"reinhardt":[9.4,54.2,4.4],"ramattra":[6.8,44.2,3.6],"reaper":[13.2,48.9,5],"lucio":[2.2,46.4,0.1],"wrecking-ball":[1.7,40.4,6.4],"roadhog":[3.9,42.5,1.3]},
+"colosseo":{"d-mon":[2.8,53.5,1.6],"d-va":[3.6,42.6,1.5],"ashe":[9.5,49.5,0.3],"ana":[25.4,43.6,3.9],"anran":[7.7,50.7,7.8],"illari":[2.4,52.7,0],"wuyang":[8.3,52.5,0.2],"widowmaker":[2,45.4,1.2],"winston":[10.1,51.7,9.3],"vendetta":[3.8,55.6,29.9],"echo":[5.2,51.4,1.7],"emre":[3.9,47.1,0.1],"orisa":[13.6,45,22.2],"cassidy":[18.4,44.9,3.6],"kiriko":[52.2,48.6,1],"genji":[13.1,51.5,2.4],"zarya":[5.4,47.8,32.3],"sierra":[14.3,51.2,5],"shion":[23.3,54.3,5.2],"sigma":[9.6,49.3,2.3],"symmetra":[1.5,48.6,3.9],"jetpack-cat":[3.3,49.9,27.2],"junker-queen":[10.2,57,23.7],"junkrat":[4,49.9,2.2],"juno":[14.1,51.6,0.2],"zenyatta":[13.2,56.1,4.6],"sojourn":[15.8,45.2,0.3],"soldier-76":[6.3,47.3,0.2],"sombra":[5.1,51.3,3.5],"torbjorn":[4.7,53.7,1.8],"tracer":[12.5,50.7,6.8],"doomfist":[7.3,54,42],"doctrine":[20.9,49.2,0.9],"domina":[4.5,53.8,2.5],"hazard":[4.2,42.5,1.3],"hudson":[21.2,52.6,6.9],"hanzo":[3.8,50.5,0.4],"bastion":[4.8,40.5,2],"baptiste":[2.4,49.7,0.1],"pharah":[4,48.9,51.9],"freja":[3.2,47.8,4.7],"brigitte":[10,52.7,1.4],"venture":[1.6,53.9,0.3],"mercy":[1.8,43.5,0.4],"mauga":[4.1,41.7,5.8],"mizuki":[8.6,49.7,5.7],"mei":[5,52.8,4.5],"moira":[23.7,51.7,4.9],"lifeweaver":[4.9,51.2,0.5],"reinhardt":[12.9,56,4.5],"ramattra":[5.6,47.5,2.9],"reaper":[10.4,51.2,5.2],"lucio":[3.6,49.8,0.2],"wrecking-ball":[3,54.9,5.8],"roadhog":[3,39.5,1.2]},
+"esperanca":{"d-mon":[3,46.9,1.4],"d-va":[4.7,48.8,1.5],"ashe":[6.5,49.1,0.2],"ana":[20,44.5,3.9],"anran":[7.3,55.1,7.3],"illari":[1.9,44.8,0],"wuyang":[8.4,50.6,0.2],"widowmaker":[1.1,40.7,0.6],"winston":[12.9,52,9.5],"vendetta":[3.8,49.4,29.3],"echo":[6.4,50.4,2.2],"emre":[3.7,48.7,0.1],"orisa":[12.7,46.1,22.5],"cassidy":[19.6,46.3,3.5],"kiriko":[54.9,50.9,1],"genji":[13.3,53.1,2.6],"zarya":[4.7,47.5,31.5],"sierra":[14,50.7,4.5],"shion":[25.9,55,5],"sigma":[7.6,50.2,2.1],"symmetra":[1.4,51.5,4.2],"jetpack-cat":[3.6,47.3,29.3],"junker-queen":[11.3,55.7,23.3],"junkrat":[3.7,54.4,2.2],"juno":[16,51.1,0.2],"zenyatta":[9.9,54,4.1],"sojourn":[15.2,46.2,0.2],"soldier-76":[7.3,47.8,0.1],"sombra":[6.2,51.7,3.4],"torbjorn":[4.5,55.1,1.6],"tracer":[13.6,47.8,6.3],"doomfist":[7.7,52,41.3],"doctrine":[19.7,48.6,0.7],"domina":[4.1,53.8,1.8],"hazard":[4.6,45.4,1.4],"hudson":[22.1,47.9,7],"hanzo":[2.2,47.3,0.2],"bastion":[4.3,43.3,1.8],"baptiste":[2.4,42.4,0.2],"pharah":[3.9,52.4,53.3],"freja":[3.1,49.3,4.9],"brigitte":[12.3,52,1.2],"venture":[1.6,51.3,0.2],"mercy":[1.8,45.5,0.5],"mauga":[4.5,41.7,6.2],"mizuki":[8.3,50.5,5.9],"mei":[4.7,50.4,4.3],"moira":[24.8,53,5],"lifeweaver":[4.9,47.2,0.4],"reinhardt":[12.1,55.1,4.4],"ramattra":[4.6,48.2,2.6],"reaper":[10.9,50.8,6.2],"lucio":[4.7,49.2,0.1],"wrecking-ball":[2.7,47,6.3],"roadhog":[2.9,42.6,1.1]},
+"new-queen-street":{"d-mon":[3.2,49.3,1.6],"d-va":[4.3,49.7,1.5],"ashe":[6.9,47.8,0.1],"ana":[22,45.3,4],"anran":[6.8,50.6,7.3],"illari":[2,53.7,0.1],"wuyang":[8.6,53.2,0.1],"widowmaker":[1.2,39.5,0.7],"winston":[10.8,52.5,9.1],"vendetta":[3.7,51.8,29.4],"echo":[4.8,48.6,1.7],"emre":[3.8,51.1,0.1],"orisa":[14.4,48,22.2],"cassidy":[19,47,3.9],"kiriko":[53.8,49.7,1],"genji":[13,50.8,2.3],"zarya":[4.8,46.9,32.1],"sierra":[14.7,51.5,5],"shion":[26,56.8,5.2],"sigma":[8.6,52,2.1],"symmetra":[1.3,53.3,3.8],"jetpack-cat":[3.5,43.4,28.4],"junker-queen":[10,55.1,22.9],"junkrat":[3.4,48.9,2.5],"juno":[15.7,53.6,0.2],"zenyatta":[11.7,56.7,4],"sojourn":[16.3,45.9,0.3],"soldier-76":[10.2,54.2,0.5],"sombra":[6.6,49.5,3.4],"torbjorn":[4.4,52.5,1.6],"tracer":[14,48.8,6.5],"doomfist":[7.4,50.7,41.6],"doctrine":[20.1,47.3,0.9],"domina":[4.3,52.3,2.3],"hazard":[4.2,41.4,1.5],"hudson":[21.1,47.8,7.6],"hanzo":[3,49.5,0.3],"bastion":[4.2,39.9,2],"baptiste":[2.5,44.1,0.1],"pharah":[3.5,50.3,53],"freja":[3.1,46.7,4.2],"brigitte":[10,52.1,1.5],"venture":[1.4,52.1,0.3],"mercy":[2,45.6,0.4],"mauga":[4.5,45.6,5.6],"mizuki":[8.7,50.6,5.7],"mei":[4.8,52.9,4.3],"moira":[24.2,51.6,5.1],"lifeweaver":[4.8,48.9,0.4],"reinhardt":[11.9,55.3,4.7],"ramattra":[5.3,44.4,3],"reaper":[9.5,49.8,5.3],"lucio":[3.9,45.5,0.2],"wrecking-ball":[3.4,48.8,6.1],"roadhog":[3.1,41.8,0.8]},
+"runasapi":{"d-mon":[3.2,53.4,1.3],"d-va":[3.5,44.4,1.4],"ashe":[5.6,48.8,0.2],"ana":[20.3,45.5,4.2],"anran":[7.7,50.8,7.6],"illari":[2,50.6,0],"wuyang":[8.5,54.4,0.2],"widowmaker":[1,36.6,0.7],"winston":[9.7,50.8,9.4],"vendetta":[4.2,52.7,28.8],"echo":[5.1,47.4,1.7],"emre":[3.5,50.3,0.2],"orisa":[13.8,46.6,22.6],"cassidy":[20.6,47,3.8],"kiriko":[53.8,49.6,0.8],"genji":[12.3,52.7,2.3],"zarya":[5.4,49.1,31.7],"sierra":[14.4,52.7,5],"shion":[26.7,55,5.2],"sigma":[8.2,50.9,2.2],"symmetra":[1.4,45.2,3.9],"jetpack-cat":[3.6,43.9,28.6],"junker-queen":[11.4,56.2,22.7],"junkrat":[3.6,46.4,2.3],"juno":[16.4,53.1,0.2],"zenyatta":[11.1,51,4.1],"sojourn":[15.8,45.7,0.2],"soldier-76":[8.2,48.6,0.2],"sombra":[6.1,51.1,3.3],"torbjorn":[4.7,52.4,1.7],"tracer":[13.6,50,6.5],"doomfist":[7.5,52.3,41.8],"doctrine":[19.5,48.1,1],"domina":[4.1,52.6,2.4],"hazard":[4.5,45.4,1.6],"hudson":[21.4,50.3,7.3],"hanzo":[2.5,47.9,0.3],"bastion":[4.6,43,1.9],"baptiste":[2.2,40.8,0],"pharah":[3.8,51.7,52.6],"freja":[2.8,45.8,4.9],"brigitte":[11.3,53,1.7],"venture":[1.7,52.9,0.3],"mercy":[2,49.4,0.4],"mauga":[5,40.5,5.8],"mizuki":[8.9,49.5,6.1],"mei":[4.6,54.8,4.6],"moira":[25,52.3,5],"lifeweaver":[4.7,50.8,0.5],"reinhardt":[12.5,56.7,4.6],"ramattra":[5.2,45.1,2.9],"reaper":[10.2,49.3,5],"lucio":[4.5,47.3,0.1],"wrecking-ball":[2.9,47.8,5.6],"roadhog":[3.1,42.1,0.8]}
+};
+var TIER_VAL = {S:7, A:5, B:3.2, C:1.6, D:0.2};
+var ROLE_JP = {tank:"タンク", dps:"ダメージ", support:"サポート"};
+
+var state = {mode:"all", map:MAPS.filter(function(m){return m.id==="kings-row";})[0], role:"dps", showAll:false,
+  tab:"recommend", usageRole:"dps", usageMap:"all"};
+
+function el(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function scoreHero(h, map){
+  var fit = 0, contrib = [];
+  for (var i=0;i<6;i++){ var c = map.t[i]*h.fit[i]; fit += c; contrib.push(c); }
+  return {total: TIER_VAL[h.t] + fit*0.5 + ((map.bonus&&map.bonus[h.id])||0), fit:fit, contrib:contrib};
+}
+function ranked(){
+  return HEROES.filter(function(h){return h.r===state.role;})
+    .map(function(h){ var s=scoreHero(h,state.map); return {h:h,total:s.total,contrib:s.contrib}; })
+    .sort(function(a,b){return b.total-a.total;});
+}
+function reasonsFor(r){
+  var idx = r.contrib.map(function(c,i){return [c,i];})
+    .filter(function(p){return p[0]>=3;})
+    .sort(function(a,b){return b[0]-a[0];}).slice(0,2);
+  var out = idx.map(function(p){return REASON[p[1]];});
+  if (r.h.t==="S") out.push("今シーズンの環境トップ（Sティア）");
+  else if (r.h.t==="A") out.push("環境上位（Aティア）で安定して強い");
+  if (!out.length) out.push("このマップでも役割を果たせる無難な選択");
+  return out.slice(0,3);
+}
+
+function renderModes(){
+  el("modes").innerHTML = MODES.map(function(m){
+    return '<button data-mode="'+m[0]+'" aria-pressed="'+(state.mode===m[0])+'">'+m[1]+'</button>';
+  }).join("");
+}
+function renderMaps(){
+  var list = MAPS.filter(function(m){return state.mode==="all"||m.m===state.mode;});
+  el("maps").innerHTML = list.map(function(m){
+    var sel = m===state.map;
+    return '<button class="mapbtn m-'+m.m+'" data-map="'+m.id+'" aria-pressed="'+sel+'" '+
+      'aria-label="'+esc(m.n)+'（'+MODE_JP[m.m]+'）">'+
+      '<img src="assets/maps/'+m.id+'.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">'+
+      '<span class="mlabel"><span class="mn">'+esc(m.n)+(m.nw?' <span class="new">NEW</span>':'')+'</span>'+
+      '<span class="mm">'+MODE_JP[m.m]+'</span></span></button>';
+  }).join("");
+  var chips = state.map.t.map(function(v,i){
+    return v>=2 ? '<span>'+TRAIT_JP[i]+' <b>'+TRAIT_LV[v]+'</b></span>' : "";
+  }).join("");
+  el("traits").innerHTML = chips || '<span>バランス型のマップ</span>';
+}
+function renderRoles(){
+  var btns = el("roles").querySelectorAll("button");
+  btns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.role===state.role ? "true":"false"); });
+}
+function cardHTML(r, rank, maxTotal){
+  var h=r.h, pct=Math.max(8, Math.round(r.total/maxTotal*100));
+  return '<button class="card'+(rank===1?' first':'')+'" data-hero="'+h.id+'" aria-label="'+esc(h.n)+'のパークを見る">'+
+    '<span class="top"><img src="assets/portraits/'+h.id+'.jpg" alt="'+esc(h.n)+'">'+
+    '<span><span class="rank">'+rank+'<small>位</small></span> '+
+    '<span class="name">'+esc(h.n)+'</span>'+
+    '<span class="badges"><span class="badge t'+h.t+'">'+h.t+'ティア</span>'+
+    '<span class="badge arch">'+esc(h.a)+'</span></span></span></span>'+
+    '<span class="fitbar"><i style="width:'+pct+'%"></i></span>'+
+    '<span class="fitlabel"><span>マップ相性＋環境</span><b>'+r.total.toFixed(1)+'</b></span>'+
+    '<ul class="reasons">'+reasonsFor(r).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+
+    '<span class="heronote" style="display:block">'+esc(h.note)+'</span>'+
+    '<span class="tap">パークを見る</span></button>';
+}
+var heroMapId = null;
+function renderHero(){
+  if (heroMapId === state.map.id) return;
+  heroMapId = state.map.id;
+  el("maphero").innerHTML =
+    '<img src="assets/maps/'+state.map.id+'.jpg" alt="'+esc(state.map.n)+'のマップ写真" onerror="this.remove()">'+
+    '<span class="hlabel"><span class="hmode">'+MODE_JP[state.map.m]+'</span>'+
+    '<span class="hname">'+esc(state.map.n)+'</span></span>';
+}
+function renderResults(){
+  renderHero();
+  var list = ranked(), top = list.slice(0,3), rest = list.slice(3);
+  el("where").innerHTML = esc(state.map.n)+' × <em>'+ROLE_JP[state.role]+'</em> のおすすめ';
+  el("cards").innerHTML = top.map(function(r,i){return cardHTML(r,i+1,list[0].total);}).join("");
+  var mb = el("morebtn");
+  mb.textContent = state.showAll ? "4位以下を閉じる" : "4位以下も見る（全"+list.length+"人）";
+  mb.setAttribute("aria-expanded", state.showAll ? "true":"false");
+  el("restlist").hidden = !state.showAll;
+  el("restlist").innerHTML = rest.map(function(r,i){
+    return '<button class="restrow" data-hero="'+r.h.id+'">'+
+      '<span class="rnum">'+(i+4)+'</span>'+
+      '<img src="assets/portraits/'+r.h.id+'.jpg" alt="">'+
+      '<span class="rname">'+esc(r.h.n)+'</span>'+
+      '<span class="badge t'+r.h.t+'">'+r.h.t+'</span>'+
+      '<span class="rarch">'+esc(r.h.a)+'</span></button>';
+  }).join("");
+}
+function perkHTML(p, category, side, status){
+  var statusJP = status==="rec" ? "おすすめ" : (status==="tie" ? "互角" : "もう一方");
+  return '<div class="perk'+(status==="rec"?' rec':(status==="tie"?' tie':''))+'">'+
+    '<span class="tag">'+category+'（'+side+'）・'+statusJP+'</span>'+
+    '<div class="pname">'+esc(p[0])+'</div>'+
+    '<div class="pen">'+esc(p[1])+'</div>'+
+    '<div class="peff">'+esc(p[2])+'</div>'+
+    '<div class="pwhen"><b>'+(status==="alt"?'こんな時はこっち':'選ぶ理由')+'：</b>'+esc(p[4])+'</div>'+
+    '<div class="votebar"><i style="width:'+p[3]+'%"></i></div>'+
+    '<div class="votelabel">人気度 '+p[3]+'%（owperks投票）</div></div>';
+}
+function perkSection(title, category, stars, lv, perks){
+  var tie = perks[0][3] === perks[1][3];
+  var recIdx = perks[0][3] > perks[1][3] ? 0 : 1;
+  var sides = ["左","右"];
+  return '<div class="perksec"><h3><span class="stars">'+stars+'</span>'+title+
+    '<span class="lv">'+lv+'・左から右の順</span></h3><div class="perks">'+
+    perks.map(function(p,i){
+      return perkHTML(p, category, sides[i], tie ? "tie" : (i===recIdx ? "rec" : "alt"));
+    }).join("")+'</div></div>';
+}
+function openSheet(id){
+  var h = HEROES.filter(function(x){return x.id===id;})[0];
+  if(!h) return;
+  el("sheet").innerHTML =
+    '<div class="head"><img src="assets/portraits/'+h.id+'.jpg" alt="'+esc(h.n)+'">'+
+    '<div><div class="name" id="sheetName">'+esc(h.n)+'</div>'+
+    '<div class="sub">'+ROLE_JP[h.r]+' ・ '+h.t+'ティア ・ '+esc(h.a)+'</div></div>'+
+    '<button class="closebtn" id="closeSheet" aria-label="閉じる">×</button></div>'+
+    '<p style="margin:12px 0 0;line-height:1.6;font-weight:500">'+esc(h.note)+'</p>'+
+    perkSection("マイナー・パーク","マイナー","★","レベル2で選択",h.minor)+
+    perkSection("メジャー・パーク","メジャー","★★","レベル3で選択",h.major)+
+    '<p class="foot">左右はゲーム内のパーク選択画面の位置。人気度はowperks.comのコミュニティ投票割合（2026年12月19日確認）で、同率は「互角」と表示。効果はシーズン6（5v5）のもの。</p>'+
+    '<p class="report"><a href="https://docs.google.com/forms/d/e/1FAIpQLScWQ1ArUWZEXDiJrysMYwJGNfvqSXHEC4H36ur5u_OBCNWncg/viewform" target="_blank" rel="noopener">'+esc(h.n)+'のパーク、ここが違う → 報告する ↗</a></p>';
+  el("sheetBack").classList.add("open");
+  el("closeSheet").focus();
+}
+function closeSheet(){ el("sheetBack").classList.remove("open"); }
+
+/* ===== 使用率タブ ===== */
+function renderUsageMapOptions(){
+  var html = '<option value="all">すべてのマップ</option>';
+  MODES.slice(1).forEach(function(md){
+    html += '<optgroup label="'+md[1]+'">';
+    MAPS.filter(function(m){return m.m===md[0];}).forEach(function(m){
+      html += '<option value="'+m.id+'">'+esc(m.n)+'</option>';
+    });
+    html += '</optgroup>';
+  });
+  el("usageMap").innerHTML = html;
+  el("usageMap").value = state.usageMap;
+}
+function renderUsage(){
+  el("usageRoles").querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.urole===state.usageRole ? "true":"false");
+  });
+  var map = MAPS.filter(function(m){return m.id===state.usageMap;})[0];
+  el("usageHero").innerHTML = map ?
+    '<div class="maphero"><img src="assets/maps/'+map.id+'.jpg" alt="'+esc(map.n)+'のマップ写真" onerror="this.remove()">'+
+    '<span class="hlabel"><span class="hmode">'+MODE_JP[map.m]+'</span>'+
+    '<span class="hname">'+esc(map.n)+'</span></span></div>' : "";
+  el("usageWhere").innerHTML = (map ? esc(map.n) : "すべてのマップ")+
+    ' × <em>'+ROLE_JP[state.usageRole]+'</em> の使用率';
+  var data = RATES[state.usageMap] || {};
+  var list = HEROES.filter(function(h){return h.r===state.usageRole && data[h.id];})
+    .map(function(h){ return {h:h, pick:data[h.id][0], win:data[h.id][1], ban:data[h.id][2]}; })
+    .sort(function(a,b){ return b.pick-a.pick || b.win-a.win; });
+  var maxPick = list.length ? list[0].pick : 1;
+  el("ratelist").innerHTML = list.map(function(r,i){
+    var pct = Math.max(3, Math.round(r.pick/maxPick*100));
+    return '<button class="raterow'+(i<3?' top':'')+'" data-hero="'+r.h.id+'" aria-label="'+esc(r.h.n)+'のパークを見る">'+
+      '<span class="rnum">'+(i+1)+'</span>'+
+      '<img src="assets/portraits/'+r.h.id+'.jpg" alt="">'+
+      '<span><span class="rname">'+esc(r.h.n)+'</span> '+
+      '<span class="rsub">'+r.h.t+'ティア ・ '+esc(r.h.a)+'</span>'+
+      '<span class="ratebar"><i style="width:'+pct+'%"></i></span></span>'+
+      '<span class="ratenums"><span class="pick"><small>使用率</small>'+r.pick.toFixed(1)+'%</span><br>'+
+      '<span class="winban">勝率 <b>'+r.win.toFixed(1)+'%</b> ・ BAN <b>'+r.ban.toFixed(1)+'%</b></span></span>'+
+      '</button>';
+  }).join("");
+}
+function switchTab(tab){
+  state.tab = tab;
+  el("tabRecommend").setAttribute("aria-selected", tab==="recommend" ? "true":"false");
+  el("tabUsage").setAttribute("aria-selected", tab==="usage" ? "true":"false");
+  el("panelRecommend").hidden = tab!=="recommend";
+  el("panelUsage").hidden = tab!=="usage";
+  if (tab==="usage") renderUsage();
+}
+
+function renderAll(){ renderModes(); renderMaps(); renderRoles(); renderResults(); renderUsageMapOptions(); renderUsage(); }
+
+el("modes").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-mode]"); if(!b)return;
+  state.mode=b.dataset.mode; renderModes(); renderMaps();
+});
+el("maps").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-map]"); if(!b)return;
+  state.map = MAPS.filter(function(m){return m.id===b.dataset.map;})[0];
+  renderMaps(); renderResults();
+  if (window.matchMedia("(max-width:820px)").matches)
+    el("step2").scrollIntoView({behavior:"smooth",block:"start"});
+});
+el("roles").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-role]"); if(!b)return;
+  state.role=b.dataset.role; renderRoles(); renderResults();
+});
+el("morebtn").addEventListener("click",function(){
+  state.showAll=!state.showAll; renderResults();
+});
+el("tabRecommend").addEventListener("click",function(){ switchTab("recommend"); });
+el("tabUsage").addEventListener("click",function(){ switchTab("usage"); });
+el("usageRoles").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-urole]"); if(!b)return;
+  state.usageRole=b.dataset.urole; renderUsage();
+});
+el("usageMap").addEventListener("change",function(e){
+  state.usageMap=e.target.value; renderUsage();
+});
+document.addEventListener("click",function(e){
+  var c=e.target.closest("[data-hero]");
+  if(c){ openSheet(c.dataset.hero); return; }
+  if(e.target.id==="closeSheet" || e.target.id==="sheetBack") closeSheet();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") closeSheet();
+});
+renderAll();
+</script>
+</body>
+</html>
