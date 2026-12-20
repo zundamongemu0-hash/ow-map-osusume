@@ -356,7 +356,7 @@ footer a{color:var(--accent);font-weight:700}
 </head>
 <body>
 <div class="wrap">
-  <p class="meta"><span class="season">シーズン6「影の行方」対応</span><span>2026年12月19日更新</span><span>マップ特性 × 環境ティアで判定</span></p>
+  <p class="meta"><span class="season">シーズン6「影の行方」対応</span><span>2026年12月20日更新</span><span>マップ特性 × 環境ティアで判定</span></p>
 
   <div class="tabs" role="tablist" aria-label="表示切り替え">
     <button role="tab" id="tabRecommend" aria-selected="true" aria-controls="panelRecommend">おすすめ<small>RECOMMEND</small></button>
@@ -418,7 +418,7 @@ footer a{color:var(--accent);font-weight:700}
     <div class="ratelist" id="ratelist"></div>
 
     <div class="usage-note">
-      <p style="margin:0"><b>出典：</b>Blizzard公式「ヒーロー統計」（2026年12月19日取得）<a href="https://overwatch.blizzard.com/ja-jp/rates/?input=PC&amp;map=all-maps&amp;region=Asia&amp;role=All&amp;rq=1&amp;tier=All" target="_blank" rel="noopener">全ティア</a>／<a href="https://overwatch.blizzard.com/ja-jp/rates/?input=PC&amp;map=all-maps&amp;region=Asia&amp;role=All&amp;rq=1&amp;tier=Grandmaster" target="_blank" rel="noopener">グランドマスター＆チャンピオン</a></p>
+      <p style="margin:0"><b>出典：</b>Blizzard公式「ヒーロー統計」（2026年12月19日取得。ジャンカー・クイーンの弱体化＝12月19日パッチ前の数字を含みます）<a href="https://overwatch.blizzard.com/ja-jp/rates/?input=PC&amp;map=all-maps&amp;region=Asia&amp;role=All&amp;rq=1&amp;tier=All" target="_blank" rel="noopener">全ティア</a>／<a href="https://overwatch.blizzard.com/ja-jp/rates/?input=PC&amp;map=all-maps&amp;region=Asia&amp;role=All&amp;rq=1&amp;tier=Grandmaster" target="_blank" rel="noopener">グランドマスター＆チャンピオン</a></p>
       <p style="margin:6px 0 0"><b>集計条件：</b>PC（マウス＆キーボード）／アジア地域／ライバル・プレイ（ロールキュー）。ランク帯は全ティア／グランドマスター＆チャンピオンの切り替えで、どちらも公式の区分そのままの数値です。公式ページの仕様で、最新パッチ導入時点以降のデータ（更新まで最大1日）。使用率は公式のピック率（プレイ時間ベース）で、勝率・BAN率も同じ条件のデータです。マップを選ぶと、どのランク帯でもそのマップだけの集計に切り替わります。「—」は公式ページでその組み合わせの値が公開されていないものです（主にグランドマスター＆チャンピオン帯のマップ別）。グランドマスター＆チャンピオン帯×マップ別は対象試合が限られるため、勝率などの数値が大きく振れることがあります。</p>
     </div>
   </div>
@@ -437,7 +437,7 @@ footer a{color:var(--accent);font-weight:700}
     <p>おすすめは「マップの特性（射線の長さ・高台・狭さ・高低差・裏取りやすさ）とキャラの相性」に、今シーズンの環境ティア（Blizzard公式統計ベース、グランドマスター帯の勝率）を重ねた目安。味方の構成や相手のピック次第で最適解は変わるので、最終判断は試合の流れで。</p>
     <p>パーク名・マイナー／メジャーの区分・左右・効果は、公式日本語ヒーローページと2026年12月8日のシーズン6パッチ（5v5）で照合済み。「人気度」はパーク投票サイト
     <a href="https://owperks.com/en" target="_blank" rel="noopener">owperks.com</a> のコミュニティ投票割合（2026年12月19日確認）で、おすすめ表示はその多数派（同率は「互角」）。ティアは
-    <a href="https://esports.gg/news/overwatch/overwatch-hero-tier-list/" target="_blank" rel="noopener">esports.gg のシーズン6ティアリスト</a>（2026年12月中旬）に基づく。使用率タブのピック率・勝率・BAN率はBlizzard公式「ヒーロー統計」（PC／アジア／ライバル・プレイ ロールキュー、全ティア／グランドマスター＆チャンピオン切り替え、2026年12月19日取得）のマップ別実データ。マップ・キャラ画像の権利はBlizzard Entertainmentに帰属します。</p>
+    <a href="https://esports.gg/news/overwatch/overwatch-hero-tier-list/" target="_blank" rel="noopener">esports.gg のシーズン6ティアリスト</a>（2026年12月中旬）に基づく。使用率タブのピック率・勝率・BAN率はBlizzard公式「ヒーロー統計」（PC／アジア／ライバル・プレイ ロールキュー、全ティア／グランドマスター＆チャンピオン切り替え、2026年12月19日取得）のマップ別実データで、ジャンカー・クイーンの弱体化（12月19日パッチ）前の数字を含みます。マップ・キャラ画像の権利はBlizzard Entertainmentに帰属します。</p>
   </footer>
 </div>
 
@@ -506,8 +506,8 @@ var REASON = [
    minor/major はどちらもゲーム内パーク選択画面の [左, 右] の順 */
 var HEROES = [
 /* ===== タンク ===== */
-{id:"junker-queen",n:"ジャンカー・クイーン",r:"tank",t:"S",a:"ラッシュ",fit:[0,0,3,1,0,1],
- note:"今シーズン最強格のタンク。傷口の継続ダメージと自己回復で近距離の殴り合いに圧倒的に強く、狭いマップほど止まらない。",
+{id:"junker-queen",n:"ジャンカー・クイーン",r:"tank",t:"A",a:"ラッシュ",fit:[0,0,3,1,0,1],
+ note:"傷口の継続ダメージと自己回復で近距離の殴り合いに強く、狭いマップほど止まらない。12/19パッチでカーネイジのクールダウンが7秒→9秒に弱体化され、継戦力は少し落ちた。",
  minor:[["ランペイジ・チャージ","Rampant Charge","ランペイジ発動時に妨害無効になり、全クールダウンが6秒短縮される",82,"ウルトを確実に通したい時・CCが多い相手"],
         ["バトル・シャウト","Battle Shout","コマンディング・シャウトで散弾銃が即リロード、味方のリロード速度+50%",18,"味方と一緒に一気に押し込む構成の時"]],
  major:[["ハリケーン・ブレード","Willy-Willy","引き戻したギザギザブレードの半径+100%、衝撃ダメージ+30",29,"敵が固まって動く相手・ポイント防衛"],
