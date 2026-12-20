@@ -255,7 +255,7 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 }
 
 /* main tabs */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
 .tabs button{
   background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:13px 6px;
   font-weight:900;font-size:1.08rem;display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -334,7 +334,35 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 @media (prefers-color-scheme: dark){
   .sorts button[data-usort="ban"][aria-pressed="true"]{color:#2a0d11}
 }
+.tabs button{font-size:.9rem;padding-left:2px;padding-right:2px}
+.tabs button small{font-size:.58rem;letter-spacing:.06em}
+/* counter pick */
+.counterenemy{display:flex;gap:13px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.counterenemy img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.counterenemy .cename{font-weight:900;font-size:1.2rem;line-height:1.2}
+.counterlist{display:grid;gap:9px;margin-top:12px}
+.counterrow{display:grid;grid-template-columns:2em 52px 1fr auto;gap:11px;align-items:center;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:13px;padding:10px 13px 10px 9px;width:100%}
+.counterrow.top{border-color:var(--accent)}
+.counterrow img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--chip)}
+.counterrow .cnum{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;color:var(--sub);text-align:center;font-size:1.15rem}
+.counterrow.top .cnum{color:var(--accent)}
+.counterrow .cname{font-weight:900;line-height:1.25;display:block}
+.counterrow .creasons{color:var(--sub);font-size:.8rem;font-weight:700;line-height:1.5;display:block;margin-top:2px}
+.counterrow .crates{color:var(--sub);font-size:.72rem;font-weight:700;text-align:right;line-height:1.5;white-space:nowrap}
+@media (max-width:560px){.counterrow{grid-template-columns:1.6em 44px 1fr}.counterrow img{width:44px;height:44px}.counterrow .crates{grid-column:3;text-align:left}}
+/* tier list */
+.tierrows{display:grid;gap:10px;margin-top:14px}
+.tierrow{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:stretch}
+.tierlabel{border-radius:12px;color:#fff;font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:1.6rem;display:flex;align-items:center;justify-content:center;min-height:76px}
+.tierheroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.tierhero{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.tierhero img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--chip)}
+.tierhero .tname{font-weight:900;font-size:.86rem;line-height:1.25}
+.tierhero .trates{color:var(--sub);font-size:.72rem;font-weight:700;line-height:1.4}
 @media (max-width:560px){
+  .tierrow{grid-template-columns:40px 1fr;gap:7px}
+  .tierlabel{font-size:1.25rem}
+  .tierheroes{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
   .raterow{grid-template-columns:1.7em 42px 1fr;gap:8px;padding:9px 11px 10px 8px}
   .raterow img{width:42px;height:42px}
   .ratenums{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
@@ -361,6 +389,8 @@ footer a{color:var(--accent);font-weight:700}
   <div class="tabs" role="tablist" aria-label="表示切り替え">
     <button role="tab" id="tabRecommend" aria-selected="true" aria-controls="panelRecommend">おすすめ<small>RECOMMEND</small></button>
     <button role="tab" id="tabUsage" aria-selected="false" aria-controls="panelUsage">使用率・BAN率<small>PICK / BAN RATE</small></button>
+    <button role="tab" id="tabTier" aria-selected="false" aria-controls="panelTier">ティア表<small>TIER LIST</small></button>
+    <button role="tab" id="tabCounter" aria-selected="false" aria-controls="panelCounter">カウンター<small>COUNTER</small></button>
   </div>
 
   <div id="panelRecommend" role="tabpanel" aria-labelledby="tabRecommend">
@@ -423,6 +453,45 @@ footer a{color:var(--accent);font-weight:700}
     </div>
   </div>
 
+  <div id="panelTier" role="tabpanel" aria-labelledby="tabTier" hidden>
+    <h2 class="step"><span class="num">1</span>ロールを選ぶ</h2>
+    <div class="roles" id="tierRoles" role="group" aria-label="ティア表のロール選択">
+      <button data-trole="tank" aria-pressed="false">タンク<small>TANK</small></button>
+      <button data-trole="dps" aria-pressed="true">ダメージ<small>DAMAGE</small></button>
+      <button data-trole="support" aria-pressed="false">サポート<small>SUPPORT</small></button>
+    </div>
+    <div class="result-head">
+      <span class="where" id="tierWhere"></span>
+      <span class="note">キャラをタップするとパークが見れる</span>
+    </div>
+    <div class="tierrows" id="tierrows"></div>
+    <div class="usage-note">
+      <p style="margin:0"><b>算出方法：</b>Blizzard公式「ヒーロー統計」のグランドマスター＆チャンピオン帯（PC／アジア／ライバル・プレイ ロールキュー、2026年12月19日取得）の使用率・勝率から算出。使用率が高いほど、勝率が50%を超えるほど高評価で、使用率の低いキャラの勝率は割り引いて計算している（専門職の数字だけで跳ね上がらないようにするため）。各段の中では評価スコア順。ジャンカー・クイーンは数字上Sティアだが、取得後に弱体化（12月19日パッチ）が入ったためAティアに下げている。</p>
+    </div>
+  </div>
+
+  <div id="panelCounter" role="tabpanel" aria-labelledby="tabCounter" hidden>
+    <h2 class="step"><span class="num">1</span>敵キャラを選ぶ</h2>
+    <select class="mapselect" id="counterEnemy" aria-label="カウンターしたい敵キャラ選択"></select>
+    <div class="counterenemy" id="counterEnemyCard"></div>
+
+    <h2 class="step"><span class="num">2</span>自分のロールを選ぶ</h2>
+    <div class="roles" id="counterRoles" role="group" aria-label="カウンターの自分のロール選択">
+      <button data-crole="tank" aria-pressed="false">タンク<small>TANK</small></button>
+      <button data-crole="dps" aria-pressed="true">ダメージ<small>DAMAGE</small></button>
+      <button data-crole="support" aria-pressed="false">サポート<small>SUPPORT</small></button>
+    </div>
+
+    <div class="result-head">
+      <span class="where" id="counterWhere"></span>
+      <span class="note">キャラをタップするとパークが見れる</span>
+    </div>
+    <div class="counterlist" id="counterlist"></div>
+    <div class="usage-note">
+      <p style="margin:0"><b>判定方法：</b>キャラの特性（飛行／ヒットスキャン／CC／アンチダイブ／ダイブ／ビーム／盾／浄化／回復阻害／バースト／射程など）同士の相性に、グラマス＆チャンピオン帯ティアを少し加えて算出。ロールキュー前提で、自分のロール内から候補を出している。相性は目安で、味方・敵の構成やマップ、自分の練度で最適解は変わる。</p>
+    </div>
+  </div>
+
   <section class="feedback" aria-label="間違い・要望の報告">
     <div class="fb-text">
       <p class="fb-title">「ここが違う」と思ったら教えて</p>
@@ -434,10 +503,9 @@ footer a{color:var(--accent);font-weight:700}
   <p class="pwa-hint" id="pwaHint">ホーム画面に追加するとアプリのように使えるのだ（共有ボタン→ホーム画面に追加）</p>
 
   <footer>
-    <p>おすすめは「マップの特性（射線の長さ・高台・狭さ・高低差・裏取りやすさ）とキャラの相性」に、今シーズンの環境ティア（Blizzard公式統計ベース、グランドマスター帯の勝率）を重ねた目安。味方の構成や相手のピック次第で最適解は変わるので、最終判断は試合の流れで。</p>
+    <p>おすすめは「マップの特性（射線の長さ・高台・狭さ・高低差・裏取りやすさ）とキャラの相性」に、今シーズンの環境ティア（Blizzard公式統計のグランドマスター＆チャンピオン帯の使用率・勝率から算出）を重ねた目安。味方の構成や相手のピック次第で最適解は変わるので、最終判断は試合の流れで。</p>
     <p>パーク名・マイナー／メジャーの区分・左右・効果は、公式日本語ヒーローページと2026年12月8日のシーズン6パッチ（5v5）で照合済み。「人気度」はパーク投票サイト
-    <a href="https://owperks.com/en" target="_blank" rel="noopener">owperks.com</a> のコミュニティ投票割合（2026年12月19日確認）で、おすすめ表示はその多数派（同率は「互角」）。ティアは
-    <a href="https://esports.gg/news/overwatch/overwatch-hero-tier-list/" target="_blank" rel="noopener">esports.gg のシーズン6ティアリスト</a>（2026年12月中旬）に基づく。使用率タブのピック率・勝率・BAN率はBlizzard公式「ヒーロー統計」（PC／アジア／ライバル・プレイ ロールキュー、全ティア／グランドマスター＆チャンピオン切り替え、2026年12月19日取得）のマップ別実データで、ジャンカー・クイーンの弱体化（12月19日パッチ）前の数字を含みます。マップ・キャラ画像の権利はBlizzard Entertainmentに帰属します。</p>
+    <a href="https://owperks.com/en" target="_blank" rel="noopener">owperks.com</a> のコミュニティ投票割合（2026年12月19日確認）で、おすすめ表示はその多数派（同率は「互角」）。ティアはBlizzard公式「ヒーロー統計」のグランドマスター＆チャンピオン帯（PC／アジア／ライバル・プレイ ロールキュー、2026年12月19日取得）の使用率・勝率から算出。使用率が高いほど、勝率が50%を超えるほど高評価で、使用率の低いキャラの勝率は割り引いて計算している（専門職の数字だけで跳ね上がらないようにするため）。ジャンカー・クイーンは数字上Sティアだが、取得後に弱体化（12月19日パッチ）が入ったためAティアに下げている。使用率タブのピック率・勝率・BAN率はBlizzard公式「ヒーロー統計」（PC／アジア／ライバル・プレイ ロールキュー、全ティア／グランドマスター＆チャンピオン切り替え、2026年12月19日取得）のマップ別実データで、ジャンカー・クイーンの弱体化（12月19日パッチ）前の数字を含みます。マップ・キャラ画像の権利はBlizzard Entertainmentに帰属します。</p>
   </footer>
 </div>
 
@@ -536,19 +604,19 @@ var HEROES = [
         ["クルセイダーの覚悟","Crusader's Resolve","バリア展開中、自然回復の開始が75%早くなる",76,"盾を張りながら粘る基本形"]],
  major:[["シールド・スラム","Shield Slam","バリア展開中にメイン攻撃で敵を殴って吹き飛ばせる",65,"基本はこっち。盾を持ったまま圧をかけられる"],
         ["燃え上がる憤怒","Ignited Fury","ファイア・ストライクを当てた敵1体ごとに攻撃速度+25%（2秒）",35,"敵が固まってハンマーが振り放題の時"]]},
-{id:"d-mon",n:"D.Mon",r:"tank",t:"B",a:"ラッシュ",fit:[1,0,3,1,-1,0],
+{id:"d-mon",n:"D.Mon",r:"tank",t:"C",a:"ラッシュ",fit:[1,0,3,1,-1,0],
  note:"正面バリアと近接セイバーで陣地を守る重装タンク。チョークを塞ぐ力は高いが、上下の動きには付き合えない。",
  minor:[["野獣","Beast Within","プラズマ・セイバーを当てるとパワー・バリアが40回復",73,"基本はこっち。殴りながら盾を維持できる"],
         ["モビリティ強化","MEKA Mobility","バリア保持中の推進燃料コスト-30%",27,"移動しながら盾を張り続けたい時"]],
  major:[["オーバーストライク","Overstrike","サージング・ストライクに125%のライフスティール",75,"基本はこっち。突進の継戦力が跳ね上がる"],
         ["ヘビー・フュージョン","Focused Fusion","フュージョン・リピーターが拡散なしの高威力・低連射になる",25,"中距離の撃ち合いが多いマップ"]]},
-{id:"doomfist",n:"ドゥームフィスト",r:"tank",t:"C",a:"ダイブ",fit:[-1,1,2,-1,2,3],
+{id:"doomfist",n:"ドゥームフィスト",r:"tank",t:"B",a:"ダイブ",fit:[-1,1,2,-1,2,3],
  note:"機動力で飛び込んで後衛をワンコンボで落とすダイブタンク。裏取りルートと高低差が多いマップほど真価を発揮する。",
  minor:[["ワン・ツー","One-Two","ロケット・パンチで壁に当てるとリロード＋弾薬+2",45,"パンチ起点のコンボを回す時"],
         ["適者生存","Survival of the Fittest","キルで追加体力25、追加体力の上限+50",55,"基本はこっち。飛び込んだ後の生存率が上がる"]],
  major:[["アフターショック","Aftershock","サイズミック・スラムで敵を40%スロウ（2秒）",13,"味方と合わせて固めた敵を落とす時"],
         ["パワー・マトリックス","Power Matrix","パワー・ブロックの最初の0.8秒、飛び道具を吸収する",87,"基本はこっち。CCや弾幕を無効化できる"]]},
-{id:"d-va",n:"D.Va",r:"tank",t:"C",a:"ダイブ",fit:[0,3,0,1,3,1],
+{id:"d-va",n:"D.Va",r:"tank",t:"D",a:"ダイブ",fit:[0,3,0,1,3,1],
  note:"ブースターで高台を取り、ディフェンス・マトリックスで味方を守る万能ダイブタンク。上下の動きが多いマップ向き。",
  minor:[["バニー・パワー","Bunny Power","脱出時に追加体力75、メック召喚のダメージ範囲+50%",13,"メックを落とされやすい・呼び出しキル狙い"],
         ["延長ブースター","Extended Boosters","ブースター命中でダメージ+40%、持続+0.4秒",87,"基本はこっち。追いかけ回す力が上がる"]],
@@ -560,7 +628,7 @@ var HEROES = [
         ["灼熱のサモア魂","Pyromaniac","敵を炎上させると追加体力50を得る",82,"基本はこっち。撃ち続けるほど硬くなる"]],
  major:[["炎のタックル","Firewalker","オーバーランで当たった敵を炎上させる",75,"基本はこっち。突進からそのまま火力が伸びる"],
         ["みなぎる血","Combat Fuel","クリティカル1回ごとに4ずつ蓄積し、次のカーディアック・オーバードライブで自分に追加体力（最大150）",25,"ヘッドショットが安定して当たる時"]]},
-{id:"orisa",n:"オリーサ",r:"tank",t:"C",a:"ポーク",fit:[2,1,2,2,0,0],
+{id:"orisa",n:"オリーサ",r:"tank",t:"A",a:"ポーク",fit:[2,1,2,2,0,0],
  note:"フォーティファイでCCを無効化しながら中距離で撃ち続ける不沈タンク。正面の押し合いとチョーク防衛が得意。",
  minor:[["ディフェンス・プロトコル","Defense Protocol","テラ・サージのチャージ中、毎秒100回復",25,"ウルトを最後まで溜め切りたい時"],
         ["移動要塞","Mobile Fortification","フォーティファイ中に速度低下なし・熱が発生しない",75,"基本はこっち。撃ちながら前に出られる"]],
@@ -578,13 +646,13 @@ var HEROES = [
         ["こっちだ、子ブタちゃん","Here, Piggy Piggy","ホール・ホッグ中、フックのクールダウン-80%",56,"ウルト中にフックで捕まえ直したい時"]],
  major:[["シェア・ザ・ブリーザー","Hogdrogen Exposure","回復ガスが近くの味方も50%分回復する",68,"基本はこっち。味方と固まる構成で強い"],
         ["有毒排気ガス","Toxic Exhaust","トラッシュ・コンパクター中、正面の敵を30%スロウ＋毎秒20の継続ダメージ",32,"狭い場所で敵を押し留める時"]]},
-{id:"sigma",n:"シグマ",r:"tank",t:"D",a:"ポーク",fit:[3,2,2,2,1,-1],
+{id:"sigma",n:"シグマ",r:"tank",t:"C",a:"ポーク",fit:[3,2,2,2,1,-1],
  note:"浮遊バリアと吸収で射線を管理するポークタンク。長い射線と高台のあるマップで真価を発揮し、裏取りには弱い。",
  minor:[["運動量変換","Kinetic Cycle","キネティック・グラスプで吸収すると岩のクールダウン短縮",15,"岩を回して突進を止めたい時"],
         ["ハイパー・リジェネーション","Hyper Regeneration","ハイパースフィアのダメージ30%分、バリアが回復",85,"基本はこっち。撃つほど盾が持つ"]],
  major:[["ハイパー・ストライク","Hyper Strike","直撃5回ごとに次の近接攻撃で敵を浮かせて吹き飛ばす",31,"近づいてくる敵をいなしたい時"],
         ["レヴィテーション","Levitation","ジャンプ長押しで短時間浮上できる",69,"基本はこっち。高台への移動と射線取りが楽になる"]]},
-{id:"hazard",n:"ハザード",r:"tank",t:"D",a:"ダイブ",fit:[-1,1,3,-1,2,2],
+{id:"hazard",n:"ハザード",r:"tank",t:"C",a:"ダイブ",fit:[-1,1,3,-1,2,2],
  note:"壁登りとリープで飛び込む近距離ダイブタンク。狭い部屋と高低差のあるマップで暴れ、長い射線では近づけない。",
  minor:[["再結合","Reconstitution","ジャギー・ウォール命中でスパイク・ガードのボーナスエネルギー+25%",9,"壁を当てて守りを回す時"],
         ["アナーキスト・レイジ","Anarchic Zeal","スパイク・ガードの棘に40%のライフスティール",91,"基本はこっち。囲まれても回復しながら戦える"]],
@@ -597,8 +665,8 @@ var HEROES = [
  major:[["ハング・タイム","Hang Time","パイルドライバーの滞空時間が伸び、空中制御可能。ダメージは最大+50%",60,"基本はこっち。着地の精度と威力が上がる"],
         ["スチームローラー","Steamroller","転がり衝突の対タンクダメージ+125%",40,"相手タンクを押しのけて崩したい時"]]},
 /* ===== ダメージ ===== */
-{id:"soldier-76",n:"ソルジャー76",r:"dps",t:"S",a:"ポーク",fit:[2,1,0,1,1,1],
- note:"安定した中〜遠距離火力と自己回復で、射線の通るマップならどこでも腐らない今シーズンの万能DPS。",
+{id:"soldier-76",n:"ソルジャー76",r:"dps",t:"B",a:"ポーク",fit:[2,1,0,1,1,1],
+ note:"安定した中〜遠距離火力と自己回復で、射線の通るマップで安定する万能DPS。グラマス帯では使用率は低いが勝率は高く、刺さる場面で強い専門職寄りの数字。",
  minor:[["ヘリックス・ブースト","Helix Propulsion","ヘリックス・ロケットの弾速+50%",81,"基本はこっち。当てやすさが段違い"],
         ["戦術的掃射","Tactical Salvo","タクティカル・バイザー中、ヘリックスのクールダウン-80%。射撃を止めずに発射できる",19,"ウルトで一気に薙ぎ払いたい時"]],
  major:[["フル・ストライド","Full Stride","スプリント中、1.5秒かけて移動速度ボーナスが+20%まで上がる",19,"裏取り・位置取りを速くしたい時"],
@@ -615,13 +683,13 @@ var HEROES = [
         ["マグマ・ヒート","Pre-Heated","モルテン・コア発動時にオーバーロードも発動",58,"基本はこっち。ウルト中の生存率が上がる"]],
  major:[["アンカー・ボルト","Anchor Bolts","タレットの投擲距離+25%、壁や天井にも設置可能",74,"基本はこっち。意表を突く設置ができる"],
         ["タレット・オーバーロード","Overloaded Turret","オーバーロードでタレットが5秒間強化される",26,"タレットを中心に固めて守る時"]]},
-{id:"ashe",n:"アッシュ",r:"dps",t:"A",a:"ポーク",fit:[3,2,-1,1,0,0],
+{id:"ashe",n:"アッシュ",r:"dps",t:"C",a:"ポーク",fit:[3,2,-1,1,0,0],
  note:"スコープ射撃とダイナマイトで中〜遠距離を支配するヒットスキャン。高台と長い射線のあるマップ向き。",
  minor:[["遠隔起爆","Remote Detonator","ダイナマイトを再入力で0.5秒後に起爆できる",89,"基本はこっち。起爆タイミングを自分で決められる"],
         ["ダブルバレル","Double-Barreled","コーチ・ガンで敵をノックバックした後、2秒以内にもう一度使える",11,"ダイブに飛び込まれやすいマップ"]],
  major:[["毒蛇の一撃","Viper's Sting","スコープ射撃を同じ敵に2連続で当てると追加25ダメージ",79,"基本はこっち。エイムが安定するほど強い"],
         ["エア・バースト","Airburst","空中起爆の半径+40%、投げると弾薬6発回復",21,"敵が固まるチョーク戦"]]},
-{id:"junkrat",n:"ジャンクラット",r:"dps",t:"A",a:"エリア防衛",fit:[0,1,3,-1,1,1],
+{id:"junkrat",n:"ジャンクラット",r:"dps",t:"B",a:"エリア防衛",fit:[0,1,3,-1,1,1],
  note:"跳ねるグレネードで狭い通路と部屋を制圧する。チョークが多いマップでは見えない場所から一方的に削れる。",
  minor:[["ニトロ・ブースト","Nitro Boost","RIPタイヤ中に加速可能（ダメージ-50%）",54,"タイヤを確実に届かせたい時"],
         ["ボン・ボヤージュ！","Bomb Voyage","コンカッション・マインで跳んだ後、攻撃速度+35%（3秒）",46,"跳び回って近距離で暴れる時"]],
@@ -633,31 +701,31 @@ var HEROES = [
         ["キネティック・リロード","Kinetic Reload","近接攻撃命中で弾薬12発リロード",52,"基本はこっち。近距離の火力維持に効く"]],
  major:[["ブリンク・パック","Blink Packs","回復パックでブリンクが1回分回復",17,"パックを回るルートが取りやすいマップ"],
         ["エンタングルメント","Quantum Entanglement","リコールで追加体力50＋減衰する弾薬20発",83,"基本はこっち。戻った直後も戦い続けられる"]]},
-{id:"hudson",n:"ハドソン",r:"dps",t:"A",a:"ダイブ",fit:[-1,1,2,-1,2,3],
+{id:"hudson",n:"ハドソン",r:"dps",t:"S",a:"ダイブ",fit:[-1,1,2,-1,2,3],
  note:"シーズン6の新ヒーロー。グラップルで飛び回り近距離で殴るダイブ型で、高低差と裏取りルートのあるマップ向き。",
  minor:[["ストーム・プロテクション","Storm Protection","ウェザープルーフの持続+1秒",76,"基本はこっち。正面の撃ち合いに強くなる"],
         ["ワイヤタップ","Wiretap","回復パックの回復+30、取った敵が見えるようになる",24,"パック管理で裏取りを潰したい時"]],
  major:[["スタティック・リチャージ","Static Recharge","ライフ100をシールド化。ラフハウス命中で2秒かけてシールド75回復",60,"基本はこっち。突進の継戦力が上がる"],
         ["ノックアウト","Knockout","キルでラフハウスのクールダウンがリセット",40,"連続キルを狙える乱戦マップ"]]},
-{id:"symmetra",n:"シンメトラ",r:"dps",t:"B",a:"ラッシュ",fit:[0,1,3,0,1,2],
+{id:"symmetra",n:"シンメトラ",r:"dps",t:"C",a:"ラッシュ",fit:[0,1,3,0,1,2],
  note:"テレポーターで味方全員を運び、タレットで狭所を封鎖する。チョークの突破と防衛の両方で刺さるマップがある。",
  minor:[["セントリー増強","Sentry Capacity","セントリー・タレットのチャージ+1",20,"タレットを張り巡らせたい防衛戦"],
         ["秩序と調和","Perfect Alignment","ビームの射程+20%",80,"基本はこっち。届く距離が伸びて安定する"]],
  major:[["ホバリング・バリア","Hovering Barrier","テレポーターの代わりに前方へ進むバリアを生成。再入力で移動が遅くなる",18,"射線を切りながら進みたい時"],
         ["シールド・バッテリー","Shield Battery","テレポーターの半径10m以内で毎秒20シールド回復",82,"基本はこっち。テレポーター周りの継戦力が上がる"]]},
-{id:"mei",n:"メイ",r:"dps",t:"B",a:"ラッシュ",fit:[1,1,3,0,2,0],
+{id:"mei",n:"メイ",r:"dps",t:"C",a:"ラッシュ",fit:[1,1,3,0,2,0],
  note:"アイス・ウォールで敵を分断するラッシュDPS。狭い入口で1人だけ閉じ込める動きが決まるマップで強い。",
  minor:[["スケート・リンク","Skating Rink","ブリザード内の味方が移動速度+20%＋毎秒50回復",16,"ウルトに合わせて全員で突っ込む時"],
         ["アイシクル・ジャンプ","Glacial Propulsion","二段ジャンプで氷柱を出して跳び上がれる",84,"基本はこっち。高台への移動手段が増える"]],
  major:[["ディープ・フリーズ","Deep Freeze","ビームを当て続けると敵が短時間凍結する",67,"基本はこっち。近距離の拘束力が上がる"],
         ["クリオストーム","Cryo-Storm","クリオフリーズ中に周囲の敵をスロウ＋毎秒70ダメージ",33,"ポイント上で粘って時間を稼ぐ時"]]},
-{id:"echo",n:"エコー",r:"dps",t:"B",a:"ダイブ",fit:[1,3,-1,2,3,1],
+{id:"echo",n:"エコー",r:"dps",t:"A",a:"ダイブ",fit:[1,3,-1,2,3,1],
  note:"飛行で上空から奇襲するダイブDPS。開けた空と高低差のあるマップでは対空が薄い相手を一方的に狙える。",
  minor:[["空襲シークエンス","Aerial Munitions","飛行中は弾薬が無限になる",9,"上空から撃ち続ける立ち回りの時"],
         ["部分スキャン","Partial Scan","コピー開始時のウルトチャージ30%",91,"基本はこっち。コピーしたウルトがすぐ使える"]],
  major:[["一斉発射","Full Salvo","スティッキー・ボムが2発追加で発射される",42,"一瞬のバーストで落とし切りたい時"],
         ["フォーカス・ラッシュ","Focused Rush","フォーカス・ビームの射程+8m、発動中移動速度+20%",58,"基本はこっち。仕留めの射程が伸びる"]]},
-{id:"vendetta",n:"ヴェンデッタ",r:"dps",t:"B",a:"ダイブ",fit:[-2,1,3,-1,2,3],
+{id:"vendetta",n:"ヴェンデッタ",r:"dps",t:"C",a:"ダイブ",fit:[-2,1,3,-1,2,3],
  note:"大剣で斬り込む近接ダイブDPS。高台から降って狭い部屋で暴れる展開が作れるマップ向きで、長い射線は天敵。",
  minor:[["エクストラ・ウェーブ","Extra Edge","ブレード・ウェーブのエネルギー消費-25%",50,"遠距離の牽制を増やしたい時"],
         ["レイジング・ストーム","Raging Storm","ワールウィンドの回転斬りが続き、広範囲に30ダメージをさらに3回与える",50,"敵の真ん中で暴れる乱戦マップ"]],
@@ -675,7 +743,7 @@ var HEROES = [
         ["炎鎧","Heat Shield","ウルト発動時と、ウルトで炎上した敵1人ごとに50の追加ライフ",38,"ウルトで突っ込む展開が多い時"]],
  major:[["怒火","Short Fuse","怒炎衝命中でクールダウン1秒短縮",36,"ダッシュを回して動き続けたい時"],
         ["烈火","Hungering Blaze","熠閃舞の追撃の回復量+25",64,"基本はこっち。近距離の継戦力が上がる"]]},
-{id:"cassidy",n:"キャスディ",r:"dps",t:"C",a:"アンチダイブ",fit:[2,1,1,0,0,0],
+{id:"cassidy",n:"キャスディ",r:"dps",t:"A",a:"アンチダイブ",fit:[2,1,1,0,0,0],
  note:"フラッシュバンで飛び込んできた敵を止めるアンチダイブ。中距離の射線が通る場所で味方の後衛を守れる。",
  minor:[["バン・バン","Bang Bang","投擲距離の長い2発目のフラッシュバンを投げられる（両方ダメージ-40%）",63,"基本はこっち。ダイブ対策の回数が増える"],
         ["タンブルウィード","Giddy Up","コンバット・ロール後に移動速度+45%（2秒かけて減衰）",37,"位置直しと追撃を速くしたい時"]],
@@ -687,7 +755,7 @@ var HEROES = [
         ["龍の怒り","Dragon Fury","通常攻撃命中後、攻撃速度+20%（1.5秒）",27,"連射で押し切りたい時"]],
  major:[["氷結矢","Frost Arrow","Rで爆発する氷結矢を構える。命中した敵を2秒間35%スロウ",65,"基本はこっち。突進を止める手段が増える"],
         ["矢散五裂","Scatter Arrows","電光石火が最初の跳弾で5発に分裂。分裂した矢は33%ダメージで、もう1回跳ねる",35,"狭い部屋に撃ち込むマップ"]]},
-{id:"genji",n:"ゲンジ",r:"dps",t:"C",a:"ダイブ",fit:[0,2,2,0,3,3],
+{id:"genji",n:"ゲンジ",r:"dps",t:"B",a:"ダイブ",fit:[0,2,2,0,3,3],
  note:"壁登りと風斬りで後衛を襲うダイブDPS。高低差と横道が多いマップほど捕まらず、龍撃剣の通りも良い。",
  minor:[["旋風刃","Swift Cuts","近接攻撃命中で風斬りのクールダウン3秒短縮",26,"風斬りを回して動き続けたい時"],
         ["龍の飢え","Dragon's Thirst","龍撃剣の斬撃に30%のライフスティール",74,"基本はこっち。ウルト中の生存率が上がる"]],
@@ -705,25 +773,25 @@ var HEROES = [
         ["世紀の大発掘","Excavation Exhilaration","テクトニック・ショック中、クールダウン回復が300%速い",68,"基本はこっち。ウルト中ずっと動ける"]],
  major:[["スマート・エクステンダー","SMART Extender","4秒間、メイン攻撃の最大射程+100%",79,"基本はこっち。中距離でも戦えるようになる"],
         ["土の鎧","Covered In Dirt","近接ダメージで最大40のシールドを得る",21,"近距離の殴り合いが多いマップ"]]},
-{id:"sojourn",n:"ソジョーン",r:"dps",t:"C",a:"ポーク",fit:[3,1,-1,1,1,0],
+{id:"sojourn",n:"ソジョーン",r:"dps",t:"A",a:"ポーク",fit:[3,1,-1,1,1,0],
  note:"レールガンの一撃で落とす機動ポーク。スライドで高台を取り直せる、射線と高低差のあるマップ向き。",
  minor:[["オーバーチャージ","Overcharged","オーバークロック中の最大エネルギー+50",67,"基本はこっち。ウルトの火力が伸びる"],
         ["減速フィールド","Deceleration Field","ディスラプター・ショットが敵を25%スロウ",33,"突進を止める手段が欲しい時"]],
  major:[["熱エネルギー変換","Friction Generators","パワー・スライドで最大75エネルギー生成",24,"レールガンの回転を上げたい時"],
         ["デュアル・スラスター","Dual Thrusters","パワー・スライドをもう1回連続使用でき、スライド距離も伸びる（ジャンプ高低下、クールダウン+2秒）",76,"基本はこっち。位置取りの自由度が上がる"]]},
-{id:"pharah",n:"ファラ",r:"dps",t:"C",a:"ポーク",fit:[1,3,-1,2,3,1],
+{id:"pharah",n:"ファラ",r:"dps",t:"D",a:"ポーク",fit:[1,3,-1,2,3,1],
  note:"空からロケットを撃ち下ろす飛行DPS。開けた空のあるマップで対空が薄ければ一方的に荒らせる。",
  minor:[["コンカッシブ・フォース","Concussive Force","コンカッシブ・ブラストに最大30の爆発ダメージ",64,"基本はこっち。吹き飛ばし＋火力になる"],
         ["ヘリックス・シールド","Helix Shields","体力125をシールド化。直撃でシールド回復が発動",36,"ヒットスキャンに狙われやすい時"]],
  major:[["燃料補給","Fuel Stores","ジェット・ダッシュで燃料50%回復。最大の余剰燃料+100%",12,"空中に居続けたいマップ"],
         ["ランチャー・ユニット","Rocket Salvo","移動アビリティ後のメイン射撃で、30ダメージの小型ロケット2発も同時発射",88,"基本はこっち。バースト火力が跳ねる"]]},
-{id:"reaper",n:"リーパー",r:"dps",t:"C",a:"ラッシュ",fit:[-1,1,3,0,1,3],
+{id:"reaper",n:"リーパー",r:"dps",t:"B",a:"ラッシュ",fit:[-1,1,3,0,1,3],
  note:"影から現れて近距離で溶かすラッシュ／裏取りDPS。狭い部屋と角が多いマップで奇襲が決まりやすい。",
  minor:[["霊魂奪取","Soul Reaving","倒れた敵の魂を拾って50回復",36,"乱戦でキルが取れている試合"],
         ["銀光の死霊","Lingering Wraith","レイス・フォーム終了後に移動速度+20%（2秒）",64,"基本はこっち。離脱と追撃が速くなる"]],
  major:[["瞬く影","Shadow Blink","シャドウ・ステップの発動とクールダウンが25%高速化（射程-25%）",64,"基本はこっち。奇襲の回転が上がる"],
         ["トリガー・フィンガー","Trigger Finger","アビリティ使用で恐怖の引き金のクールダウンがリセット（リロードではリセットされない）",36,"近距離の火力を回し続けたい時"]]},
-{id:"emre",n:"エムレ",r:"dps",t:"D",a:"ポーク",fit:[3,1,-1,1,0,0],
+{id:"emre",n:"エムレ",r:"dps",t:"C",a:"ポーク",fit:[3,1,-1,1,0,0],
  note:"バースト射撃と吸血ピストルで戦う中距離ポーク。高台と射線のあるマップで安定して削れる。",
  minor:[["敵性対象、抑制","Suppressive Security","オーバーライド・プロトコルのライト・ショットが敵を1.5秒間30%スロウ",39,"ウルトで敵の動きを止めたい時"],
         ["俊敏性強化","Enhanced Agility","サイフォン・ブラスター装備中、撃っていない間の移動速度+15%",61,"基本はこっち。位置取りが速くなる"]],
@@ -742,7 +810,7 @@ var HEROES = [
  major:[["リンドホルム製爆薬","Lindholm Explosives","強襲モードが爆発弾をゆっくり撃つ形態に変化",25,"角の向こうへ撃ち込みたい時"],
         ["自己修復","Self-Repair","キー入力で素早く自己回復できる",75,"基本はこっち。単独でも粘れる"]]},
 /* ===== サポート ===== */
-{id:"sombra",n:"ソンブラ",r:"support",t:"S",a:"ダイブ",fit:[0,1,0,0,1,3],
+{id:"sombra",n:"ソンブラ",r:"support",t:"A",a:"ダイブ",fit:[0,1,0,0,1,3],
  note:"サポートに転向し、ハックと回復で味方のダイブを支える今シーズンの上位サポート。裏取りルートのあるマップで暗躍できる。",
  minor:[["ライフ・ハック","Life Hack","EMPで近くの味方全員にホットフィクスを付与",89,"基本はこっち。ウルトが攻防両用になる"],
         ["Ctrl+Alt+Esc","CTRL ALT ESC","ライフ半分未満でトランズロケーターを使うと自己回復が始まる",11,"狙われて逃げる場面が多い時"]],
@@ -772,25 +840,25 @@ var HEROES = [
         ["ビート・ドロップ","Beat Drop","サウンド・バリア後4秒間、アンプ・イット・アップが発動",55,"基本はこっち。ウルト後の追撃が強い"]],
  major:[["メイク・サム・ノイズ","Noise Violation","アンプ中のクロスフェード範囲+150%",79,"基本はこっち。散らばった味方にも届く"],
         ["アッチェレランド","Accelerando","スピードソング中に攻撃速度+15%（アンプ中は3倍）",21,"自分も火力を出したい時"]]},
-{id:"baptiste",n:"バティスト",r:"support",t:"B",a:"ポーク",fit:[2,1,0,1,1,0],
+{id:"baptiste",n:"バティスト",r:"support",t:"D",a:"ポーク",fit:[2,1,0,1,1,0],
  note:"イモータリティ・フィールドで味方を守りながら撃つポークサポート。高台と射線のあるマップで安定する。",
  minor:[["拡張フィールド","Expanded Field","イモータリティ・フィールドの半径+30%",19,"味方が散らばるマップ"],
         ["アサルト・バースト","Assault Burst","リジェネ・バーストで攻撃速度+20%（3秒）",81,"基本はこっち。回復しながら火力も出る"]],
  major:[["自動回復","Automated Healing","アビリティ使用で肩のタレットが40回復の弾を最大3発、味方へ発射",64,"基本はこっち。回復の手数が増える"],
         ["ロケット・ブーツ","Rocket Boots","エグゾブーツで跳んだ空中で水平ダッシュできる",36,"高低差の多いマップで位置を変えたい時"]]},
-{id:"kiriko",n:"キリコ",r:"support",t:"B",a:"ダイブ",fit:[0,1,1,0,2,1],
+{id:"kiriko",n:"キリコ",r:"support",t:"S",a:"ダイブ",fit:[0,1,1,0,2,1],
  note:"壁登りと神出鬼没でダイブに付いていき、鈴でCCを消す万能サポート。高低差のあるマップでも味方に置いていかれない。",
  minor:[["神速快気","Urgent Care","ライフ半分未満の味方への快気の御札の弾速+50%",24,"瀕死の味方を救う場面が多い時"],
         ["巫女の占い","Fortune Teller","クナイ命中で前方の味方にお札2枚が飛ぶ",76,"基本はこっち。攻撃と回復を両立できる"]],
  major:[["二の手の構え","Ready Step","神出鬼没後に攻撃・リロード速度+40%（3秒）",17,"飛んでいって一緒に落とす時"],
         ["狐火","Foxtrot","鈴のご加護が味方の移動速度+25%（4秒）も付与",83,"基本はこっち。攻めの加速にも使える"]]},
-{id:"illari",n:"イラリー",r:"support",t:"B",a:"ポーク",fit:[3,1,0,1,0,0],
+{id:"illari",n:"イラリー",r:"support",t:"C",a:"ポーク",fit:[3,1,0,1,0,0],
  note:"パイロンに回復を任せて長距離射撃で削るポークサポート。射線が通り、パイロンの置き場所があるマップ向き。",
  minor:[["急速展開","Rapid Construction","ヒーリング・パイロンの構築が300%速く、クールダウン-2秒",28,"パイロンを壊されやすい時"],
         ["サマー・ソルスティス","Summer Solstice","キャプティブ・サン中の飛行・攻撃速度+20%、持続+3秒",72,"基本はこっち。ウルトが当てやすくなる"]],
  major:[["ソーラー・フレア","Solar Flare","回復ビーム中にメイン攻撃で前方の味方全員を100回復",11,"味方が固まるラッシュ構成"],
         ["サンバーン","Sunburn","アウトバーストで敵を炎上させ、3秒で追加50ダメージ",89,"基本はこっち。近づかれた時の反撃が強い"]]},
-{id:"moira",n:"モイラ",r:"support",t:"B",a:"ラッシュ",fit:[0,0,3,0,1,1],
+{id:"moira",n:"モイラ",r:"support",t:"A",a:"ラッシュ",fit:[0,0,3,0,1,1],
  note:"範囲回復と吸収で乱戦を支えるラッシュサポート。狭い部屋で味方と固まるほど回復効率が跳ね上がる。",
  minor:[["一極集中","Destruction's Divide","コアレッセンスを回復専用／攻撃専用に切り替え可能（効果+30%）",19,"ウルトの役割をはっきりさせたい時"],
         ["高濃度注入","Ethical Nourishment","バイオティック・オーブに触れた味方（自分を含む）は最初の30回復が即時",81,"基本はこっち。瀕死の味方に間に合う"]],
@@ -808,19 +876,19 @@ var HEROES = [
         ["露魂","Exposed Soul","呪縛を当てた敵への自分のダメージが2秒間+30%",77,"基本はこっち。捕まえた敵を落とし切れる"]],
  major:[["快気の共鳴","Resonant Return","快気の笠の跳ね返り+1回、跳ねるごとに回復+10",68,"基本はこっち。狭い場所で回復が回る"],
         ["変幻出没","Quickstep","形代中、オーラ内の味方の移動速度+15%",32,"チームで一気に詰める時"]]},
-{id:"wuyang",n:"ウーヤン",r:"support",t:"C",a:"ポーク",fit:[2,1,2,1,1,0],
+{id:"wuyang",n:"ウーヤン",r:"support",t:"B",a:"ポーク",fit:[2,1,2,1,1,0],
  note:"曲げられる水のオーブで遮蔽の裏まで削る中距離ポークサポート。角の多いマップで一方的な圧をかけられる。",
  minor:[["氾濫","Overflow","飛流歩で弾薬10発＋回復リソース50%回復",27,"リソース管理が苦しい時"],
         ["均衡","Balance","オーブ命中で継続回復の効果+30%（2秒）",73,"基本はこっち。攻撃と回復が連動する"]],
  major:[["引潮","Ebb and Flow","守衛波浪が元の位置へ戻ってくる",21,"狭い場所で波を往復させる時"],
         ["降雨","Falling Rain","水球を3つ同時に操作できる（ダメージ-60%、強化時の爆発範囲-25%）",79,"基本はこっち。面制圧力が上がる"]]},
-{id:"lifeweaver",n:"ライフウィーバー",r:"support",t:"C",a:"ポーク",fit:[0,2,1,1,2,0],
+{id:"lifeweaver",n:"ライフウィーバー",r:"support",t:"D",a:"ポーク",fit:[0,2,1,1,2,0],
  note:"花びらで高台を作り、味方を引き寄せて救う守備的サポート。高低差のあるマップで味方の位置取りを書き換えられる。",
  minor:[["癒しの花弁","Petal Protection","ペタル・プラットフォーム上の味方（自分を含む）が毎秒20回復",26,"花びらを陣地として使う時"],
         ["追い風","Dashing Escape","若返りの風の距離+20%",74,"基本はこっち。逃げ性能が上がる"]],
  major:[["活力の種","Sow the Seed","ヒーリング・ブロッサム中に近接攻撃で種を投げ、拾った味方に追加ライフと加速",13,"味方に拾ってもらえる連携がある時"],
         ["スーパーブルーム","Superbloom","一定数の棘を2.5秒以内に同じ敵へ当てると爆発して40追加ダメージ",87,"基本はこっち。自衛の火力が上がる"]]},
-{id:"jetpack-cat",n:"ジェットパック・キャット",r:"support",t:"C",a:"ラッシュ",fit:[0,3,-1,2,3,0],
+{id:"jetpack-cat",n:"ジェットパック・キャット",r:"support",t:"B",a:"ラッシュ",fit:[0,3,-1,2,3,0],
  note:"常時飛行して味方を運ぶ空中サポート。開けた空と高台のあるマップで味方を好きな場所へ届けられる。",
  minor:[["空中給油","Ulterior Motive","回復量の12%が燃料に変換される",95,"基本はこっち。飛び続けられる"],
         ["運搬シールド","Transport Shielding","味方を運んでいる間、最大50のシールドを得る",5,"運搬中に狙われやすい時"]],
@@ -832,7 +900,7 @@ var HEROES = [
         ["天使の翼","Winged Reach","ガーディアン・エンジェルの射程+20%",57,"基本はこっち。離れた味方にも飛べる"]],
  major:[["チェイン・ブースト","Chain Boost","ダメージ増幅+5%で、近くの味方もう1人にも繋がる",68,"基本はこっち。増幅の価値が跳ねる"],
         ["ダブル・ドーズ","Double Dose","フラッシュ・ヒールのチャージ+1（基礎回復-10）",32,"回復の手数を増やしたい時"]]},
-{id:"ana",n:"アナ",r:"support",t:"D",a:"ポーク",fit:[3,2,1,2,0,0],
+{id:"ana",n:"アナ",r:"support",t:"C",a:"ポーク",fit:[3,2,1,2,0,0],
  note:"睡眠と阻害で試合を決める遠距離ポークサポート。長い射線と安全な高台のあるマップ専用で、近づかれると脆い。",
  minor:[["麻酔ガス","Local Anesthetic","スリープ・ダーツが着弾で爆発し、3秒で45継続ダメージ＋スロウ",27,"当てにくい相手・固まる敵が多い時"],
         ["スピード・セラム","Speed Serum","ナノ・ブーストで自分と対象の移動速度+25%",73,"基本はこっち。ウルトの追撃が伸びる"]],
@@ -917,7 +985,7 @@ var TIER_VAL = {S:7, A:5, B:3.2, C:1.6, D:0.2};
 var ROLE_JP = {tank:"タンク", dps:"ダメージ", support:"サポート"};
 
 var state = {mode:"all", map:MAPS.filter(function(m){return m.id==="kings-row";})[0], role:"dps", showAll:false,
-  tab:"recommend", usageRole:"dps", usageMap:"all", usageTier:"all", usageSort:"pick"};
+  tab:"recommend", usageRole:"dps", usageMap:"all", usageTier:"all", usageSort:"pick", tierRole:"dps", counterEnemy:"shion", counterRole:"dps"};
 
 function el(id){return document.getElementById(id);}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -1112,16 +1180,148 @@ function renderUsage(){
       '</button>';
   }).join("");
 }
+/* ===== ティア表タブ ===== */
+function tierScore(pick, win){
+  var eff = 50 + (win-50) * (pick/(pick+4));
+  return 2*Math.log2(pick+0.5) + 1.2*(eff-50);
+}
+function renderTierList(){
+  el("tierRoles").querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.trole===state.tierRole ? "true":"false");
+  });
+  el("tierWhere").innerHTML = '<em>'+ROLE_JP[state.tierRole]+'</em> ティア表（グラマス＆チャンピオン帯の使用率・勝率）';
+  var data = RATES_GM["all"] || {};
+  el("tierrows").innerHTML = ["S","A","B","C","D"].map(function(t){
+    var list = HEROES.filter(function(h){return h.r===state.tierRole && h.t===t && data[h.id];})
+      .map(function(h){ return {h:h, pick:data[h.id][0], win:data[h.id][1], score:tierScore(data[h.id][0], data[h.id][1])}; })
+      .sort(function(a,b){return b.score-a.score;});
+    var heroes = list.map(function(r){
+      return '<button class="tierhero" data-hero="'+r.h.id+'" aria-label="'+esc(r.h.n)+' '+t+'ティア 使用率'+fmtRate(r.pick)+' 勝率'+fmtRate(r.win)+'、パークを見る">'+
+        '<img src="'+PORTRAIT_IMG[r.h.id]+'" alt="">'+
+        '<span class="tname">'+esc(r.h.n)+'</span>'+
+        '<span class="trates">使用率 '+fmtRate(r.pick)+'<br>勝率 '+fmtRate(r.win)+'</span></button>';
+    }).join("");
+    return '<div class="tierrow"><div class="tierlabel t'+t+'">'+t+'</div><div class="tierheroes">'+heroes+'</div></div>';
+  }).join("");
+}
+
+/* ===== カウンターピックタブ ===== */
+var COUNTER_TAGS = {
+"junker-queen":"brawl sustain selfheal status cc","winston":"dive mob beam shield","zarya":"brawl beam shield cleanse sustain","domina":"range shield poke","reinhardt":"brawl shield cc","d-mon":"brawl shield absorb","doomfist":"dive mob cc burst absorb selfheal","d-va":"dive mob absorb air","mauga":"brawl sustain selfheal hitscan","orisa":"range cc sustain poke","ramattra":"brawl shield sustain","roadhog":"brawl cc burst selfheal sustain","sigma":"range shield absorb cc poke","hazard":"dive mob brawl sustain","wrecking-ball":"dive mob cc sustain",
+"soldier-76":"range hitscan sustain poke","shion":"dive mob burst","torbjorn":"antitank turret range sustain peel","ashe":"range hitscan burst cc poke","junkrat":"antitank turret burst cc area","tracer":"dive mob","hudson":"dive mob brawl cc","symmetra":"antitank turret beam shield brawl","mei":"antitank brawl cc beam sustain peel","echo":"antitank dive mob air burst beam","vendetta":"dive mob brawl burst","freja":"range mob air burst poke","anran":"dive mob burst status","cassidy":"hitscan cc peel burst range","hanzo":"range burst mob poke","genji":"dive mob absorb burst","sierra":"range mob air poke","venture":"dive mob burst sustain","sojourn":"range hitscan burst mob poke","pharah":"air burst range mob","reaper":"antitank brawl sustain selfheal mob peel","emre":"range sustain poke","widowmaker":"range hitscan burst poke","bastion":"antitank range burst sustain turret",
+"sombra":"antitank dive mob cc status sustain","juno":"mob sustain range","brigitte":"brawl shield cc peel sustain","zenyatta":"antitank range burst status sustain poke","lucio":"mob sustain cc peel","baptiste":"range hitscan sustain shield","kiriko":"mob cleanse sustain dive","illari":"range hitscan sustain turret poke","moira":"beam sustain mob peel selfheal","doctrine":"range mob sustain air poke","mizuki":"brawl cc sustain peel","wuyang":"range sustain cc poke","lifeweaver":"sustain mob shield","jetpack-cat":"air mob sustain","mercy":"mob sustain air","ana":"range cc antiheal status sustain poke"
+};
+var COUNTER_OVERRIDE = {
+"zarya|winston":-6,"zarya|d-va":-6,"zarya|doomfist":-6,"zarya|hazard":-3,"zarya|wrecking-ball":-3,"zarya|sigma":4,"zarya|reinhardt":3,"zarya|orisa":3,"zarya|roadhog":2,"zarya|ramattra":2,"zarya|pharah":4,"zarya|echo":3,"zarya|bastion":3,"zarya|junkrat":3,"zarya|genji":-3,"zarya|tracer":-3,"zarya|shion":-2,"zarya|zenyatta":3,"zarya|ana":2,
+"junker-queen|orisa":4,"junker-queen|sigma":3,"junker-queen|zarya":3,"junker-queen|doomfist":-3,"junker-queen|roadhog":-2,"junker-queen|mauga":-3,"junker-queen|pharah":3,"junker-queen|echo":2,"junker-queen|mei":2,"junker-queen|kiriko":2,"junker-queen|zenyatta":2,"junker-queen|ana":4,
+"roadhog|orisa":4,"roadhog|sigma":3,"roadhog|mauga":3,"roadhog|doomfist":-4,"roadhog|wrecking-ball":-2,"roadhog|zarya":2,
+"d-va|cassidy":-5,"d-va|ashe":-3,"d-va|soldier-76":-3,"d-va|widowmaker":-3,"d-va|sojourn":-3,"d-va|symmetra":3,"d-va|mei":2,
+"bastion|genji":4,"bastion|sigma":4,"bastion|d-va":4,"bastion|sombra":4,"bastion|hanzo":3,"bastion|widowmaker":3,"bastion|ana":3,"bastion|zenyatta":2,
+"jetpack-cat|d-va":4,"jetpack-cat|sigma":3,"jetpack-cat|orisa":3,"jetpack-cat|roadhog":3,"jetpack-cat|doomfist":-4,"jetpack-cat|wrecking-ball":-3,"jetpack-cat|hazard":-3,
+"mercy|sombra":3,"mercy|tracer":2,"mercy|genji":2,"mercy|winston":2,"mercy|d-va":2,
+"pharah|d-va":3,"pharah|echo":2,"pharah|cassidy":2,"pharah|ashe":2,"pharah|soldier-76":2,"pharah|widowmaker":2,"pharah|ana":2,"pharah|baptiste":2,"pharah|illari":2,
+"winston|reaper":3,"winston|bastion":3,"winston|roadhog":2,"winston|mauga":2,
+"sigma|symmetra":2,"sigma|mei":2,"sigma|zarya":2,"sigma|sombra":2,
+"torbjorn|pharah":3,"torbjorn|junkrat":2,"torbjorn|hanzo":2,"torbjorn|ashe":2,"torbjorn|sigma":2,
+"cassidy|genji":-3,"cassidy|tracer":-2,"cassidy|shion":-2,
+"ana|kiriko":2,"ana|zarya":2,"kiriko|sombra":3,"kiriko|cassidy":2,
+"reinhardt|orisa":4,"reinhardt|ramattra":4,"reinhardt|sigma":3,"reinhardt|bastion":4,"reinhardt|junkrat":3,"reinhardt|pharah":3,"reinhardt|ana":4,"reinhardt|zenyatta":3,"reinhardt|doomfist":-2,"reinhardt|winston":-2
+};
+var COUNTER_REASON = {
+hitscan:"飛行・遠距離の敵を撃ち落としやすい",cc:"動きを止めて捕まえやすい",peel:"飛び込んできた敵を追い返せる",
+beam:"防御アビリティを無視して当て続けやすい",dive:"懐に入って圧をかけられる",shield:"射線を切って味方を守れる",
+cleanse:"状態異常・回復阻害を消せる",antiheal:"回復を止めて落とし切れる",burst:"一瞬の火力で落とし切れる",
+range:"距離を取って一方的に削れる",brawl:"近距離の殴り合いで上回れる",mob:"逃げ・位置直しがしやすい",
+turret:"自動攻撃で裏取りを牽制できる",absorb:"弾を吸収・反射して無効化できる",air:"空から一方的に狙える",
+antitank:"タンクを溶かす火力がある",sustain:"回復・自己回復で粘れる"
+};
+function counterWeights(enemy){
+  var tags = (COUNTER_TAGS[enemy.id]||"").split(" "), w = {};
+  function has(t){ return tags.indexOf(t)>=0; }
+  function add(k,v){ w[k]=(w[k]||0)+v; }
+  if (has("air")){ add("hitscan",5); add("air",3); add("range",2); }
+  if (enemy.a==="ダイブ" || has("dive")){ add("cc",4); add("peel",4); add("beam",2); add("turret",2); add("brawl",2); add("mob",1); add("burst",2); }
+  if ((enemy.a==="ポーク" || enemy.a==="エリア防衛" || has("range")) && !has("air")){ add("dive",4); add("shield",3); add("burst",2); add("mob",1); }
+  if (enemy.a==="ラッシュ" || has("brawl")){ add("range",3); add("cc",3); add("mob",2); add("burst",2); }
+  if (has("shield")){ add("dive",3); add("brawl",3); add("beam",2); }
+  if (has("selfheal")){ add("antiheal",6); add("burst",3); add("cc",2); }
+  if (has("status")){ add("cleanse",5); add("shield",2); }
+  if (has("turret") || has("area")){ add("range",3); add("shield",3); add("air",2); add("burst",2); }
+  if (has("absorb")){ add("beam",5); add("cc",2); add("brawl",2); }
+  if (has("hitscan")){ add("dive",3); add("shield",3); add("absorb",2); add("mob",1); }
+  if (has("beam")){ add("range",3); add("burst",2); add("mob",2); }
+  if (has("sustain") && enemy.r==="support"){ add("burst",3); add("dive",3); add("antiheal",3); }
+  if (has("peel")){ add("dive",-4); add("range",3); add("burst",2); }
+  if (enemy.r==="tank") add("antitank",4);
+  return w;
+}
+function renderCounterOptions(){
+  var html = "";
+  ["tank","dps","support"].forEach(function(role){
+    html += '<optgroup label="'+ROLE_JP[role]+'">';
+    HEROES.filter(function(h){return h.r===role;}).forEach(function(h){
+      html += '<option value="'+h.id+'">'+esc(h.n)+'（'+h.t+'ティア）</option>';
+    });
+    html += '</optgroup>';
+  });
+  el("counterEnemy").innerHTML = html;
+  el("counterEnemy").value = state.counterEnemy;
+}
+function renderCounter(){
+  el("counterRoles").querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.crole===state.counterRole ? "true":"false");
+  });
+  var enemy = HEROES.filter(function(h){return h.id===state.counterEnemy;})[0];
+  var gm = RATES_GM["all"] || {};
+  var er = gm[enemy.id] || [-1,-1,-1];
+  el("counterEnemyCard").innerHTML =
+    '<img src="'+PORTRAIT_IMG[enemy.id]+'" alt="">'+
+    '<span><span class="cename">'+esc(enemy.n)+'</span>'+
+    '<span class="badges"><span class="badge t'+enemy.t+'">'+enemy.t+'ティア</span>'+
+    '<span class="badge arch">'+ROLE_JP[enemy.r]+' ・ '+esc(enemy.a)+'</span></span>'+
+    '<span class="trates" style="color:var(--sub);font-size:.76rem;font-weight:700">グラマス帯 使用率 '+fmtRate(er[0])+' ／ 勝率 '+fmtRate(er[1])+' ／ BAN率 '+fmtRate(er[2])+'</span></span>';
+  el("counterWhere").innerHTML = '<em>'+esc(enemy.n)+'</em> へのカウンター（'+ROLE_JP[state.counterRole]+'）';
+  var w = counterWeights(enemy);
+  var list = HEROES.filter(function(h){return h.r===state.counterRole && h.id!==enemy.id;})
+    .map(function(h){
+      var matched = (COUNTER_TAGS[h.id]||"").split(" ")
+        .filter(function(t){ return w[t]; })
+        .map(function(t){ return [w[t], t]; })
+        .sort(function(a,b){ return b[0]-a[0]; });
+      var top = matched.slice(0,3);
+      var score = top.reduce(function(sum,p){ return sum+p[0]; },0)
+        + (COUNTER_OVERRIDE[enemy.id+"|"+h.id]||0) + TIER_VAL[h.t]*0.25;
+      return {h:h, score:score, reasons:top.filter(function(p){return p[0]>0;}).map(function(p){return COUNTER_REASON[p[1]];})};
+    })
+    .sort(function(a,b){ return b.score-a.score; })
+    .slice(0,5);
+  el("counterlist").innerHTML = list.map(function(r,i){
+    var d = gm[r.h.id] || [-1,-1,-1];
+    return '<button class="counterrow'+(i===0?' top':'')+'" data-hero="'+r.h.id+'" aria-label="'+esc(r.h.n)+'、'+esc(enemy.n)+'へのカウンター候補'+(i+1)+'位、パークを見る">'+
+      '<span class="cnum">'+(i+1)+'</span>'+
+      '<img src="'+PORTRAIT_IMG[r.h.id]+'" alt="">'+
+      '<span><span class="cname">'+esc(r.h.n)+' <span class="badge t'+r.h.t+'">'+r.h.t+'ティア</span></span>'+
+      '<span class="creasons">'+esc(r.reasons.slice(0,2).join("。"))+'</span></span>'+
+      '<span class="crates">使用率 '+fmtRate(d[0])+'<br>勝率 '+fmtRate(d[1])+'</span>'+
+      '</button>';
+  }).join("");
+}
 function switchTab(tab){
   state.tab = tab;
   el("tabRecommend").setAttribute("aria-selected", tab==="recommend" ? "true":"false");
   el("tabUsage").setAttribute("aria-selected", tab==="usage" ? "true":"false");
+  el("tabTier").setAttribute("aria-selected", tab==="tier" ? "true":"false");
+  el("tabCounter").setAttribute("aria-selected", tab==="counter" ? "true":"false");
   el("panelRecommend").hidden = tab!=="recommend";
   el("panelUsage").hidden = tab!=="usage";
+  el("panelTier").hidden = tab!=="tier";
+  el("panelCounter").hidden = tab!=="counter";
   if (tab==="usage") renderUsage();
+  if (tab==="tier") renderTierList();
+  if (tab==="counter") renderCounter();
 }
 
-function renderAll(){ renderModes(); renderMaps(); renderRoles(); renderResults(); renderUsageMapOptions(); renderUsage(); }
+function renderAll(){ renderModes(); renderMaps(); renderRoles(); renderResults(); renderUsageMapOptions(); renderUsage(); renderTierList(); renderCounterOptions(); renderCounter(); }
 
 el("modes").addEventListener("click",function(e){
   var b=e.target.closest("button[data-mode]"); if(!b)return;
@@ -1143,6 +1343,19 @@ el("morebtn").addEventListener("click",function(){
 });
 el("tabRecommend").addEventListener("click",function(){ switchTab("recommend"); });
 el("tabUsage").addEventListener("click",function(){ switchTab("usage"); });
+el("tabTier").addEventListener("click",function(){ switchTab("tier"); });
+el("tabCounter").addEventListener("click",function(){ switchTab("counter"); });
+el("counterEnemy").addEventListener("change",function(e){
+  state.counterEnemy=e.target.value; renderCounter();
+});
+el("counterRoles").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-crole]"); if(!b)return;
+  state.counterRole=b.dataset.crole; renderCounter();
+});
+el("tierRoles").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-trole]"); if(!b)return;
+  state.tierRole=b.dataset.trole; renderTierList();
+});
 el("usageTiers").addEventListener("click",function(e){
   var b=e.target.closest("button[data-utier]"); if(!b)return;
   state.usageTier=b.dataset.utier; renderUsage();
