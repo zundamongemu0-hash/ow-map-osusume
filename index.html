@@ -255,7 +255,7 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 }
 
 /* main tabs */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
 .tabs button{
   background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:13px 6px;
   font-weight:900;font-size:1.08rem;display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -334,8 +334,26 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 @media (prefers-color-scheme: dark){
   .sorts button[data-usort="ban"][aria-pressed="true"]{color:#2a0d11}
 }
-.tabs button{font-size:.9rem;padding-left:2px;padding-right:2px}
+.tabs button{font-size:.95rem;padding-left:2px;padding-right:2px}
 .tabs button small{font-size:.58rem;letter-spacing:.06em}
+/* team comps */
+.complist{display:grid;gap:14px;margin-top:14px}
+.compcard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:15px 15px 13px}
+.comphead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.compname{font-weight:900;font-size:1.22rem;line-height:1.25}
+.compstyle{color:var(--accent);font-weight:900;font-size:.8rem}
+.compdesc{color:var(--sub);font-weight:700;font-size:.88rem;line-height:1.6;margin:5px 0 0}
+.compheroes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.comphero{background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:8px 3px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.comphero img{width:50px;height:50px;border-radius:10px;object-fit:cover;background:var(--chip)}
+.comphero .chrole{color:var(--sub);font-size:.64rem;font-weight:900;letter-spacing:.05em}
+.comphero .chname{font-weight:900;font-size:.78rem;line-height:1.3}
+.comphero .badge{font-size:.66rem;padding:2px 5px;white-space:nowrap}
+.compsec{margin-top:11px;font-size:.87rem;line-height:1.65;font-weight:600}
+.compsec b{font-weight:900}
+.compsec ul{margin:2px 0 0;padding-left:18px}
+.compsec li{margin:1px 0}
+@media (max-width:560px){.compheroes{grid-template-columns:repeat(5,1fr);gap:5px}.comphero img{width:42px;height:42px}.comphero .chname{font-size:.7rem}}
 /* counter pick */
 .counterenemy{display:flex;gap:13px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
 .counterenemy img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--chip)}
@@ -391,6 +409,7 @@ footer a{color:var(--accent);font-weight:700}
     <button role="tab" id="tabUsage" aria-selected="false" aria-controls="panelUsage">使用率・BAN率<small>PICK / BAN RATE</small></button>
     <button role="tab" id="tabTier" aria-selected="false" aria-controls="panelTier">ティア表<small>TIER LIST</small></button>
     <button role="tab" id="tabCounter" aria-selected="false" aria-controls="panelCounter">カウンター<small>COUNTER</small></button>
+    <button role="tab" id="tabComp" aria-selected="false" aria-controls="panelComp">構成<small>TEAM COMP</small></button>
   </div>
 
   <div id="panelRecommend" role="tabpanel" aria-labelledby="tabRecommend">
@@ -489,6 +508,17 @@ footer a{color:var(--accent);font-weight:700}
     <div class="counterlist" id="counterlist"></div>
     <div class="usage-note">
       <p style="margin:0"><b>判定方法：</b>キャラの特性（飛行／ヒットスキャン／CC／アンチダイブ／ダイブ／ビーム／盾／浄化／回復阻害／バースト／射程など）同士の相性に、グラマス＆チャンピオン帯ティアを少し加えて算出。ロールキュー前提で、自分のロール内から候補を出している。相性は目安で、味方・敵の構成やマップ、自分の練度で最適解は変わる。</p>
+    </div>
+  </div>
+
+  <div id="panelComp" role="tabpanel" aria-labelledby="tabComp" hidden>
+    <div class="result-head">
+      <span class="where">テンプレ構成</span>
+      <span class="note">キャラをタップするとパークが見れる</span>
+    </div>
+    <div class="complist" id="complist"></div>
+    <div class="usage-note">
+      <p style="margin:0"><b>使い方：</b>グラマス＆チャンピオン帯の使用率・ティアを踏まえた代表的な構成テンプレート。味方の得意キャラや敵構成に合わせて代替候補へ差し替える前提で、構成名にこだわりすぎず「どう勝つか（飛び込む／固まって押す／距離を取る）」をチームで揃えるのが大事。</p>
     </div>
   </div>
 
@@ -1306,22 +1336,88 @@ function renderCounter(){
       '</button>';
   }).join("");
 }
+
+/* ===== テンプレ構成タブ ===== */
+var COMPS = [
+{name:"使用率上位テンプレ", style:"今の環境の中心", desc:"グラマス＆チャンピオン帯で使用率の高いキャラをそのまま組んだ形。迷ったらまずこれ。",
+ heroes:["winston","shion","hudson","kiriko","brigitte"],
+ maps:"高低差・裏取りのあるマップ全般（WATCHPOINT: GIBRALTAR、DORADO、NUMBANIなど）",
+ win:["ウィンストンとシオン／ハドソンが同じ敵に同時に飛び込んで一気に落とす","キリコは鈴と神出鬼没で飛び込んだ味方を支え、ブリギッテは後衛に残って守る","先に1人落としたら深追いせず、次の飛び込みに備えて体勢を立て直す"],
+ weak:"キャスディ・メイ・ブリギッテなどアンチダイブが揃うと飛び込みが止まる。アナの睡眠・回復阻害にも弱い。",
+ alt:"タンクはジャンカー・クイーン、ダメージはトレーサー／エコー、サポートはジュノ／ソンブラでも可。"},
+{name:"ダイブ", style:"飛び込んで落とす", desc:"機動力で敵の後衛に一斉に襲いかかる、連携が決まると一番速く試合が進む構成。",
+ heroes:["winston","shion","echo","kiriko","juno"],
+ maps:"高台・高低差が多く、裏取りルートがあるマップ（DORADO、WATCHPOINT: GIBRALTAR、ILIOS、BUSANなど）",
+ win:["飛び込む対象を1人に決めて、全員で同時に当たる（バラバラに飛び込まない）","エコーは上空から、シオンは横から入って逃げ道を塞ぐ","キリコ・ジュノは飛び込んだ味方に付いていき、落ちそうなら鈴・加速で離脱する"],
+ weak:"アンチダイブ（キャスディ／メイ／ブリギッテ／トールビョーン）が多い相手と、狭くて固まって守れるマップでは刺さりにくい。",
+ alt:"タンクはD.Va／ドゥームフィスト／ハザード、ダメージはトレーサー／ゲンジ／ハドソン、サポートはソンブラ／ブリギッテ。"},
+{name:"ラッシュ", style:"固まって一気に押す", desc:"全員で固まって正面から押し込み、近距離の殴り合いで勝つ構成。連携がシンプルで崩れにくい。",
+ heroes:["junker-queen","hudson","reaper","brigitte","juno"],
+ maps:"狭いチョーク・部屋が多いマップ（KING'S ROW、LIJIANG TOWER、NEPAL、NEW JUNK CITYなど）",
+ win:["ジャンカー・クイーンのシャウトやジュノの加速リングで一気に距離を詰める","敵タンクや孤立した1人を全員で囲んで落とし切る","回復が厚いので、多少被弾しても下がらずに押し続ける"],
+ weak:"長い射線で一方的に削られるポーク構成と、ファラなど空からの攻撃に弱い。アナの回復阻害で止まる。",
+ alt:"タンクはザリア／ラインハルト／ラマットラ、ダメージはメイ／シンメトラ、サポートはルシオ／モイラ／ミズキ。"},
+{name:"ポーク", style:"距離を取って削る", desc:"長い射線から撃ち続けて、敵が近づく前に人数差を作る構成。エイムと位置取りが大事。",
+ heroes:["orisa","sojourn","ashe","zenyatta","doctrine"],
+ maps:"射線が長く高台のあるマップ（CIRCUIT ROYAL、HAVANA、JUNKERTOWN、ROUTE 66など）",
+ win:["高台と長い射線を先に取って、近づいてくる敵を削り続ける","ゼニヤッタの不和を付けた敵を全員で撃って落とし切る","敵が詰めてきたら無理に戦わず、距離を取り直してまた削る"],
+ weak:"ダイブ構成に懐へ入られると脆い。狭いマップでは射線が取れず仕事ができない。",
+ alt:"タンクはシグマ／ドミナ、ダメージはハンゾー／ウィドウメイカー／フレイヤ／シエラ、サポートはアナ／イラリー／バティスト。"},
+{name:"アンチダイブ", style:"飛び込みを迎え撃つ", desc:"敵のダイブ（シオン／ハドソン／トレーサーなど）を止めるための守り寄り構成。後衛を守り切って反撃する。",
+ heroes:["orisa","cassidy","torbjorn","brigitte","kiriko"],
+ maps:"敵がダイブ構成のとき全般。狭い入口で迎え撃てるマップほど強い",
+ win:["味方同士の距離を詰めて、飛び込んできた敵を全員で迎え撃つ","キャスディのフラッシュバン、ブリギッテのバッシュ、オリーサのジャベリンで動きを止めて落とす","タレットは裏取りルートが見える位置に置いて、来たことを早く知る"],
+ weak:"ポーク構成相手だと射程で負けて一方的に削られる。敵がダイブをやめたらこちらも構成を変える。",
+ alt:"タンクはジャンカー・クイーン／ザリア、ダメージはメイ／リーパー、サポートはモイラ／ミズキ／ルシオ。"},
+{name:"エリア防衛（バンカー）", style:"陣地を作って守る", desc:"タレットと火力で入口を封鎖し、入ってきた敵を溶かす防衛寄り構成。守り側で特に強い。",
+ heroes:["orisa","torbjorn","junkrat","brigitte","moira"],
+ maps:"チョークが狭い防衛マップ（EICHENWALDE、KING'S ROW、BLIZZARD WORLD、HOLLYWOODなど）",
+ win:["入口が見える位置に陣取り、入ってくる敵に火力を集中する","ジャンクラットは見えない場所から撃ち込んで、敵の進路を狭める","モイラ・ブリギッテの範囲回復で、固まった味方を落とさせない"],
+ weak:"ファラ／エコーの空からの攻撃と、長い射線のポークに弱い。攻め側では陣地を作る前に崩されやすい。",
+ alt:"タンクはD.Mon／ラインハルト／シグマ、ダメージはバスティオン／シンメトラ／メイ、サポートはバティスト／イラリー。"}
+];
+function renderComps(){
+  var byId = {};
+  HEROES.forEach(function(h){ byId[h.id]=h; });
+  el("complist").innerHTML = COMPS.map(function(c){
+    var heroes = c.heroes.map(function(id){
+      var h = byId[id];
+      return '<button class="comphero" data-hero="'+h.id+'" aria-label="'+esc(h.n)+'、パークを見る">'+
+        '<span class="chrole">'+ROLE_JP[h.r]+'</span>'+
+        '<img src="'+PORTRAIT_IMG[h.id]+'" alt="">'+
+        '<span class="chname">'+esc(h.n)+'</span>'+
+        '<span class="badge t'+h.t+'">'+h.t+'ティア</span></button>';
+    }).join("");
+    return '<article class="compcard">'+
+      '<div class="comphead"><span class="compname">'+esc(c.name)+'</span><span class="compstyle">'+esc(c.style)+'</span></div>'+
+      '<p class="compdesc">'+esc(c.desc)+'</p>'+
+      '<div class="compheroes">'+heroes+'</div>'+
+      '<div class="compsec"><b>向いてるマップ：</b>'+esc(c.maps)+'</div>'+
+      '<div class="compsec"><b>勝ち筋</b><ul>'+c.win.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>'+
+      '<div class="compsec"><b>弱点：</b>'+esc(c.weak)+'</div>'+
+      '<div class="compsec"><b>代替候補：</b>'+esc(c.alt)+'</div>'+
+      '</article>';
+  }).join("");
+}
 function switchTab(tab){
   state.tab = tab;
   el("tabRecommend").setAttribute("aria-selected", tab==="recommend" ? "true":"false");
   el("tabUsage").setAttribute("aria-selected", tab==="usage" ? "true":"false");
   el("tabTier").setAttribute("aria-selected", tab==="tier" ? "true":"false");
   el("tabCounter").setAttribute("aria-selected", tab==="counter" ? "true":"false");
+  el("tabComp").setAttribute("aria-selected", tab==="comp" ? "true":"false");
   el("panelRecommend").hidden = tab!=="recommend";
   el("panelUsage").hidden = tab!=="usage";
   el("panelTier").hidden = tab!=="tier";
   el("panelCounter").hidden = tab!=="counter";
+  el("panelComp").hidden = tab!=="comp";
   if (tab==="usage") renderUsage();
   if (tab==="tier") renderTierList();
   if (tab==="counter") renderCounter();
+  if (tab==="comp") renderComps();
 }
 
-function renderAll(){ renderModes(); renderMaps(); renderRoles(); renderResults(); renderUsageMapOptions(); renderUsage(); renderTierList(); renderCounterOptions(); renderCounter(); }
+function renderAll(){ renderModes(); renderMaps(); renderRoles(); renderResults(); renderUsageMapOptions(); renderUsage(); renderTierList(); renderCounterOptions(); renderCounter(); renderComps(); }
 
 el("modes").addEventListener("click",function(e){
   var b=e.target.closest("button[data-mode]"); if(!b)return;
@@ -1345,6 +1441,7 @@ el("tabRecommend").addEventListener("click",function(){ switchTab("recommend"); 
 el("tabUsage").addEventListener("click",function(){ switchTab("usage"); });
 el("tabTier").addEventListener("click",function(){ switchTab("tier"); });
 el("tabCounter").addEventListener("click",function(){ switchTab("counter"); });
+el("tabComp").addEventListener("click",function(){ switchTab("comp"); });
 el("counterEnemy").addEventListener("change",function(e){
   state.counterEnemy=e.target.value; renderCounter();
 });
