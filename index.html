@@ -519,7 +519,7 @@ footer a{color:var(--accent);font-weight:700}
   <div id="panelComp" role="tabpanel" aria-labelledby="tabComp" hidden>
     <h2 class="step"><span class="num">1</span>構成タイプを選ぶ</h2>
     <div class="compcats" id="compCats" role="group" aria-label="構成タイプ選択">
-      <button data-compcat="0" aria-pressed="false">使用率上位</button>
+      <button data-compcat="0" aria-pressed="false">メタ構成</button>
       <button data-compcat="1" aria-pressed="true">ダイブ</button>
       <button data-compcat="2" aria-pressed="false">ラッシュ</button>
       <button data-compcat="3" aria-pressed="false">ポーク</button>
@@ -532,7 +532,7 @@ footer a{color:var(--accent);font-weight:700}
     </div>
     <div class="complist" id="complist"></div>
     <div class="usage-note">
-      <p style="margin:0"><b>使い方：</b>グラマス＆チャンピオン帯の使用率・ティアを踏まえた代表的な構成テンプレート。味方の得意キャラや敵構成に合わせて代替候補へ差し替える前提で、構成名にこだわりすぎず「どう勝つか（飛び込む／固まって押す／距離を取る）」をチームで揃えるのが大事。</p>
+      <p style="margin:0"><b>使い方：</b>公式の構成単位の使用率は公開されていないため、個別キャラの使用率ではなく「この組み合わせで使われることが多い」相性（シナジー）ベースで組んだ代表的な構成テンプレート。味方の得意キャラや敵構成に合わせて代替候補へ差し替える前提で、構成名にこだわりすぎず「どう勝つか（飛び込む／固まって押す／距離を取る）」をチームで揃えるのが大事。</p>
     </div>
   </div>
 
@@ -1353,7 +1353,7 @@ function renderCounter(){
 
 /* ===== テンプレ構成タブ ===== */
 var COMPS = [
-{name:"使用率上位テンプレ", style:"今の環境の中心", desc:"グラマス＆チャンピオン帯で使用率の高いキャラをそのまま組んだ形。迷ったらまずこれ。",
+{name:"メタ構成", style:"今の環境の中心", desc:"個別の使用率ではなく、組み合わせとして使われることが多い形を集めたもの。迷ったらまずこれ。",
  heroes:["winston","shion","hudson","kiriko","brigitte"],
  maps:"高低差・裏取りのあるマップ全般（WATCHPOINT: GIBRALTAR、DORADO、NUMBANIなど）",
  win:["ウィンストンとシオン／ハドソンが同じ敵に同時に飛び込んで一気に落とす","キリコは鈴と神出鬼没で飛び込んだ味方を支え、ブリギッテは後衛に残って守る","先に1人落としたら深追いせず、次の飛び込みに備えて体勢を立て直す"],
@@ -1391,24 +1391,24 @@ var COMPS = [
  alt:"タンクはD.Mon／ラインハルト／シグマ、ダメージはバスティオン／シンメトラ／メイ、サポートはバティスト／イラリー。"}
 ];
 var COMP_PATTERNS = [
-[{name:"パターン1：王道",note:"使用率上位キャラをそのまま組んだ形。迷ったらまずこれ。",heroes:["winston","shion","hudson","kiriko","brigitte"]},
- {name:"パターン2：ジャンカー・クイーン軸",note:"正面の圧はクイーン、キャスディで敵ダイブも牽制できる。",heroes:["junker-queen","shion","cassidy","kiriko","doctrine"]},
- {name:"パターン3：機動力重視",note:"全員が速く、位置を変えながら戦える。",heroes:["winston","hudson","tracer","kiriko","juno"]}],
-[{name:"パターン1：王道ダイブ",note:"シオンとトレーサーが裏と横から同時に襲う、今の中心形。",heroes:["winston","shion","tracer","kiriko","juno"]},
- {name:"パターン2：空中・裏取りダイブ",note:"エコーの上空とゲンジの裏取りで、守りにくい角度から入る。",heroes:["d-va","echo","genji","kiriko","sombra"]},
- {name:"パターン3：ゴリ押しダイブ",note:"ドゥームフィストとハドソン・シオンの圧で正面から崩す。ブリギッテが後衛を守る。",heroes:["doomfist","hudson","shion","kiriko","brigitte"]}],
-[{name:"パターン1：ジャンカー・クイーン軸",note:"シャウトと加速で一気に詰める、今のラッシュの中心形。",heroes:["junker-queen","hudson","reaper","brigitte","juno"]},
- {name:"パターン2：王道ラッシュ",note:"ラインハルトの盾とメイの壁で入口を突破する昔ながらの形。",heroes:["reinhardt","mei","symmetra","lucio","moira"]},
- {name:"パターン3：ラマットラ軸",note:"ネメシスフォームの殴り合いに範囲回復を合わせる。",heroes:["ramattra","reaper","mei","lucio","brigitte"]}],
-[{name:"パターン1：王道ポーク",note:"ソジョーン・アッシュの射線と不和で削り切る。",heroes:["orisa","sojourn","ashe","zenyatta","doctrine"]},
- {name:"パターン2：スナイパーポーク",note:"ウィドウメイカー・ハンゾーで先に1人落とすことを狙う。",heroes:["sigma","widowmaker","hanzo","ana","illari"]},
- {name:"パターン3：空中ポーク",note:"フレイヤ・シエラが上空や高台から一方的に撃つ。",heroes:["domina","freja","sierra","baptiste","illari"]}],
-[{name:"パターン1：王道アンチダイブ",note:"フラッシュバン・バッシュ・ジャベリンで飛び込みを止める。",heroes:["orisa","cassidy","torbjorn","brigitte","kiriko"]},
- {name:"パターン2：殴り返し",note:"飛び込んできた敵を近距離の火力で逆に落とす。",heroes:["junker-queen","mei","reaper","brigitte","moira"]},
- {name:"パターン3：バブルで守る",note:"ザリアのバリアで狙われた味方を守りながら反撃する。",heroes:["zarya","cassidy","mei","mizuki","lucio"]}],
-[{name:"パターン1：王道バンカー",note:"タレットとジャンクラットの火力で入口を封鎖する。",heroes:["orisa","torbjorn","junkrat","brigitte","moira"]},
- {name:"パターン2：盾固め",note:"ラインハルトの盾の後ろからバスティオンが撃ち続ける。",heroes:["reinhardt","bastion","symmetra","baptiste","illari"]},
- {name:"パターン3：火力封鎖",note:"シグマの盾と範囲火力で、入ってきた敵を溶かす。",heroes:["sigma","junkrat","bastion","baptiste","moira"]}]
+[{name:"パターン1：ダイブ＋後衛守り",note:"シオン・トレーサーのダイブに、ブリギッテが後衛を守る組み合わせ。",heroes:["winston","shion","tracer","kiriko","brigitte"]},
+ {name:"パターン2：クイーン正面圧",note:"ジャンカー・クイーンの正面圧にキリコの鈴、キャスディで敵ダイブも牽制。",heroes:["junker-queen","hudson","cassidy","kiriko","doctrine"]},
+ {name:"パターン3：一斉ダイブ",note:"ジュノの加速リングでハドソン・シオンが同時に飛び込む組み合わせ。",heroes:["winston","hudson","shion","kiriko","juno"]}],
+[{name:"パターン1：王道ダイブ",note:"シオンとトレーサーが裏と横から同時に襲い、ジュノの加速で追い切る。",heroes:["winston","shion","tracer","kiriko","juno"]},
+ {name:"パターン2：エコーポケット",note:"エコーにマーシーが付いて上空から圧をかける組み合わせ。",heroes:["d-va","echo","tracer","mercy","kiriko"]},
+ {name:"パターン3：ハックダイブ",note:"ソンブラのハックで止めた敵にドゥームフィストが飛び込む組み合わせ。",heroes:["doomfist","shion","hudson","sombra","kiriko"]}],
+[{name:"パターン1：シャウト＋加速",note:"ジャンカー・クイーンのシャウトとルシオの加速で一気に詰める組み合わせ。",heroes:["junker-queen","reaper","mei","lucio","kiriko"]},
+ {name:"パターン2：壁＋速度",note:"メイの壁で入口を塞ぎ、ルシオの速度でラインハルトが押し込む昔ながらの組み合わせ。",heroes:["reinhardt","mei","symmetra","lucio","moira"]},
+ {name:"パターン3：ネメシス殴り合い",note:"ラマットラのネメシスフォームに範囲回復と加速を合わせる。",heroes:["ramattra","reaper","hudson","lucio","brigitte"]}],
+[{name:"パターン1：盾＋長射程",note:"シグマの盾の後ろからアッシュ・ウィドウメイカーが撃ち続ける組み合わせ。",heroes:["sigma","ashe","widowmaker","zenyatta","baptiste"]},
+ {name:"パターン2：不和集中",note:"ゼニヤッタの不和を付けた敵をソジョーン・キャスディで落とし切る。",heroes:["orisa","sojourn","cassidy","zenyatta","illari"]},
+ {name:"パターン3：ファラマーシー",note:"ファラにマーシーが付いて空から一方的に撃つ定番の組み合わせ。",heroes:["d-va","pharah","echo","mercy","kiriko"]}],
+[{name:"パターン1：王道アンチダイブ",note:"フラッシュバン・バッシュ・ジャベリンで飛び込みを止める組み合わせ。",heroes:["orisa","cassidy","torbjorn","brigitte","kiriko"]},
+ {name:"パターン2：殴り返し",note:"飛び込んできた敵を近距離の火力と範囲回復で逆に落とす。",heroes:["junker-queen","mei","reaper","brigitte","moira"]},
+ {name:"パターン3：ブリゼニ後衛",note:"ブリギッテとゼニヤッタが後衛を固め、ザリアのバリアで守る組み合わせ。",heroes:["zarya","cassidy","mei","brigitte","zenyatta"]}],
+[{name:"パターン1：王道バンカー",note:"タレットとバスティオンの火力で入口を封鎖する組み合わせ。",heroes:["orisa","torbjorn","bastion","baptiste","illari"]},
+ {name:"パターン2：盾固め",note:"ラインハルトの盾の後ろからバスティオンが撃ち続ける組み合わせ。",heroes:["reinhardt","bastion","symmetra","baptiste","brigitte"]},
+ {name:"パターン3：火力封鎖",note:"シグマの盾と範囲火力、不和で入ってきた敵を溶かす。",heroes:["sigma","junkrat","bastion","zenyatta","baptiste"]}]
 ];
 function compHeroesHtml(ids, byId){
   return '<div class="compheroes">'+ids.map(function(id){
