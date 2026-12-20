@@ -338,6 +338,11 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 .tabs button small{font-size:.58rem;letter-spacing:.06em}
 /* team comps */
 .complist{display:grid;gap:14px;margin-top:14px}
+.compcats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.compcats button{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 4px;font-weight:900;font-size:.92rem}
+.compcats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.patternname{font-weight:900;font-size:1.08rem}
+.patternnote{color:var(--sub);font-weight:700;font-size:.86rem;line-height:1.55;margin:3px 0 0}
 .compcard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:15px 15px 13px}
 .comphead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
 .compname{font-weight:900;font-size:1.22rem;line-height:1.25}
@@ -512,8 +517,17 @@ footer a{color:var(--accent);font-weight:700}
   </div>
 
   <div id="panelComp" role="tabpanel" aria-labelledby="tabComp" hidden>
+    <h2 class="step"><span class="num">1</span>構成タイプを選ぶ</h2>
+    <div class="compcats" id="compCats" role="group" aria-label="構成タイプ選択">
+      <button data-compcat="0" aria-pressed="false">使用率上位</button>
+      <button data-compcat="1" aria-pressed="true">ダイブ</button>
+      <button data-compcat="2" aria-pressed="false">ラッシュ</button>
+      <button data-compcat="3" aria-pressed="false">ポーク</button>
+      <button data-compcat="4" aria-pressed="false">アンチダイブ</button>
+      <button data-compcat="5" aria-pressed="false">エリア防衛</button>
+    </div>
     <div class="result-head">
-      <span class="where">テンプレ構成</span>
+      <span class="where" id="compWhere"></span>
       <span class="note">キャラをタップするとパークが見れる</span>
     </div>
     <div class="complist" id="complist"></div>
@@ -1015,7 +1029,7 @@ var TIER_VAL = {S:7, A:5, B:3.2, C:1.6, D:0.2};
 var ROLE_JP = {tank:"タンク", dps:"ダメージ", support:"サポート"};
 
 var state = {mode:"all", map:MAPS.filter(function(m){return m.id==="kings-row";})[0], role:"dps", showAll:false,
-  tab:"recommend", usageRole:"dps", usageMap:"all", usageTier:"all", usageSort:"pick", tierRole:"dps", counterEnemy:"shion", counterRole:"dps"};
+  tab:"recommend", usageRole:"dps", usageMap:"all", usageTier:"all", usageSort:"pick", tierRole:"dps", counterEnemy:"shion", counterRole:"dps", compCat:1};
 
 function el(id){return document.getElementById(id);}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -1376,28 +1390,60 @@ var COMPS = [
  weak:"ファラ／エコーの空からの攻撃と、長い射線のポークに弱い。攻め側では陣地を作る前に崩されやすい。",
  alt:"タンクはD.Mon／ラインハルト／シグマ、ダメージはバスティオン／シンメトラ／メイ、サポートはバティスト／イラリー。"}
 ];
+var COMP_PATTERNS = [
+[{name:"パターン1：王道",note:"使用率上位キャラをそのまま組んだ形。迷ったらまずこれ。",heroes:["winston","shion","hudson","kiriko","brigitte"]},
+ {name:"パターン2：ジャンカー・クイーン軸",note:"正面の圧はクイーン、キャスディで敵ダイブも牽制できる。",heroes:["junker-queen","shion","cassidy","kiriko","doctrine"]},
+ {name:"パターン3：機動力重視",note:"全員が速く、位置を変えながら戦える。",heroes:["winston","hudson","tracer","kiriko","juno"]}],
+[{name:"パターン1：王道ダイブ",note:"シオンとトレーサーが裏と横から同時に襲う、今の中心形。",heroes:["winston","shion","tracer","kiriko","juno"]},
+ {name:"パターン2：空中・裏取りダイブ",note:"エコーの上空とゲンジの裏取りで、守りにくい角度から入る。",heroes:["d-va","echo","genji","kiriko","sombra"]},
+ {name:"パターン3：ゴリ押しダイブ",note:"ドゥームフィストとハドソン・シオンの圧で正面から崩す。ブリギッテが後衛を守る。",heroes:["doomfist","hudson","shion","kiriko","brigitte"]}],
+[{name:"パターン1：ジャンカー・クイーン軸",note:"シャウトと加速で一気に詰める、今のラッシュの中心形。",heroes:["junker-queen","hudson","reaper","brigitte","juno"]},
+ {name:"パターン2：王道ラッシュ",note:"ラインハルトの盾とメイの壁で入口を突破する昔ながらの形。",heroes:["reinhardt","mei","symmetra","lucio","moira"]},
+ {name:"パターン3：ラマットラ軸",note:"ネメシスフォームの殴り合いに範囲回復を合わせる。",heroes:["ramattra","reaper","mei","lucio","brigitte"]}],
+[{name:"パターン1：王道ポーク",note:"ソジョーン・アッシュの射線と不和で削り切る。",heroes:["orisa","sojourn","ashe","zenyatta","doctrine"]},
+ {name:"パターン2：スナイパーポーク",note:"ウィドウメイカー・ハンゾーで先に1人落とすことを狙う。",heroes:["sigma","widowmaker","hanzo","ana","illari"]},
+ {name:"パターン3：空中ポーク",note:"フレイヤ・シエラが上空や高台から一方的に撃つ。",heroes:["domina","freja","sierra","baptiste","illari"]}],
+[{name:"パターン1：王道アンチダイブ",note:"フラッシュバン・バッシュ・ジャベリンで飛び込みを止める。",heroes:["orisa","cassidy","torbjorn","brigitte","kiriko"]},
+ {name:"パターン2：殴り返し",note:"飛び込んできた敵を近距離の火力で逆に落とす。",heroes:["junker-queen","mei","reaper","brigitte","moira"]},
+ {name:"パターン3：バブルで守る",note:"ザリアのバリアで狙われた味方を守りながら反撃する。",heroes:["zarya","cassidy","mei","mizuki","lucio"]}],
+[{name:"パターン1：王道バンカー",note:"タレットとジャンクラットの火力で入口を封鎖する。",heroes:["orisa","torbjorn","junkrat","brigitte","moira"]},
+ {name:"パターン2：盾固め",note:"ラインハルトの盾の後ろからバスティオンが撃ち続ける。",heroes:["reinhardt","bastion","symmetra","baptiste","illari"]},
+ {name:"パターン3：火力封鎖",note:"シグマの盾と範囲火力で、入ってきた敵を溶かす。",heroes:["sigma","junkrat","bastion","baptiste","moira"]}]
+];
+function compHeroesHtml(ids, byId){
+  return '<div class="compheroes">'+ids.map(function(id){
+    var h = byId[id];
+    return '<button class="comphero" data-hero="'+h.id+'" aria-label="'+esc(h.n)+'、パークを見る">'+
+      '<span class="chrole">'+ROLE_JP[h.r]+'</span>'+
+      '<img src="'+PORTRAIT_IMG[h.id]+'" alt="">'+
+      '<span class="chname">'+esc(h.n)+'</span>'+
+      '<span class="badge t'+h.t+'">'+h.t+'ティア</span></button>';
+  }).join("")+'</div>';
+}
 function renderComps(){
   var byId = {};
   HEROES.forEach(function(h){ byId[h.id]=h; });
-  el("complist").innerHTML = COMPS.map(function(c){
-    var heroes = c.heroes.map(function(id){
-      var h = byId[id];
-      return '<button class="comphero" data-hero="'+h.id+'" aria-label="'+esc(h.n)+'、パークを見る">'+
-        '<span class="chrole">'+ROLE_JP[h.r]+'</span>'+
-        '<img src="'+PORTRAIT_IMG[h.id]+'" alt="">'+
-        '<span class="chname">'+esc(h.n)+'</span>'+
-        '<span class="badge t'+h.t+'">'+h.t+'ティア</span></button>';
-    }).join("");
+  el("compCats").querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", Number(b.dataset.compcat)===state.compCat ? "true":"false");
+  });
+  var c = COMPS[state.compCat];
+  el("compWhere").innerHTML = '<em>'+esc(c.name)+'</em> の構成パターン';
+  var head = '<article class="compcard">'+
+    '<div class="comphead"><span class="compname">'+esc(c.name)+'</span><span class="compstyle">'+esc(c.style)+'</span></div>'+
+    '<p class="compdesc">'+esc(c.desc)+'</p>'+
+    '<div class="compsec"><b>向いてるマップ：</b>'+esc(c.maps)+'</div>'+
+    '<div class="compsec"><b>勝ち筋</b><ul>'+c.win.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>'+
+    '<div class="compsec"><b>弱点：</b>'+esc(c.weak)+'</div>'+
+    '<div class="compsec"><b>代替候補：</b>'+esc(c.alt)+'</div>'+
+    '</article>';
+  var pats = COMP_PATTERNS[state.compCat].map(function(p){
     return '<article class="compcard">'+
-      '<div class="comphead"><span class="compname">'+esc(c.name)+'</span><span class="compstyle">'+esc(c.style)+'</span></div>'+
-      '<p class="compdesc">'+esc(c.desc)+'</p>'+
-      '<div class="compheroes">'+heroes+'</div>'+
-      '<div class="compsec"><b>向いてるマップ：</b>'+esc(c.maps)+'</div>'+
-      '<div class="compsec"><b>勝ち筋</b><ul>'+c.win.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>'+
-      '<div class="compsec"><b>弱点：</b>'+esc(c.weak)+'</div>'+
-      '<div class="compsec"><b>代替候補：</b>'+esc(c.alt)+'</div>'+
+      '<div class="patternname">'+esc(p.name)+'</div>'+
+      '<p class="patternnote">'+esc(p.note)+'</p>'+
+      compHeroesHtml(p.heroes, byId)+
       '</article>';
   }).join("");
+  el("complist").innerHTML = head + pats;
 }
 function switchTab(tab){
   state.tab = tab;
@@ -1442,6 +1488,10 @@ el("tabUsage").addEventListener("click",function(){ switchTab("usage"); });
 el("tabTier").addEventListener("click",function(){ switchTab("tier"); });
 el("tabCounter").addEventListener("click",function(){ switchTab("counter"); });
 el("tabComp").addEventListener("click",function(){ switchTab("comp"); });
+el("compCats").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-compcat]"); if(!b)return;
+  state.compCat=Number(b.dataset.compcat); renderComps();
+});
 el("counterEnemy").addEventListener("change",function(e){
   state.counterEnemy=e.target.value; renderCounter();
 });
