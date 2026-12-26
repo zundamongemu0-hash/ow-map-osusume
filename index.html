@@ -393,6 +393,20 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
   .sorts button{font-size:.85rem}
 }
 
+
+.prolist{display:grid;gap:14px;margin-top:14px}
+.procard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:15px}
+.prohead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.proname{font-weight:900;font-size:1.25rem}
+.proteam{color:var(--sub);font-weight:800;font-size:.85rem}
+.progrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.prostat{background:var(--chip);border-radius:10px;padding:9px 11px}
+.prostat small{display:block;color:var(--sub);font-weight:800;font-size:.72rem}
+.prostat b{font-size:1.05rem}
+.procross{margin-top:12px;line-height:1.65;font-size:.9rem}
+.procross h3{margin:0 0 5px;font-size:.95rem}
+.procross ul{margin:4px 0;padding-left:1.2em}
+.prosrc{color:var(--sub);font-size:.78rem;font-weight:700;line-height:1.55;margin-top:10px}
 .pwa-hint{margin-top:22px;text-align:center;color:var(--sub);font-size:.8rem;font-weight:700;line-height:1.6}
 @media (display-mode: standalone){.pwa-hint{display:none}}
 footer{margin-top:34px;color:var(--sub);font-size:.78rem;line-height:1.75;font-weight:500}
@@ -407,7 +421,7 @@ footer a{color:var(--accent);font-weight:700}
 </head>
 <body>
 <div class="wrap">
-  <p class="meta"><span class="season">シーズン6「影の行方」対応</span><span>2026年12月20日更新</span><span>マップ特性 × 環境ティアで判定</span></p>
+  <p class="meta"><span class="season">シーズン6「影の行方」対応</span><span>2026年12月26日更新</span><span>マップ特性 × 環境ティアで判定</span></p>
 
   <div class="tabs" role="tablist" aria-label="表示切り替え">
     <button role="tab" id="tabRecommend" aria-selected="true" aria-controls="panelRecommend">おすすめ<small>RECOMMEND</small></button>
@@ -415,6 +429,7 @@ footer a{color:var(--accent);font-weight:700}
     <button role="tab" id="tabTier" aria-selected="false" aria-controls="panelTier">ティア表<small>TIER LIST</small></button>
     <button role="tab" id="tabCounter" aria-selected="false" aria-controls="panelCounter">カウンター<small>COUNTER</small></button>
     <button role="tab" id="tabComp" aria-selected="false" aria-controls="panelComp">構成<small>TEAM COMP</small></button>
+    <button role="tab" id="tabPro" aria-selected="false" aria-controls="panelPro">プロ設定<small>PRO SETTINGS</small></button>
   </div>
 
   <div id="panelRecommend" role="tabpanel" aria-labelledby="tabRecommend">
@@ -533,6 +548,84 @@ footer a{color:var(--accent);font-weight:700}
     <div class="complist" id="complist"></div>
     <div class="usage-note">
       <p style="margin:0"><b>使い方：</b>公式の構成単位の使用率は公開されていないため、個別キャラの使用率ではなく「この組み合わせで使われることが多い」相性（シナジー）ベースで組んだ代表的な構成テンプレート。味方の得意キャラや敵構成に合わせて代替候補へ差し替える前提で、構成名にこだわりすぎず「どう勝つか（飛び込む／固まって押す／距離を取る）」をチームで揃えるのが大事。大会型パターンは<a href="https://owkitsune.com/perks/monthly/2026-11" target="_blank" rel="noopener">OW KITSUNE GUIDEのOWCS集計（2026年11月、World Finals前・シーズン6前）</a>を参照。現在のランク環境とは時期がずれるため、大会最多構成がそのまま今の最適とは限らない。</p>
+    </div>
+  </div>
+
+  <div id="panelPro" role="tabpanel" aria-labelledby="tabPro" hidden>
+    <div class="result-head">
+      <span class="where"><em>プロ選手</em> の感度・クロスヘア</span>
+      <span class="note">公開情報を確認できた範囲だけ掲載</span>
+    </div>
+    <div class="prolist">
+      <article class="procard">
+        <div class="prohead"><span class="proname">Proper</span><span class="proteam">ZETA DIVISION / DPS</span></div>
+        <div class="progrid">
+          <div class="prostat"><small>DPI</small><b>800</b></div>
+          <div class="prostat"><small>ゲーム内感度</small><b>6.52</b></div>
+          <div class="prostat"><small>eDPI</small><b>5,216</b></div>
+          <div class="prostat"><small>振り向き</small><b>約26.6cm</b></div>
+          <div class="prostat"><small>ズーム感度</small><b>38%</b></div>
+          <div class="prostat"><small>1000 DPI換算</small><b>5.22</b></div>
+        </div>
+        <div class="procross"><h3>クロスヘア（キャラ別）</h3><ul>
+          <li><b>トレーサー：</b>円／シアン／太さ1／長さ2／中央の間隔3／不透明度100%／輪郭線100%／点サイズ4・点不透明度0%／正確度表示OFF／解像度比例ON</li>
+          <li><b>ゲンジ：</b>円／白／太さ1／長さ25／中央の間隔30／不透明度0%／輪郭線0%／点サイズ5・点不透明度100%／正確度表示ON／解像度比例ON</li>
+          <li><b>ソジョーン・アッシュ・ウィドウメイカー：</b>マゼンタの点（サイズ5）</li>
+          <li><b>エコー：</b>十字／黒／太さ1／長さ3／中央の間隔6</li>
+          <li><b>キャスディ：</b>赤の点（サイズ4）</li>
+        </ul></div>
+        <p class="prosrc">感度・機材は2025年7月更新の韓国Wiki情報。クロスヘアは2023年8月に公開されたキャラ別設定で、それより新しい正確な公開情報は確認できていないため、現在は変わっている可能性がある。</p>
+      </article>
+
+      <article class="procard">
+        <div class="prohead"><span class="proname">Proud</span><span class="proteam">T1 / DPS</span></div>
+        <div class="progrid">
+          <div class="prostat"><small>DPI</small><b>1000</b></div>
+          <div class="prostat"><small>ゲーム内感度</small><b>3.3</b></div>
+          <div class="prostat"><small>eDPI</small><b>3,300</b></div>
+          <div class="prostat"><small>振り向き</small><b>約42.0cm</b></div>
+        </div>
+        <div class="procross"><h3>クロスヘア</h3><ul>
+          <li>十字／緑／太さ1.0／長さ11.0／中央の間隔5.0</li>
+          <li>不透明度100%／輪郭線は黒・不透明度50%・太さ0.0</li>
+          <li>点サイズ0.0・点不透明度0%／正確度表示OFF／解像度比例OFF</li>
+        </ul></div>
+        <p class="prosrc">クロスヘアは2026年11月に公開・紹介された設定。</p>
+      </article>
+
+      <article class="procard">
+        <div class="prohead"><span class="proname">ta1yo</span><span class="proteam">ZETA DIVISION / DPS・配信者</span></div>
+        <div class="progrid">
+          <div class="prostat"><small>DPI</small><b>1600</b></div>
+          <div class="prostat"><small>ゲーム内感度</small><b>1.69</b></div>
+          <div class="prostat"><small>eDPI</small><b>2,704</b></div>
+          <div class="prostat"><small>振り向き</small><b>約51.2cm</b></div>
+          <div class="prostat"><small>1000 DPI換算</small><b>2.70</b></div>
+        </div>
+        <div class="procross"><h3>クロスヘア</h3><ul>
+          <li>色：マゼンタ／太さ1／長さ38／中央の間隔30</li>
+          <li>不透明度100%／輪郭線100%／点サイズ2・点不透明度0%</li>
+          <li>いわゆる「Magenta 1 38 30 100 100 2 0」の特大クロスヘア</li>
+        </ul></div>
+        <p class="prosrc">感度は本人の配信コマンド由来で2026年12月確認。特大クロスヘアは選手時代に公式でも取り上げられた設定で、現在も常用しているかは未確認。</p>
+      </article>
+
+      <article class="procard">
+        <div class="prohead"><span class="proname">Quartz</span><span class="proteam">Twisted Minds / DPS</span></div>
+        <div class="progrid">
+          <div class="prostat"><small>DPI</small><b>1450</b></div>
+          <div class="prostat"><small>ゲーム内感度</small><b>2.03</b></div>
+          <div class="prostat"><small>eDPI</small><b>2,944</b></div>
+          <div class="prostat"><small>振り向き</small><b>約47.1cm</b></div>
+          <div class="prostat"><small>ズーム感度</small><b>45%</b></div>
+          <div class="prostat"><small>1000 DPI換算</small><b>2.94</b></div>
+        </div>
+        <div class="procross"><h3>クロスヘア</h3><ul><li>正確な公開情報は確認できていない</li></ul></div>
+        <p class="prosrc">感度は本人の配信コマンド由来だが、最終更新は2024年8月のため古い可能性がある。</p>
+      </article>
+    </div>
+    <div class="usage-note">
+      <p style="margin:0"><b>見方：</b>eDPIは「DPI × ゲーム内感度」。振り向きはマウスを何cm動かすと360度回るかの目安で、数字が小さいほど速い。選手本人が公開した情報や、出典のある設定情報を優先し、確認できない項目は推測で埋めていない。設定は時期によって変わるため、各カードの時点も合わせて確認すること。</p>
     </div>
   </div>
 
@@ -1454,11 +1547,13 @@ function switchTab(tab){
   el("tabTier").setAttribute("aria-selected", tab==="tier" ? "true":"false");
   el("tabCounter").setAttribute("aria-selected", tab==="counter" ? "true":"false");
   el("tabComp").setAttribute("aria-selected", tab==="comp" ? "true":"false");
+  el("tabPro").setAttribute("aria-selected", tab==="pro" ? "true":"false");
   el("panelRecommend").hidden = tab!=="recommend";
   el("panelUsage").hidden = tab!=="usage";
   el("panelTier").hidden = tab!=="tier";
   el("panelCounter").hidden = tab!=="counter";
   el("panelComp").hidden = tab!=="comp";
+  el("panelPro").hidden = tab!=="pro";
   if (tab==="usage") renderUsage();
   if (tab==="tier") renderTierList();
   if (tab==="counter") renderCounter();
@@ -1490,6 +1585,7 @@ el("tabUsage").addEventListener("click",function(){ switchTab("usage"); });
 el("tabTier").addEventListener("click",function(){ switchTab("tier"); });
 el("tabCounter").addEventListener("click",function(){ switchTab("counter"); });
 el("tabComp").addEventListener("click",function(){ switchTab("comp"); });
+el("tabPro").addEventListener("click",function(){ switchTab("pro"); });
 el("compCats").addEventListener("click",function(e){
   var b=e.target.closest("button[data-compcat]"); if(!b)return;
   state.compCat=Number(b.dataset.compcat); renderComps();
