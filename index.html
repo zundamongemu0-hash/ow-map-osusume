@@ -1858,7 +1858,7 @@ function compSlotsHtml(cat, byId){
   return '<article class="compcard"><div class="patternname">枠と候補（幅を持たせた組み方）</div>'+
    COMP_SLOTS[cat].map(function(slot){
      var inner = slot.pairs ? slot.pairs.map(function(pr){ return '<span style="display:inline-block;margin:2px;padding:2px;border:1px dashed var(--line);border-radius:999px">'+chip(pr[0])+'<b>＋</b>'+chip(pr[1])+'</span>'; }).join(" ") : slot.ids.map(chip).join("");
-     return '<div class="compsec"><b>'+esc(slot.label)+'：</b>'+inner+'</div>';
+     return '<div style="margin:14px 0"><div style="font-weight:900;margin-bottom:6px">'+esc(slot.label)+'</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+inner+'</div></div>';
    }).join("")+'</article>';
 }
 
@@ -1877,7 +1877,7 @@ var SUP_PAIRS = [
 function supPairsHtml(byId){
   function chip(id){ var h=byId[id]; return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:6px;margin:2px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:.85rem"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover">'+esc(h.n)+'</button>'; }
   return '<article class="compcard"><div class="patternname">サポートの定番ペア</div>'+
-    SUP_PAIRS.map(function(x){ return '<div class="compsec">'+chip(x.pair[0])+'<b>＋</b>'+chip(x.pair[1])+'<div style="margin-top:2px;color:var(--sub);font-size:.88rem">'+esc(x.note)+'</div></div>'; }).join("")+'</article>';
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">'+SUP_PAIRS.map(function(x){ return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2)">'+chip(x.pair[0])+'<b>＋</b>'+chip(x.pair[1])+'<div style="margin-top:6px;color:var(--sub);font-size:.88rem;line-height:1.5">'+esc(x.note)+'</div></div>'; }).join("")+'</div></article>';
 }
 function renderComps(){
   var byId = {};
@@ -1890,10 +1890,11 @@ function renderComps(){
   var head = '<article class="compcard">'+
     '<div class="comphead"><span class="compname">'+esc(c.name)+'</span><span class="compstyle">'+esc(c.style)+'</span></div>'+
     '<p class="compdesc">'+esc(c.desc)+'</p>'+
+    '<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:900;padding:6px 0">勝ち筋・弱点・マップを見る</summary>'+
     '<div class="compsec"><b>向いてるマップ：</b>'+esc(c.maps)+'</div>'+
     '<div class="compsec"><b>勝ち筋</b><ul>'+c.win.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>'+
     '<div class="compsec"><b>弱点：</b>'+esc(c.weak)+'</div>'+
-    '<div class="compsec"><b>代替候補：</b>'+esc(c.alt)+'</div>'+
+    '<div class="compsec"><b>代替候補：</b>'+esc(c.alt)+'</div></details>'+
     '</article>';
   var pats = COMP_PATTERNS[state.compCat].map(function(p){
     return '<article class="compcard">'+
