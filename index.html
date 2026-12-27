@@ -1548,6 +1548,14 @@ function synergySection(id){
       return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;text-align:left"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"><span><b>'+esc(h.n)+'</b><br><small style="color:var(--sub)">'+esc(pr[1])+'</small></span></button>';
     }).join("")+'</div></div>';
 }
+var TIER_WHY = {"junker-queen":["勝率が高く、シャウトでチームごと詰められる","カーネイジのクールダウンが延び、阻害に弱い"],"winston":["ダイブの軸で使用率・勝率とも高い","単独では火力が低く、味方の合わせが要る"],"zarya":["バブルで味方を守りながら火力が出る","機動力がなく、長い射線で削られる"],"domina":["分割バリアで射線を切れて勝率も悪くない","機動力がなく、裏取りに弱い"],"reinhardt":["近距離の殴り合いで勝率が高い","射線が長いと近づけず、高ランクほど落ちる"],"d-mon":["バリアで前線を張れる","正面の殴り合いに弱く、使用率が低い"],"doomfist":["機動力で裏を荒らせる","CCに弱く、入り方を間違えると即死する"],"d-va":["空と高台を制圧できる","勝率が低く、正面の耐久が足りない"],"mauga":["近距離火力と自己回復が強い","阻害と睡眠に弱く、射線で溶ける"],"orisa":["飛び込みを止める力が強い","勝率が低く、自分から仕掛けにくい"],"ramattra":["ネメシスで殴り合える","通常時の圧が低く、機動力がない"],"roadhog":["フックで人数有利を作れる","阻害に弱く、チームへの貢献が薄い"],"sigma":["ポークの盾として代替が効かない","裏取りと近距離に弱い"],"hazard":["壁で地形を変えられる","使用率が低く、入り方に依存する"],"wrecking-ball":["裏取りで陣形を崩せる","味方と合わせにくく、CCに弱い"],"soldier-76":["どの構成でも使える安定感","特化した強みがなく、決め手に欠ける"],"shion":["使用率・勝率とも高く、横射線が強い","近づかれると脆い"],"torbjorn":["タレットで裏取りを止められる","射線が長いと本体が弱い"],"ashe":["長射程とダイナマイトの圧","他のヒットスキャンで代替できる"],"junkrat":["入口封鎖と盾割りが強い","開けた場所では当たらない"],"tracer":["ダイブの核で使用率が高い","体力が低く、操作難度が高い"],"hudson":["近中距離の圧と機動力が強い","射程が短く、射線で削られる"],"symmetra":["テレポーターが唯一無二","射程が短く、溜める前に落とされる"],"mei":["壁で分断できる","火力が低く、長い射線に弱い"],"echo":["空から裏を取れて火力が高い","体力が低く、ヒットスキャンに弱い"],"vendetta":["機動力と近距離火力","射程が短く、CCに弱い"],"freja":["高台から削れる","当てる難度が高く、近づかれると弱い"],"anran":["操作が簡単で近距離火力が出る","近づくまでが弱く、長い射線で何もできない"],"cassidy":["飛び込みを止められて安定する","機動力が低く、長い射線に弱い"],"hanzo":["ワンパンと音波の索敵","当てる難度が高く、近づかれると弱い"],"genji":["ダイブと龍撃剣の決め手","通常時の火力が低く、CCに弱い"],"sierra":["マークで削り続けられる","決め手に欠け、使用率が低い"],"venture":["裏取りと範囲火力","射程が短く、浮上時に狙われる"],"sojourn":["レールガンの決め手と機動力","溜める前に圧をかけられると弱い"],"pharah":["空を制圧できる唯一の存在","ヒットスキャンとBANに弱い"],"reaper":["近距離火力と自己回復","射程が短く、近づくまでが弱い"],"emre":["中距離の安定した火力","特化した強みが薄く、使用率が低い"],"widowmaker":["最長射程のワンパン","近づかれると弱く、マップを選ぶ"],"bastion":["固定火力が唯一無二","機動力がなく、集中砲火で溶ける"],"sombra":["回復と脆弱化で味方を支える","自分でキルを取る力が低い"],"juno":["加速と回復を両立し使用率が高い","単独の決め手は薄い"],"brigitte":["後衛を守れて範囲回復も出る","射程が短く、ポークに弱い"],"zenyatta":["不和で前を溶かせる","機動力がなく、裏取りに弱い"],"lucio":["速度が唯一無二で構成の軸になる","回復量が低く、単独の決め手が薄い"],"baptiste":["イモータリティ・フィールドが唯一無二","機動力が低く、裏取りに弱い"],"kiriko":["鈴と神出鬼没で安定感が高い","回復の届く距離が短くなった"],"illari":["長射程の火力とパイロン回復","パイロンを壊されると回復が落ちる"],"moira":["範囲回復と自己回復が強い","ユーティリティがなく、決め手が薄い"],"doctrine":["味方の火力を強化できる","使用率が低く、構成を選ぶ"],"mizuki":["オーラで前線を支えられる","射程が短く、離れると弱い"],"wuyang":["回復しながら攻撃できる","決め手に欠け、使用率が低い"],"lifeweaver":["グリップで味方を救える","火力と決め手が低く、勝率も低い"],"jetpack-cat":["輸送と高台制圧ができる","燃料管理が難しく、構成を選ぶ"],"mercy":["ポケットと蘇生が唯一無二","自分で試合を動かす力が低い"],"ana":["阻害と睡眠が唯一無二","機動力がなく、裏取りに弱い"]};
+function tierWhySection(id){
+  var w = TIER_WHY[id]; if(!w) return "";
+  return '<div class="perksec"><h3><span class="stars">◆</span>評価の理由</h3><div class="perks">'+
+    '<div class="perk"><div class="pname" style="color:#2e9e5b">高い理由</div><div class="peff">'+esc(w[0])+'</div></div>'+
+    '<div class="perk"><div class="pname" style="color:#d64545">低い理由</div><div class="peff">'+esc(w[1])+'</div></div>'+
+    '</div></div>';
+}
 function openSheet(id){
   var h = HEROES.filter(function(x){return x.id===id;})[0];
   if(!h) return;
@@ -1557,7 +1565,7 @@ function openSheet(id){
     '<div class="sub">'+ROLE_JP[h.r]+' ・ '+h.t+'ティア ・ '+esc(h.a)+'</div></div>'+
     '<button class="closebtn" id="closeSheet" aria-label="閉じる">×</button></div>'+
     '<p style="margin:12px 0 0;line-height:1.6;font-weight:500">'+esc(h.note)+'</p>'+
-    playSection(h.id)+synergySection(h.id)+
+    tierWhySection(h.id)+playSection(h.id)+synergySection(h.id)+
     perkSection("マイナー・パーク","マイナー","★","レベル2で選択",h.minor)+
     perkSection("メジャー・パーク","メジャー","★★","レベル3で選択",h.major)+
     '<p class="foot">左右はゲーム内のパーク選択画面の位置。人気度はowperks.comのコミュニティ投票割合（2026年12月19日確認）で、同率は「互角」と表示。効果はシーズン6（5v5）のもの。</p>'+
