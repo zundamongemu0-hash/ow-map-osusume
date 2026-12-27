@@ -1817,6 +1817,41 @@ function compHeroesHtml(ids, byId){
       '<span class="badge t'+h.t+'">'+h.t+'ティア</span></button>';
   }).join("")+'</div>';
 }
+
+var COMP_SLOTS = [
+[{label:"タンク",ids:["winston","junker-queen","d-va","orisa"]},
+ {label:"フレックスDPS",ids:["shion","tracer","genji","hudson","echo"]},
+ {label:"ヒットスキャンDPS",ids:["sojourn","cassidy","ashe"]},
+ {label:"サポートの組み合わせ",pairs:[["kiriko","lucio"],["kiriko","brigitte"],["kiriko","juno"],["kiriko","sombra"]]}],
+[{label:"タンク",ids:["winston","d-va","doomfist","hazard"]},
+ {label:"フレックスDPS",ids:["shion","tracer","genji","hudson","echo","vendetta"]},
+ {label:"もう1人のDPS",ids:["tracer","genji","echo","sojourn"]},
+ {label:"サポートの組み合わせ",pairs:[["kiriko","juno"],["kiriko","lucio"],["kiriko","brigitte"],["ana","brigitte"],["mercy","kiriko"]]}],
+[{label:"タンク",ids:["junker-queen","reinhardt","ramattra","zarya","mauga"]},
+ {label:"近距離DPS",ids:["genji","reaper","hudson","mei","vendetta"]},
+ {label:"もう1人のDPS",ids:["sojourn","symmetra","mei","cassidy"]},
+ {label:"サポートの組み合わせ",pairs:[["kiriko","lucio"],["lucio","moira"],["lucio","brigitte"],["kiriko","juno"],["moira","brigitte"]]}],
+[{label:"タンク",ids:["sigma","domina","orisa","d-va"]},
+ {label:"フレックスDPS（横の射線・圧）",ids:["tracer","genji","shion","echo","pharah"]},
+ {label:"ヒットスキャンDPS（正面の射線）",ids:["cassidy","ashe","sojourn","widowmaker","hanzo","freja","sierra"]},
+ {label:"サポートの組み合わせ",pairs:[["zenyatta","baptiste"],["zenyatta","illari"],["ana","baptiste"],["kiriko","zenyatta"],["mercy","kiriko"]]}],
+[{label:"タンク",ids:["orisa","junker-queen","zarya","d-va"]},
+ {label:"止めるDPS",ids:["cassidy","mei","torbjorn","junkrat"]},
+ {label:"もう1人のDPS",ids:["reaper","cassidy","mei","sojourn"]},
+ {label:"サポートの組み合わせ",pairs:[["brigitte","kiriko"],["brigitte","zenyatta"],["brigitte","moira"],["kiriko","lucio"]]}],
+[{label:"タンク",ids:["orisa","reinhardt","sigma","d-mon","ramattra"]},
+ {label:"火力DPS",ids:["bastion","torbjorn","junkrat","symmetra"]},
+ {label:"もう1人のDPS",ids:["cassidy","mei","ashe","sojourn"]},
+ {label:"サポートの組み合わせ",pairs:[["baptiste","illari"],["baptiste","brigitte"],["moira","brigitte"],["zenyatta","baptiste"]]}]
+];
+function compSlotsHtml(cat, byId){
+  function chip(id){ var h=byId[id]; return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:6px;margin:2px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:.85rem"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover">'+esc(h.n)+'</button>'; }
+  return '<article class="compcard"><div class="patternname">枠と候補（幅を持たせた組み方）</div>'+
+   COMP_SLOTS[cat].map(function(slot){
+     var inner = slot.pairs ? slot.pairs.map(function(pr){ return '<span style="display:inline-block;margin:2px;padding:2px;border:1px dashed var(--line);border-radius:999px">'+chip(pr[0])+'<b>＋</b>'+chip(pr[1])+'</span>'; }).join(" ") : slot.ids.map(chip).join("");
+     return '<div class="compsec"><b>'+esc(slot.label)+'：</b>'+inner+'</div>';
+   }).join("")+'</article>';
+}
 function renderComps(){
   var byId = {};
   HEROES.forEach(function(h){ byId[h.id]=h; });
@@ -1840,7 +1875,7 @@ function renderComps(){
       compHeroesHtml(p.heroes, byId)+
       '</article>';
   }).join("");
-  el("complist").innerHTML = head + pats;
+  el("complist").innerHTML = head + compSlotsHtml(state.compCat, byId) + pats;
 }
 var playFilterState = "all";
 function renderPlay(){
