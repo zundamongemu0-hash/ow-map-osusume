@@ -445,6 +445,7 @@ footer a{color:var(--accent);font-weight:700}
     <button role="tab" id="tabTier" aria-selected="false" aria-controls="panelTier">ティア表<small>TIER LIST</small></button>
     <button role="tab" id="tabCounter" aria-selected="false" aria-controls="panelCounter">カウンター<small>COUNTER</small></button>
     <button role="tab" id="tabComp" aria-selected="false" aria-controls="panelComp">構成<small>TEAM COMP</small></button>
+    <button role="tab" id="tabPlay" aria-selected="false" aria-controls="panelPlay">立ち回り<small>PLAYSTYLE</small></button>
     <button role="tab" id="tabPro" aria-selected="false" aria-controls="panelPro">プロ設定<small>PRO SETTINGS</small></button>
   </div>
 
@@ -565,6 +566,15 @@ footer a{color:var(--accent);font-weight:700}
     <div class="usage-note">
       <p style="margin:0"><b>使い方：</b>公式の構成単位の使用率は公開されていないため、個別キャラの使用率ではなく「この組み合わせで使われることが多い」相性（シナジー）ベースで組んだ代表的な構成テンプレート。味方の得意キャラや敵構成に合わせて代替候補へ差し替える前提で、構成名にこだわりすぎず「どう勝つか（飛び込む／固まって押す／距離を取る）」をチームで揃えるのが大事。大会型パターンは<a href="https://owkitsune.com/perks/monthly/2026-11" target="_blank" rel="noopener">OW KITSUNE GUIDEのOWCS集計（2026年11月、World Finals前・シーズン6前）</a>を参照。現在のランク環境とは時期がずれるため、大会最多構成がそのまま今の最適とは限らない。</p>
     </div>
+  </div>
+
+  <div id="panelPlay" role="tabpanel" aria-labelledby="tabPlay" hidden>
+    <div class="result-head">
+      <span class="where"><em>全キャラ</em> の立ち回り解説</span>
+      <span class="note">使い方のパターン別・タップで開く</span>
+    </div>
+    <div class="prorolefilter" id="playFilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="prorolebtn active" data-playfilter="all">全員</button><button type="button" class="prorolebtn" data-playfilter="tank">タンク</button><button type="button" class="prorolebtn" data-playfilter="dps">ダメージ</button><button type="button" class="prorolebtn" data-playfilter="support">サポート</button></div>
+    <div class="prolist" id="playlist"></div>
   </div>
 
   <div id="panelPro" role="tabpanel" aria-labelledby="tabPro" hidden>
@@ -1832,6 +1842,23 @@ function renderComps(){
   }).join("");
   el("complist").innerHTML = head + pats;
 }
+var playFilterState = "all";
+function renderPlay(){
+  var roles = [["tank","タンク"],["dps","ダメージ"],["support","サポート"]];
+  var html = "";
+  roles.forEach(function(r){
+    if (playFilterState!=="all" && playFilterState!==r[0]) return;
+    html += '<h2 class="prosec">'+r[1]+'</h2>';
+    HEROES.filter(function(h){return h.r===r[0];}).forEach(function(h){
+      var pats = PLAY[h.id]||[];
+      html += '<button type="button" class="procard" data-playhero="'+h.id+'" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover">'+
+        '<span style="font-weight:900;font-size:1.02rem">'+esc(h.n)+'</span>'+
+        '<span style="color:var(--sub);font-size:.8rem;font-weight:700">'+h.t+'ティア ・ '+esc(h.a)+' ・ '+pats.length+'パターン</span>'+
+        '<span style="margin-left:auto;font-weight:900">›</span></button>';
+    });
+  });
+  el("playlist").innerHTML = html;
+}
 function switchTab(tab){
   state.tab = tab;
   el("tabRecommend").setAttribute("aria-selected", tab==="recommend" ? "true":"false");
@@ -1839,17 +1866,20 @@ function switchTab(tab){
   el("tabTier").setAttribute("aria-selected", tab==="tier" ? "true":"false");
   el("tabCounter").setAttribute("aria-selected", tab==="counter" ? "true":"false");
   el("tabComp").setAttribute("aria-selected", tab==="comp" ? "true":"false");
+  el("tabPlay").setAttribute("aria-selected", tab==="play" ? "true":"false");
   el("tabPro").setAttribute("aria-selected", tab==="pro" ? "true":"false");
   el("panelRecommend").hidden = tab!=="recommend";
   el("panelUsage").hidden = tab!=="usage";
   el("panelTier").hidden = tab!=="tier";
   el("panelCounter").hidden = tab!=="counter";
   el("panelComp").hidden = tab!=="comp";
+  el("panelPlay").hidden = tab!=="play";
   el("panelPro").hidden = tab!=="pro";
   if (tab==="usage") renderUsage();
   if (tab==="tier") renderTierList();
   if (tab==="counter") renderCounter();
   if (tab==="comp") renderComps();
+  if (tab==="play") renderPlay();
 }
 
 function renderAll(){ renderModes(); renderMaps(); renderRoles(); renderResults(); renderUsageMapOptions(); renderUsage(); renderTierList(); renderCounterOptions(); renderCounter(); renderComps(); }
@@ -1877,7 +1907,10 @@ el("tabUsage").addEventListener("click",function(){ switchTab("usage"); });
 el("tabTier").addEventListener("click",function(){ switchTab("tier"); });
 el("tabCounter").addEventListener("click",function(){ switchTab("counter"); });
 el("tabComp").addEventListener("click",function(){ switchTab("comp"); });
+el("tabPlay").addEventListener("click",function(){ switchTab("play"); });
 el("tabPro").addEventListener("click",function(){ switchTab("pro"); });
+el("playlist").addEventListener("click",function(e){ var b=e.target.closest("button[data-playhero]"); if(!b)return; openSheet(b.dataset.playhero); });
+el("playFilter").addEventListener("click",function(e){ var b=e.target.closest("button[data-playfilter]"); if(!b)return; playFilterState=b.dataset.playfilter; el("playFilter").querySelectorAll("button").forEach(function(x){x.classList.toggle("active",x===b);}); renderPlay(); });
 el("compCats").addEventListener("click",function(e){
   var b=e.target.closest("button[data-compcat]"); if(!b)return;
   state.compCat=Number(b.dataset.compcat); renderComps();
