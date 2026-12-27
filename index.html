@@ -1861,6 +1861,24 @@ function compSlotsHtml(cat, byId){
      return '<div class="compsec"><b>'+esc(slot.label)+'：</b>'+inner+'</div>';
    }).join("")+'</article>';
 }
+
+var SUP_PAIRS = [
+{pair:["kiriko","lucio"],name:"キリコ＋ルシオ",note:"大会最多ペア。加速で詰めて、鈴で阻害・睡眠を消す。ラッシュ／ダイブ両対応。"},
+{pair:["kiriko","juno"],name:"キリコ＋ジュノ",note:"加速リングと狐走りで一斉に飛び込むダイブ向け。"},
+{pair:["kiriko","brigitte"],name:"キリコ＋ブリギッテ",note:"後衛を守りながら飛び込みも支えるバランス型。"},
+{pair:["ana","brigitte"],name:"アナ＋ブリギッテ",note:"ブリがアナを守り、阻害・睡眠で飛び込みを止めるアンチダイブ。"},
+{pair:["zenyatta","brigitte"],name:"ゼニヤッタ＋ブリギッテ",note:"ブリゼニ。後衛を固めて不和で削る。"},
+{pair:["zenyatta","baptiste"],name:"ゼニヤッタ＋バティスト",note:"ポークの定番。不和＋増幅マトリックスで射線勝ち。"},
+{pair:["ana","baptiste"],name:"アナ＋バティスト",note:"回復量とユーティリティ両立のポーク／バンカー向け。"},
+{pair:["mercy","kiriko"],name:"マーシー＋キリコ",note:"ポケット＋鈴。ファラ／エコー／アッシュがいる時。"},
+{pair:["lucio","moira"],name:"ルシオ＋モイラ",note:"範囲回復と速度で固まって押し込むラッシュ向け。"},
+{pair:["lucio","brigitte"],name:"ルシオ＋ブリギッテ",note:"近距離で固まって殴り合うラッシュ向け。"}
+];
+function supPairsHtml(byId){
+  function chip(id){ var h=byId[id]; return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:6px;margin:2px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:.85rem"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover">'+esc(h.n)+'</button>'; }
+  return '<article class="compcard"><div class="patternname">サポートの定番ペア</div>'+
+    SUP_PAIRS.map(function(x){ return '<div class="compsec">'+chip(x.pair[0])+'<b>＋</b>'+chip(x.pair[1])+'<div style="margin-top:2px;color:var(--sub);font-size:.88rem">'+esc(x.note)+'</div></div>'; }).join("")+'</article>';
+}
 function renderComps(){
   var byId = {};
   HEROES.forEach(function(h){ byId[h.id]=h; });
@@ -1884,7 +1902,7 @@ function renderComps(){
       compHeroesHtml(p.heroes, byId)+
       '</article>';
   }).join("");
-  el("complist").innerHTML = head + compSlotsHtml(state.compCat, byId) + pats;
+  el("complist").innerHTML = head + compSlotsHtml(state.compCat, byId) + pats + supPairsHtml(byId);
 }
 var playFilterState = "all";
 function renderPlay(){
