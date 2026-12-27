@@ -1848,14 +1848,15 @@ function renderPlay(){
   var html = "";
   roles.forEach(function(r){
     if (playFilterState!=="all" && playFilterState!==r[0]) return;
-    html += '<h2 class="prosec">'+r[1]+'</h2>';
+    html += '<h2 class="prosec">'+r[1]+'</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px">';
     HEROES.filter(function(h){return h.r===r[0];}).forEach(function(h){
       var pats = PLAY[h.id]||[];
-      html += '<button type="button" class="procard" data-playhero="'+h.id+'" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover">'+
-        '<span style="font-weight:900;font-size:1.02rem">'+esc(h.n)+'</span>'+
-        '<span style="color:var(--sub);font-size:.8rem;font-weight:700">'+h.t+'ティア ・ '+esc(h.a)+' ・ '+pats.length+'パターン</span>'+
-        '<span style="margin-left:auto;font-weight:900">›</span></button>';
+      html += '<button type="button" data-playhero="'+h.id+'" style="position:relative;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;text-align:center">'+
+        '<img src="'+PORTRAIT_IMG[h.id]+'" alt="'+esc(h.n)+'" style="display:block;width:100%;aspect-ratio:1;object-fit:cover">'+
+        '<span style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;font-weight:900;padding:1px 6px;border-radius:5px">'+h.t+'</span>'+
+        '<span style="display:block;padding:5px 2px 6px;font-weight:900;font-size:.78rem;line-height:1.25">'+esc(h.n)+'</span></button>';
     });
+    html += '</div>';
   });
   el("playlist").innerHTML = html;
 }
