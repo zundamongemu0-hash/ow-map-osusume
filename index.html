@@ -1453,7 +1453,7 @@ function renderMaps(){
     var sel = m===state.map;
     return '<button class="mapbtn m-'+m.m+'" data-map="'+m.id+'" aria-pressed="'+sel+'" '+
       'aria-label="'+esc(m.n)+'（'+MODE_JP[m.m]+'）">'+
-      '<img src="'+MAP_IMG[m.id]+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'+
+      '<img src="'+MAP_IMG[m.id]+'" alt="" loading="eager" decoding="async" onerror="this.remove()">'+
       '<span class="mlabel"><span class="mn">'+esc(m.n)+(m.nw?' <span class="new">NEW</span>':'')+'</span>'+
       '<span class="mm">'+MODE_JP[m.m]+'</span></span></button>';
   }).join("");
