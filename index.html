@@ -23,14 +23,14 @@
   --line:#c3d0e2; --accent:#e67e00; --accent-ink:#ffffff; --chip:#e8eff8;
   --sel:#16233a; --sel-ink:#ffffff; --good:#0e8a4d; --gold:#b97d00; --ban:#c62f3b; --ban-bg:#fbe3e6;
   --tierS:#d63a2f; --tierA:#e67e00; --tierB:#2b7cd3; --tierC:#6b7c94; --tierD:#98a5b8;
-  --shadow:0 10px 28px rgba(22,35,58,.16);
+  --shadow:0 4px 16px rgba(22,35,58,.10);
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0a111f; --panel:#141f33; --panel2:#0f1929; --ink:#eef3fb; --sub:#9db0ca;
     --line:#2a3a55; --accent:#f99e1a; --accent-ink:#1a1206; --chip:#1b2a44;
     --sel:#f99e1a; --sel-ink:#1a1206; --good:#3fce8b; --gold:#ffc94d; --ban:#ff8a94; --ban-bg:#3d1d24;
-    --shadow:0 12px 32px rgba(0,0,0,.5);
+    --shadow:0 4px 16px rgba(0,0,0,.28);
   }
 }
 *{box-sizing:border-box}
@@ -41,47 +41,47 @@ body{
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.25rem}
-.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--sub);font-size:.82rem;font-weight:700;margin:2px 2px 14px}
-.meta .season{color:var(--accent);font-weight:900}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--sub);font-size:.82rem;font-weight:700;margin:0 0 16px}
+.meta .season{color:var(--ink);font-weight:700}
 h2.step{
-  font-size:1.06rem;font-weight:900;margin:20px 0 10px;display:flex;align-items:center;gap:9px;
+  font-size:1.06rem;font-weight:900;margin:20px 0 8px;display:flex;align-items:center;gap:8px;
 }
 h2.step .num{
   font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:.95rem;
-  background:var(--accent);color:var(--accent-ink);padding:2px 10px 2px 8px;
+  background:var(--ink);color:var(--panel);padding:4px 8px 4px 8px;
   clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);
 }
 h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 
 /* mode filter */
-.modes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .modes button{
-  padding:7px 14px;font-weight:900;font-size:.88rem;background:var(--chip);color:var(--ink);
+  padding:8px 16px;font-weight:900;font-size:.88rem;background:var(--chip);color:var(--ink);
   clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);
 }
 .modes button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink)}
 
 /* map grid */
 .maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
-@media (max-width:560px){.maps{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}}
+@media (max-width:560px){.maps{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}}
 .mapbtn{
-  position:relative;text-align:left;border:2px solid var(--line);border-radius:12px;
+  position:relative;text-align:left;border:1px solid var(--line);border-radius:12px;
   padding:0;line-height:1.25;aspect-ratio:16/10;overflow:hidden;min-height:0;
   background:linear-gradient(135deg,#2b4a73,#16233a);
 }
 .mapbtn.m-control{background:linear-gradient(135deg,#0f5f63,#12303d)}
 .mapbtn.m-escort{background:linear-gradient(135deg,#8a4d12,#3a2410)}
-.mapbtn.m-hybrid{background:linear-gradient(135deg,#4b3a7d,#221a3d)}
+.mapbtn.m-hybrid{background:#33265c}
 .mapbtn.m-push{background:linear-gradient(135deg,#1e6b45,#123527)}
 .mapbtn.m-flashpoint{background:linear-gradient(135deg,#8a2f3a,#3d1620)}
 .mapbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .mapbtn .mlabel{
-  position:absolute;left:0;right:0;bottom:0;padding:20px 10px 7px;color:#fff;
+  position:absolute;left:0;right:0;bottom:0;padding:20px 8px 8px;color:#fff;
   background:linear-gradient(transparent,rgba(4,10,20,.85) 58%);
 }
 .mapbtn .mn{font-family:Archivo,"Zen Kaku Gothic New",sans-serif;font-style:italic;font-weight:800;font-size:.88rem;letter-spacing:.02em;line-height:1.2;display:block;text-shadow:0 1px 4px rgba(0,0,0,.6);overflow-wrap:anywhere}
-@media (max-width:560px){.mapbtn .mn{font-size:.74rem}.mapbtn .mlabel{padding:16px 8px 6px}}
+@media (max-width:560px){.mapbtn .mn{font-size:.74rem}.mapbtn .mlabel{padding:16px 8px 8px}}
 .mapbtn .mm{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.8);display:block}
 .mapbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .mapbtn[aria-pressed="true"]::after{
@@ -92,15 +92,15 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 .mapbtn .new{color:#ff9d8a;font-weight:900}
 
 /* selected map traits */
-.traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.traits span{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700;color:var(--sub)}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.traits span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;color:var(--sub)}
 .traits b{color:var(--ink)}
 
 /* role selector */
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .roles button{
-  background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 6px;
-  font-weight:900;font-size:1.05rem;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 8px;
+  font-weight:900;font-size:1.05rem;display:flex;flex-direction:column;align-items:center;gap:4px;
 }
 .roles button small{font-size:.72rem;color:var(--sub);font-weight:700;letter-spacing:.12em}
 .roles button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
@@ -108,8 +108,8 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 
 /* selected map hero */
 .maphero{
-  position:relative;margin-top:20px;border-radius:16px;overflow:hidden;aspect-ratio:21/8;
-  border:2px solid var(--line);background:linear-gradient(120deg,#2b4a73,#16233a 70%);
+  position:relative;margin-top:20px;border-radius:12px;overflow:hidden;aspect-ratio:21/8;
+  border:1px solid var(--line);background:linear-gradient(120deg,#2b4a73,#16233a 70%);
   box-shadow:var(--shadow);
 }
 @media (max-width:700px){.maphero{aspect-ratio:16/9}}
@@ -117,64 +117,65 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 .maphero .hlabel{
   position:absolute;left:0;right:0;bottom:0;padding:44px 16px 12px;color:#fff;
   background:linear-gradient(transparent,rgba(4,10,20,.82) 62%);
-  display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;
+  display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;
 }
 .maphero .hmode{
-  font-size:.72rem;font-weight:900;background:var(--accent);color:var(--accent-ink);
-  padding:3px 10px 3px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);
+  font-size:.72rem;font-weight:900;background:#16233a;color:#fff;
+  padding:4px 8px 4px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);
 }
 .maphero .hname{font-family:Archivo,"Zen Kaku Gothic New",sans-serif;font-style:italic;font-weight:800;font-size:1.65rem;letter-spacing:.02em;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.55)}
-@media (max-width:700px){.maphero .hname{font-size:1.3rem}.maphero .hlabel{padding:34px 13px 10px}}
+@media (max-width:700px){.maphero .hname{font-size:1.3rem}.maphero .hlabel{padding:32px 12px 8px}}
 
 /* results */
-.result-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.result-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
 .result-head .where{font-weight:900;font-size:1.15rem}
-.result-head .where em{color:var(--accent);font-style:normal}
+.result-head .where em{color:inherit;font-style:normal}
 .result-head .note{color:var(--sub);font-size:.8rem;font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
 @media (max-width:820px){.cards{grid-template-columns:1fr}}
 .card{
-  text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:16px;
+  text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;
   padding:0;overflow:hidden;box-shadow:var(--shadow);width:100%;
 }
 .card:active{transform:scale(.995)}
-.card .top{display:flex;gap:13px;padding:14px 14px 10px;align-items:center}
+.card .top{display:flex;gap:12px;padding:16px 16px 8px;align-items:center}
 .card img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:var(--chip)}
 .rank{
   font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:1.5rem;line-height:1;
-  color:var(--accent);
+  color:var(--sub);
 }
+.card.first .rank{color:var(--accent)}
 .rank small{font-size:.72rem;color:var(--sub);font-style:normal;font-family:inherit;font-weight:700}
 .card .name{font-weight:900;font-size:1.28rem;line-height:1.2}
-.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
-.badge{font-size:.72rem;font-weight:900;padding:2px 8px;border-radius:5px;color:#fff}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.badge{font-size:.72rem;font-weight:900;padding:4px 8px;border-radius:8px;color:#fff}
 .badge.arch{background:var(--chip);color:var(--sub)}
 .tS{background:var(--tierS)} .tA{background:var(--tierA)} .tB{background:var(--tierB)}
 .tC{background:var(--tierC)} .tD{background:var(--tierD)}
-.fitbar{display:block;height:8px;background:var(--chip);border-radius:99px;margin:2px 14px 0;overflow:hidden}
-.fitbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffc94d);border-radius:99px}
-.fitlabel{display:flex;justify-content:space-between;padding:5px 14px 0;font-size:.74rem;font-weight:700;color:var(--sub)}
+.fitbar{display:block;height:8px;background:var(--chip);border-radius:99px;margin:4px 16px 0;overflow:hidden}
+.fitbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.fitlabel{display:flex;justify-content:space-between;padding:4px 16px 0;font-size:.74rem;font-weight:700;color:var(--sub)}
 .fitlabel b{color:var(--ink);font-family:Archivo,sans-serif}
-.reasons{list-style:none;margin:8px 0 0;padding:0 14px 6px}
-.reasons li{font-size:.88rem;font-weight:700;line-height:1.45;padding-left:16px;position:relative;margin-bottom:3px}
-.reasons li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:900}
-.card .heronote{padding:0 14px 12px;color:var(--sub);font-size:.84rem;line-height:1.55;font-weight:500}
+.reasons{list-style:none;margin:8px 0 0;padding:0 16px 8px}
+.reasons li{font-size:.88rem;font-weight:500;line-height:1.45;padding-left:16px;position:relative;margin-bottom:4px}
+.reasons li::before{content:"▸";position:absolute;left:0;color:var(--sub);font-weight:700}
+.card .heronote{padding:0 16px 12px;color:var(--sub);font-size:.84rem;line-height:1.55;font-weight:500}
 .card .tap{
-  display:block;margin:0 14px 14px;text-align:center;font-weight:900;font-size:.9rem;
-  background:var(--chip);border-radius:9px;padding:10px;
+  display:block;margin:0 16px 16px;text-align:center;font-weight:900;font-size:.9rem;
+  background:var(--chip);border-radius:8px;padding:8px;
 }
-.card.first{border-color:var(--accent)}
+.card.first{border:2px solid var(--accent)}
 
 /* rest of ranking */
 .morebtn{
-  width:100%;margin-top:14px;background:var(--panel);border:2px dashed var(--line);
+  width:100%;margin-top:16px;background:var(--panel);border:1px dashed var(--line);
   border-radius:12px;padding:12px;font-weight:900;
 }
-.restlist{margin-top:10px;display:grid;gap:7px}
+.restlist{margin-top:8px;display:grid;gap:8px}
 .restlist[hidden]{display:none}
 .restrow{
-  display:flex;align-items:center;gap:11px;background:var(--panel);border:1.5px solid var(--line);
-  border-radius:11px;padding:7px 12px 7px 8px;text-align:left;width:100%;
+  display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:8px 12px;text-align:left;width:100%;
 }
 .restrow img{width:42px;height:42px;border-radius:8px;object-fit:cover;background:var(--chip)}
 .restrow .rnum{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;color:var(--sub);width:1.6em;text-align:center;flex:none}
@@ -190,64 +191,64 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 .sheet-back.open{display:flex}
 .sheet{
   background:var(--panel);color:var(--ink);width:min(680px,100%);max-height:92dvh;overflow:auto;
-  border-radius:20px 20px 0 0;padding:18px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-radius:16px 16px 0 0;padding:16px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   box-shadow:var(--shadow);
 }
 @media (min-width:700px){
   .sheet-back{align-items:center;padding:20px}
-  .sheet{border-radius:20px}
+  .sheet{border-radius:16px}
 }
-.sheet .head{display:flex;gap:14px;align-items:center}
-.sheet .head img{width:84px;height:84px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.sheet .head{display:flex;gap:16px;align-items:center}
+.sheet .head img{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--chip)}
 .sheet .head .name{font-weight:900;font-size:1.5rem;line-height:1.15}
-.sheet .head .sub{color:var(--sub);font-weight:700;font-size:.85rem;margin-top:3px}
+.sheet .head .sub{color:var(--sub);font-weight:700;font-size:.85rem;margin-top:4px}
 .closebtn{
   margin-left:auto;align-self:flex-start;background:var(--chip);border-radius:50%;
   width:40px;height:40px;font-size:1.1rem;font-weight:900;flex:none;
 }
-.perksec{margin-top:18px}
+.perksec{margin-top:16px}
 .perksec h3{
-  margin:0 0 9px;font-size:1rem;font-weight:900;display:flex;align-items:center;gap:8px;
+  margin:0 0 8px;font-size:1rem;font-weight:900;display:flex;align-items:center;gap:8px;
 }
-.perksec h3 .stars{color:var(--accent);letter-spacing:.1em}
+.perksec h3 .stars{color:var(--sub);letter-spacing:.1em}
 .perksec h3 .lv{color:var(--sub);font-size:.78rem;font-weight:700}
-.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:560px){.perks{grid-template-columns:1fr}}
-.perk{border:2px solid var(--line);border-radius:13px;padding:12px 13px;background:var(--panel2)}
-.perk.rec{border-color:var(--accent);background:var(--panel)}
-.perk.tie{border-color:var(--accent);background:var(--panel)}
+.perk{border:1px solid var(--line);border-radius:12px;padding:12px;background:transparent}
+.perk.rec{border:2px solid var(--accent);background:var(--panel)}
+.perk.tie{border:2px solid var(--accent);background:var(--panel)}
 .perk .tag{
-  display:inline-block;font-size:.72rem;font-weight:900;padding:2px 9px;border-radius:5px;
-  background:var(--chip);color:var(--sub);margin-bottom:7px;
+  display:inline-block;font-size:.72rem;font-weight:900;padding:4px 8px;border-radius:8px;
+  background:var(--chip);color:var(--sub);margin-bottom:8px;
 }
 .perk.rec .tag,.perk.tie .tag{background:var(--accent);color:var(--accent-ink)}
 .perk .pname{font-weight:900;font-size:1.02rem;line-height:1.3}
 .perk .pen{color:var(--sub);font-size:.74rem;font-weight:700;font-family:Archivo,sans-serif;letter-spacing:.02em}
-.perk .peff{font-size:.88rem;line-height:1.55;margin-top:6px;font-weight:500}
-.perk .pwhen{font-size:.82rem;line-height:1.5;margin-top:7px;color:var(--sub);font-weight:700}
+.perk .peff{font-size:.88rem;line-height:1.55;margin-top:8px;font-weight:500}
+.perk .pwhen{font-size:.82rem;line-height:1.5;margin-top:8px;color:var(--sub);font-weight:500}
 .perk .pwhen b{color:var(--good)}
-.votebar{height:6px;background:var(--chip);border-radius:99px;margin-top:10px;overflow:hidden}
-.votebar i{display:block;height:100%;background:var(--accent)}
+.votebar{height:6px;background:var(--chip);border-radius:99px;margin-top:8px;overflow:hidden}
+.votebar i{display:block;height:100%;background:var(--sub)}
 .votelabel{font-size:.74rem;color:var(--sub);font-weight:700;margin-top:4px}
 .sheet .foot{margin-top:16px;color:var(--sub);font-size:.78rem;line-height:1.6;font-weight:500}
-.sheet .report{margin:14px 0 0}
+.sheet .report{margin:16px 0 0}
 .sheet .report a{
-  display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--ink);
-  font-weight:900;font-size:.86rem;text-decoration:none;border-radius:9px;padding:10px 14px;
+  display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--ink);
+  font-weight:900;font-size:.86rem;text-decoration:none;border-radius:8px;padding:8px 16px;
 }
 
 /* feedback */
 .feedback{
-  margin-top:28px;background:var(--panel);border:2px solid var(--line);border-radius:16px;
-  padding:18px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;
+  margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:16px;display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;
 }
 .feedback .fb-text{flex:1 1 260px}
 .feedback .fb-title{margin:0;font-weight:900;font-size:1.05rem}
 .feedback .fb-sub{margin:4px 0 0;color:var(--sub);font-size:.86rem;line-height:1.6;font-weight:500}
 .feedback .fb-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
   background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:.98rem;
-  text-decoration:none;border-radius:11px;padding:14px 22px;min-height:3rem;
+  text-decoration:none;border-radius:8px;padding:16px 24px;min-height:3rem;
 }
 @media (max-width:560px){
   .feedback{padding:16px}
@@ -255,10 +256,10 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 }
 
 /* main tabs */
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
 .tabs button{
-  background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:13px 6px;
-  font-weight:900;font-size:1.08rem;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 8px;
+  font-weight:900;font-size:1.08rem;display:flex;flex-direction:column;align-items:center;gap:4px;
 }
 .tabs button small{font-size:.72rem;color:var(--sub);font-weight:700;letter-spacing:.12em}
 .tabs button[aria-selected="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
@@ -268,52 +269,50 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 /* usage rates */
 .tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .tiers button{
-  background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 4px;
-  font-weight:900;font-size:.98rem;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 4px;
+  font-weight:900;font-size:.98rem;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:4px;
 }
-.tiers button small{font-size:.68rem;color:var(--sub);font-weight:700;letter-spacing:.1em}
 .tiers button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
-.tiers button[aria-pressed="true"] small{color:inherit;opacity:.75}
-@media (max-width:560px){.tiers button{font-size:.8rem;padding:10px 2px}}
+@media (max-width:560px){.tiers button{font-size:.8rem;padding:8px 4px}}
 .raterow.nodata{opacity:.72}
 .raterow.nodata .ratebar i{width:0!important}
 .ratenums .stat b.nodata{font-size:.82rem;color:var(--sub)}
 .usage-note{
-  background:var(--panel);border:2px solid var(--line);border-radius:14px;
-  padding:13px 15px;margin-top:14px;font-size:.85rem;line-height:1.65;font-weight:500;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;margin-top:16px;font-size:.85rem;line-height:1.65;font-weight:500;
 }
 .usage-note b{font-weight:900}
-.usage-note a{color:var(--accent);font-weight:900}
+.usage-note a{color:var(--ink);font-weight:700}
 .mapselect{
   width:100%;font:inherit;font-weight:900;font-size:1rem;color:var(--ink);
-  background:var(--panel);border:2px solid var(--line);border-radius:12px;
-  padding:13px 14px;min-height:3.2rem;appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;min-height:3.2rem;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);
   background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;
   background-size:7px 7px;background-repeat:no-repeat;
 }
 .usagehero{margin-top:16px}
 .usagehero .maphero{margin-top:0;aspect-ratio:21/6}
 @media (max-width:700px){.usagehero .maphero{aspect-ratio:16/7}}
-.ratelist{margin-top:12px;display:grid;gap:7px}
+.ratelist{margin-top:12px;display:grid;gap:8px}
 .raterow{
-  display:grid;grid-template-columns:2em 46px 1fr auto;align-items:center;gap:11px;
-  background:var(--panel);border:1.5px solid var(--line);border-radius:12px;
-  padding:8px 14px 8px 10px;text-align:left;width:100%;
+  display:grid;grid-template-columns:2em 46px 1fr auto;align-items:center;gap:12px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;text-align:left;width:100%;
 }
-.raterow.top{border-color:var(--accent)}
-.raterow img{width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--chip)}
+.raterow.top{border:2px solid var(--accent)}
+.raterow img{width:46px;height:46px;border-radius:8px;object-fit:cover;background:var(--chip)}
 .raterow .rnum{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;color:var(--sub);text-align:center}
 .raterow.top .rnum{color:var(--accent)}
 .raterow .rname{font-weight:900;line-height:1.25;display:block}
-.raterow .rsub{color:var(--sub);font-size:.74rem;font-weight:700;display:block;margin-top:1px}
-.ratebar{display:block;height:7px;background:var(--chip);border-radius:99px;margin-top:6px;overflow:hidden}
-.ratebar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffc94d);border-radius:99px}
-.ratenums{display:grid;grid-template-columns:repeat(3,4.6em);gap:6px;text-align:center}
-.ratenums .stat{background:var(--panel2);border-radius:9px;padding:5px 2px 6px;line-height:1.25}
+.raterow .rsub{color:var(--sub);font-size:.74rem;font-weight:700;display:block;margin-top:0px}
+.ratebar{display:block;height:7px;background:var(--chip);border-radius:99px;margin-top:8px;overflow:hidden}
+.ratebar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.ratenums{display:grid;grid-template-columns:repeat(3,4.6em);gap:8px;text-align:center}
+.ratenums .stat{background:transparent;border-radius:8px;padding:4px 4px 8px;line-height:1.25}
 .ratenums .stat small{display:block;font-size:.68rem;font-weight:900;color:var(--sub);letter-spacing:.04em}
 .ratenums .stat b{font-family:Archivo,sans-serif;font-weight:800;font-size:1.12rem;color:var(--ink)}
-.ratenums .stat.pick b{color:var(--accent)}
+.ratenums .stat.pick b{color:var(--ink)}
 .ratenums .stat.win b{color:var(--good)}
 .ratenums .stat.ban{background:var(--ban-bg)}
 .ratenums .stat.ban small{color:var(--ban)}
@@ -322,71 +321,70 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 .ratenums .stat.pick.active{color:var(--accent)}
 .ratenums .stat.win.active{color:var(--good)}
 .ratenums .stat.ban.active{color:var(--ban)}
-.ratebar.banbar i{background:linear-gradient(90deg,var(--ban),#ff9d8a)}
-.ratebar.winbar i{background:linear-gradient(90deg,var(--good),#7be0ae)}
-.sorts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.ratebar.banbar i{background:var(--ban)}
+.ratebar.winbar i{background:var(--good)}
+.sorts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .sorts button{
-  background:var(--chip);color:var(--ink);border:2px solid transparent;border-radius:10px;
-  padding:9px 4px;font-weight:900;font-size:.92rem;
+  background:var(--chip);color:var(--ink);border:2px solid transparent;border-radius:8px;
+  padding:8px 4px;font-weight:900;font-size:.92rem;
 }
 .sorts button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink)}
 .sorts button[data-usort="ban"][aria-pressed="true"]{background:var(--ban);color:#fff}
 @media (prefers-color-scheme: dark){
   .sorts button[data-usort="ban"][aria-pressed="true"]{color:#2a0d11}
 }
-.tabs button{font-size:.95rem;padding-left:2px;padding-right:2px}
-.tabs button small{font-size:.58rem;letter-spacing:.06em}
+.tabs button{font-size:.95rem;padding:12px 4px;min-height:3rem}
 /* team comps */
-.complist{display:grid;gap:14px;margin-top:14px}
-.compcats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.compcats button{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 4px;font-weight:900;font-size:.92rem}
-.compcats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.complist{display:grid;gap:16px;margin-top:16px}
+.compcats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.compcats button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 4px;font-weight:900;font-size:.92rem}
+.compcats button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
 .patternname{font-weight:900;font-size:1.08rem}
-.patternnote{color:var(--sub);font-weight:700;font-size:.86rem;line-height:1.55;margin:3px 0 0}
-.compcard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:15px 15px 13px}
-.comphead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.patternnote{color:var(--sub);font-weight:500;font-size:.86rem;line-height:1.55;margin:4px 0 0}
+.compcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px}
+.comphead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .compname{font-weight:900;font-size:1.22rem;line-height:1.25}
-.compstyle{color:var(--accent);font-weight:900;font-size:.8rem}
-.compdesc{color:var(--sub);font-weight:700;font-size:.88rem;line-height:1.6;margin:5px 0 0}
-.compheroes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
-.comphero{background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:8px 3px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.comphero img{width:50px;height:50px;border-radius:10px;object-fit:cover;background:var(--chip)}
+.compstyle{color:var(--sub);font-weight:700;font-size:.8rem}
+.compdesc{color:var(--sub);font-weight:500;font-size:.88rem;line-height:1.6;margin:4px 0 0}
+.compheroes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.comphero{background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.comphero img{width:50px;height:50px;border-radius:8px;object-fit:cover;background:var(--chip)}
 .comphero .chrole{color:var(--sub);font-size:.64rem;font-weight:900;letter-spacing:.05em}
 .comphero .chname{font-weight:900;font-size:.78rem;line-height:1.3}
-.comphero .badge{font-size:.66rem;padding:2px 5px;white-space:nowrap}
-.compsec{margin-top:11px;font-size:.87rem;line-height:1.65;font-weight:600}
+.comphero .badge{font-size:.66rem;padding:4px 8px;white-space:nowrap}
+.compsec{margin-top:12px;font-size:.87rem;line-height:1.65;font-weight:500}
 .compsec b{font-weight:900}
-.compsec ul{margin:2px 0 0;padding-left:18px}
-.compsec li{margin:1px 0}
-@media (max-width:560px){.compheroes{grid-template-columns:repeat(5,1fr);gap:5px}.comphero img{width:42px;height:42px}.comphero .chname{font-size:.7rem}}
+.compsec ul{margin:4px 0 0;padding-left:16px}
+.compsec li{margin:0px 0}
+@media (max-width:560px){.compheroes{grid-template-columns:repeat(5,1fr);gap:4px}.comphero img{width:42px;height:42px}.comphero .chname{font-size:.7rem}}
 /* counter pick */
-.counterenemy{display:flex;gap:13px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.counterenemy{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
 .counterenemy img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--chip)}
 .counterenemy .cename{font-weight:900;font-size:1.2rem;line-height:1.2}
-.counterlist{display:grid;gap:9px;margin-top:12px}
-.counterrow{display:grid;grid-template-columns:2em 52px 1fr auto;gap:11px;align-items:center;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:13px;padding:10px 13px 10px 9px;width:100%}
-.counterrow.top{border-color:var(--accent)}
-.counterrow img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--chip)}
+.counterlist{display:grid;gap:8px;margin-top:12px}
+.counterrow{display:grid;grid-template-columns:2em 52px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}
+.counterrow.top{border:2px solid var(--accent)}
+.counterrow img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--chip)}
 .counterrow .cnum{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;color:var(--sub);text-align:center;font-size:1.15rem}
 .counterrow.top .cnum{color:var(--accent)}
 .counterrow .cname{font-weight:900;line-height:1.25;display:block}
-.counterrow .creasons{color:var(--sub);font-size:.8rem;font-weight:700;line-height:1.5;display:block;margin-top:2px}
+.counterrow .creasons{color:var(--sub);font-size:.8rem;font-weight:500;line-height:1.5;display:block;margin-top:4px}
 .counterrow .crates{color:var(--sub);font-size:.72rem;font-weight:700;text-align:right;line-height:1.5;white-space:nowrap}
 @media (max-width:560px){.counterrow{grid-template-columns:1.6em 44px 1fr}.counterrow img{width:44px;height:44px}.counterrow .crates{grid-column:3;text-align:left}}
 /* tier list */
-.tierrows{display:grid;gap:10px;margin-top:14px}
-.tierrow{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:stretch}
+.tierrows{display:grid;gap:8px;margin-top:16px}
+.tierrow{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:stretch}
 .tierlabel{border-radius:12px;color:#fff;font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:1.6rem;display:flex;align-items:center;justify-content:center;min-height:76px}
 .tierheroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
-.tierhero{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
-.tierhero img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--chip)}
+.tierhero{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.tierhero img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--chip)}
 .tierhero .tname{font-weight:900;font-size:.86rem;line-height:1.25}
 .tierhero .trates{color:var(--sub);font-size:.72rem;font-weight:700;line-height:1.4}
 @media (max-width:560px){
-  .tierrow{grid-template-columns:40px 1fr;gap:7px}
+  .tierrow{grid-template-columns:40px 1fr;gap:8px}
   .tierlabel{font-size:1.25rem}
   .tierheroes{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-  .raterow{grid-template-columns:1.7em 42px 1fr;gap:8px;padding:9px 11px 10px 8px}
+  .raterow{grid-template-columns:1.7em 42px 1fr;gap:8px;padding:8px 12px}
   .raterow img{width:42px;height:42px}
   .ratenums{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
   .ratenums .stat b{font-size:1.18rem}
@@ -394,39 +392,39 @@ h2.step .hint{font-size:.78rem;color:var(--sub);font-weight:700}
 }
 
 
-.prolist{display:grid;gap:14px;margin-top:14px}
-.prosec{font-weight:900;font-size:1.05rem;margin:8px 2px -4px}
-.procard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:15px}
-.prohead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prolist{display:grid;gap:16px;margin-top:16px}
+.prosec{font-weight:900;font-size:1.05rem;margin:8px 0 -4px}
+.procard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.prohead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .proname{font-weight:900;font-size:1.25rem}
 .proteam{color:var(--sub);font-weight:800;font-size:.85rem}
 .progrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
-.prostat{background:var(--chip);border-radius:10px;padding:9px 11px}
+.prostat{background:transparent;border-radius:8px;padding:8px 0}
 .prostat small{display:block;color:var(--sub);font-weight:800;font-size:.72rem}
 .prostat b{font-size:1.05rem}
 .procross{margin-top:12px;line-height:1.65;font-size:.9rem}
-.procross h3{margin:0 0 5px;font-size:.95rem}
+.procross h3{margin:0 0 4px;font-size:.95rem}
 .procross ul{margin:4px 0;padding-left:1.2em}
-.prorolebtn{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;cursor:pointer;font-size:14px}
-.prorolebtn.active{background:#f06414;border-color:#f06414;color:#fff;font-weight:700}
+.prorolebtn{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font-size:14px}
+.prorolebtn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .procard summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
 .procard summary::-webkit-details-marker{display:none}
-.prologo{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;box-sizing:border-box;flex:none}
-.proroleicon[title="ダメージ"]{background:#f06414}
+.prologo{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;box-sizing:border-box;flex:none}
+.proroleicon[title="ダメージ"]{background:var(--accent)}
 .proroleicon[title="タンク"]{background:#2f7fd0}
 .proroleicon[title="サポート"]{background:#3aa655}
 .proroleicon img{filter:brightness(0) invert(1)}
 .proroleicon{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#2b2f36;flex:none}
 .prochev{margin-left:8px;margin-left:auto;opacity:.6;transition:transform .2s}
 .procard[open ] .prochev{transform:rotate(180deg)}
-.probody{margin-top:6px}
-.prointro{margin:10px 2px 0;line-height:1.55;font-size:.92rem}
-.prointro b{color:var(--accent,#f99e1a)}
-.prosrc{color:var(--sub);font-size:.78rem;font-weight:700;line-height:1.55;margin-top:10px}
-.pwa-hint{margin-top:22px;text-align:center;color:var(--sub);font-size:.8rem;font-weight:700;line-height:1.6}
+.probody{margin-top:8px}
+.prointro{margin:12px 0 0;line-height:1.55;font-size:.92rem}
+.prointro b{color:var(--ink)}
+.prosrc{color:var(--sub);font-size:.78rem;font-weight:700;line-height:1.55;margin-top:8px}
+.pwa-hint{margin-top:24px;text-align:center;color:var(--sub);font-size:.8rem;font-weight:700;line-height:1.6}
 @media (display-mode: standalone){.pwa-hint{display:none}}
-footer{margin-top:34px;color:var(--sub);font-size:.78rem;line-height:1.75;font-weight:500}
-footer a{color:var(--accent);font-weight:700}
+footer{margin-top:32px;color:var(--sub);font-size:.78rem;line-height:1.75;font-weight:500}
+footer a{color:var(--sub);font-weight:700}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion: no-preference){
   .card,.mapbtn,.roles button,.modes button{transition:border-color .15s,background .15s}
@@ -440,13 +438,13 @@ footer a{color:var(--accent);font-weight:700}
   <p class="meta"><span class="season">シーズン6「影の行方」対応</span><span>2026年12月28日更新</span><span>マップ特性 × 環境ティアで判定</span></p>
 
   <div class="tabs" role="tablist" aria-label="表示切り替え">
-    <button role="tab" id="tabRecommend" aria-selected="true" aria-controls="panelRecommend">おすすめ<small>RECOMMEND</small></button>
-    <button role="tab" id="tabUsage" aria-selected="false" aria-controls="panelUsage">使用率・BAN率<small>PICK / BAN RATE</small></button>
-    <button role="tab" id="tabTier" aria-selected="false" aria-controls="panelTier">ティア表<small>TIER LIST</small></button>
-    <button role="tab" id="tabCounter" aria-selected="false" aria-controls="panelCounter">カウンター<small>COUNTER</small></button>
-    <button role="tab" id="tabComp" aria-selected="false" aria-controls="panelComp">構成<small>TEAM COMP</small></button>
-    <button role="tab" id="tabPlay" aria-selected="false" aria-controls="panelPlay">立ち回り<small>PLAYSTYLE</small></button>
-    <button role="tab" id="tabPro" aria-selected="false" aria-controls="panelPro">プロ設定<small>PRO SETTINGS</small></button>
+    <button role="tab" id="tabRecommend" aria-selected="true" aria-controls="panelRecommend">おすすめ</button>
+    <button role="tab" id="tabUsage" aria-selected="false" aria-controls="panelUsage">使用率・BAN率</button>
+    <button role="tab" id="tabTier" aria-selected="false" aria-controls="panelTier">ティア表</button>
+    <button role="tab" id="tabCounter" aria-selected="false" aria-controls="panelCounter">カウンター</button>
+    <button role="tab" id="tabComp" aria-selected="false" aria-controls="panelComp">構成</button>
+    <button role="tab" id="tabPlay" aria-selected="false" aria-controls="panelPlay">立ち回り</button>
+    <button role="tab" id="tabPro" aria-selected="false" aria-controls="panelPro">プロ設定</button>
   </div>
 
   <div id="panelRecommend" role="tabpanel" aria-labelledby="tabRecommend">
@@ -476,8 +474,8 @@ footer a{color:var(--accent);font-weight:700}
   <div id="panelUsage" role="tabpanel" aria-labelledby="tabUsage" hidden>
     <h2 class="step"><span class="num">1</span>ランク帯を選ぶ</h2>
     <div class="tiers" id="usageTiers" role="group" aria-label="使用率のランク帯選択">
-      <button data-utier="all" aria-pressed="true">全ティア<small>ALL TIERS</small></button>
-      <button data-utier="gm" aria-pressed="false">グランドマスター＆チャンピオン<small>GM &amp; CHAMPION</small></button>
+      <button data-utier="all" aria-pressed="true">全ティア</button>
+      <button data-utier="gm" aria-pressed="false">グランドマスター＆チャンピオン</button>
     </div>
 
     <h2 class="step"><span class="num">2</span>ロールを選ぶ</h2>
@@ -505,7 +503,7 @@ footer a{color:var(--accent);font-weight:700}
 
     <div class="usage-note">
       <p style="margin:0"><b>出典：</b>Blizzard公式「ヒーロー統計」（2026年12月19日取得。ジャンカー・クイーンの弱体化＝12月19日パッチ前の数字を含みます）<a href="https://overwatch.blizzard.com/ja-jp/rates/?input=PC&amp;map=all-maps&amp;region=Asia&amp;role=All&amp;rq=1&amp;tier=All" target="_blank" rel="noopener">全ティア</a>／<a href="https://overwatch.blizzard.com/ja-jp/rates/?input=PC&amp;map=all-maps&amp;region=Asia&amp;role=All&amp;rq=1&amp;tier=Grandmaster" target="_blank" rel="noopener">グランドマスター＆チャンピオン</a></p>
-      <p style="margin:6px 0 0"><b>集計条件：</b>PC（マウス＆キーボード）／アジア地域／ライバル・プレイ（ロールキュー）。ランク帯は全ティア／グランドマスター＆チャンピオンの切り替えで、どちらも公式の区分そのままの数値です。公式ページの仕様で、最新パッチ導入時点以降のデータ（更新まで最大1日）。使用率は公式のピック率（プレイ時間ベース）で、勝率・BAN率も同じ条件のデータです。マップを選ぶと、どのランク帯でもそのマップだけの集計に切り替わります。「—」は公式ページでその組み合わせの値が公開されていないものです（主にグランドマスター＆チャンピオン帯のマップ別）。グランドマスター＆チャンピオン帯×マップ別は対象試合が限られるため、勝率などの数値が大きく振れることがあります。</p>
+      <p style="margin:8px 0 0"><b>集計条件：</b>PC（マウス＆キーボード）／アジア地域／ライバル・プレイ（ロールキュー）。ランク帯は全ティア／グランドマスター＆チャンピオンの切り替えで、どちらも公式の区分そのままの数値です。公式ページの仕様で、最新パッチ導入時点以降のデータ（更新まで最大1日）。使用率は公式のピック率（プレイ時間ベース）で、勝率・BAN率も同じ条件のデータです。マップを選ぶと、どのランク帯でもそのマップだけの集計に切り替わります。「—」は公式ページでその組み合わせの値が公開されていないものです（主にグランドマスター＆チャンピオン帯のマップ別）。グランドマスター＆チャンピオン帯×マップ別は対象試合が限られるため、勝率などの数値が大きく振れることがあります。</p>
     </div>
   </div>
 
@@ -573,7 +571,7 @@ footer a{color:var(--accent);font-weight:700}
       <span class="where"><em>全キャラ</em> の立ち回り解説</span>
       <span class="note">使い方のパターン別・タップで開く</span>
     </div>
-    <div class="prorolefilter" id="playFilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="prorolebtn active" data-playfilter="all">全員</button><button type="button" class="prorolebtn" data-playfilter="tank">タンク</button><button type="button" class="prorolebtn" data-playfilter="dps">ダメージ</button><button type="button" class="prorolebtn" data-playfilter="support">サポート</button></div>
+    <div class="prorolefilter" id="playFilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="prorolebtn active" data-playfilter="all">全員</button><button type="button" class="prorolebtn" data-playfilter="tank">タンク</button><button type="button" class="prorolebtn" data-playfilter="dps">ダメージ</button><button type="button" class="prorolebtn" data-playfilter="support">サポート</button></div>
     <div class="prolist" id="playlist"></div>
   </div>
 
@@ -582,7 +580,7 @@ footer a{color:var(--accent);font-weight:700}
       <span class="where"><em>プロ選手</em> の感度・クロスヘア</span>
       <span class="note">公開情報を確認できた範囲だけ掲載</span>
     </div>
-    <div class="prorolefilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="prorolebtn active" data-filter="全員">全員</button><button type="button" class="prorolebtn" data-filter="ダメージ">ダメージ</button><button type="button" class="prorolebtn" data-filter="タンク">タンク</button><button type="button" class="prorolebtn" data-filter="サポート">サポート</button></div>
+    <div class="prorolefilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="prorolebtn active" data-filter="全員">全員</button><button type="button" class="prorolebtn" data-filter="ダメージ">ダメージ</button><button type="button" class="prorolebtn" data-filter="タンク">タンク</button><button type="button" class="prorolebtn" data-filter="サポート">サポート</button></div>
     <div class="prolist">
       <div class="prosecwrap" data-role="ダメージ"><h2 class="prosec">ダメージ</h2><details class="procard"><summary><img class="prologo" src="data:image/png;base64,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" alt="ZETA DIVISION"><span class="proname">Proper</span><span class="proteam">ZETA DIVISION / DPS</span><span class="proroleicon" title="ダメージ"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyhpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQ1IDc5LjE2MzQ5OSwgMjAxOC8wOC8xMy0xNjo0MDoyMiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTkgKE1hY2ludG9zaCkiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RkZBRUE5RDY5NjZDMTFFOTg2M0VGMUE3QTM5RkIwODYiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RkZBRUE5RDc5NjZDMTFFOTg2M0VGMUE3QTM5RkIwODYiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpGRkFFQTlENDk2NkMxMUU5ODYzRUYxQTdBMzlGQjA4NiIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDpGRkFFQTlENTk2NkMxMUU5ODYzRUYxQTdBMzlGQjA4NiIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PgIkesAAAAF0SURBVHja7Fa9SsRAEM7fGT3/DkFUVNDGQk+0UbQVbSxEEBE7H8DH0bewsPE5bHwAC0ERG9EyufULTGAYZjOxyh1k4YPZ+Wb3293sZiZ0zgVNtChoqFUJ7wMXFfw4cAZ0K2KK8YcakXgGrAKnZIfAgxJzAyxS7L3CnwPbhHfgtc6Or5jdB9YFv0eiRZtXdrUM7Ir5xizhLWBK+A6YXZzAseCPgJj1TwQ/AexYwpuKr8fsJSAVfAdYYfaaMseCJTyt+PgFmvN8np4S671PmrD1sN0//bWfkzN8A0O41sKG8gfSCrfCrXArPDrCk4pvRqRArXWMzXSt0ueNkn3OJvph/C/wRcnCUWzMYjLgUySGQueDi4RNlbeJ5/hjlv5CWnnO+olIjxHttDyBiI0r+ZyP0YSvqbjjR/0N3FF/A7hkfEALfQReqF67FcIF/ww8VQnPkj/xlDupwpd1dimSWiWVdgMzw+erQAZGBZINxeVq7AfyJ8AA3NRAneeB99IAAAAASUVORK5CYII=" alt="ダメージ" width="20" height="20"></span><span class="prochev">▼</span></summary><div class="probody">
         <p class="prointro"><b>メイン：</b>トレーサー／ゲンジ／エコー／シオン<br>フレックスDPSの頂点。速い感度で後衛を荒らし続ける攻撃型で、ヒーロー幅の広さが武器。</p>
@@ -1545,7 +1543,7 @@ function synergySection(id){
   var byId={}; HEROES.forEach(function(h){byId[h.id]=h;});
   return '<div class="perksec"><h3><span class="stars">♥</span>相性のいいキャラ<span class="lv">一緒に使うと強い</span></h3><div style="display:flex;flex-wrap:wrap;gap:8px">'+
     list.map(function(pr){ var h=byId[pr[0]]; if(!h) return "";
-      return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;text-align:left"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"><span><b>'+esc(h.n)+'</b><br><small style="color:var(--sub)">'+esc(pr[1])+'</small></span></button>';
+      return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;text-align:left"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"><span><b>'+esc(h.n)+'</b><br><small style="color:var(--sub)">'+esc(pr[1])+'</small></span></button>';
     }).join("")+'</div></div>';
 }
 var TIER_WHY = {"junker-queen":["勝率が高く、シャウトでチームごと詰められる","カーネイジのクールダウンが延び、阻害に弱い"],"winston":["ダイブの軸で使用率・勝率とも高い","単独では火力が低く、味方の合わせが要る"],"zarya":["バブルで味方を守りながら火力が出る","機動力がなく、長い射線で削られる"],"domina":["分割バリアで射線を切れて勝率も悪くない","機動力がなく、裏取りに弱い"],"reinhardt":["近距離の殴り合いで勝率が高い","射線が長いと近づけず、高ランクほど落ちる"],"d-mon":["バリアで前線を張れる","正面の殴り合いに弱く、使用率が低い"],"doomfist":["機動力で裏を荒らせる","CCに弱く、入り方を間違えると即死する"],"d-va":["空と高台を制圧できる","勝率が低く、正面の耐久が足りない"],"mauga":["近距離火力と自己回復が強い","阻害と睡眠に弱く、射線で溶ける"],"orisa":["飛び込みを止める力が強い","勝率が低く、自分から仕掛けにくい"],"ramattra":["ネメシスで殴り合える","通常時の圧が低く、機動力がない"],"roadhog":["フックで人数有利を作れる","阻害に弱く、チームへの貢献が薄い"],"sigma":["ポークの盾として代替が効かない","裏取りと近距離に弱い"],"hazard":["壁で地形を変えられる","使用率が低く、入り方に依存する"],"wrecking-ball":["裏取りで陣形を崩せる","味方と合わせにくく、CCに弱い"],"soldier-76":["どの構成でも使える安定感","特化した強みがなく、決め手に欠ける"],"shion":["使用率・勝率とも高く、横射線が強い","近づかれると脆い"],"torbjorn":["タレットで裏取りを止められる","射線が長いと本体が弱い"],"ashe":["長射程とダイナマイトの圧","他のヒットスキャンで代替できる"],"junkrat":["入口封鎖と盾割りが強い","開けた場所では当たらない"],"tracer":["ダイブの核で使用率が高い","体力が低く、操作難度が高い"],"hudson":["近中距離の圧と機動力が強い","射程が短く、射線で削られる"],"symmetra":["テレポーターが唯一無二","射程が短く、溜める前に落とされる"],"mei":["壁で分断できる","火力が低く、長い射線に弱い"],"echo":["空から裏を取れて火力が高い","体力が低く、ヒットスキャンに弱い"],"vendetta":["機動力と近距離火力","射程が短く、CCに弱い"],"freja":["高台から削れる","当てる難度が高く、近づかれると弱い"],"anran":["操作が簡単で近距離火力が出る","近づくまでが弱く、長い射線で何もできない"],"cassidy":["飛び込みを止められて安定する","機動力が低く、長い射線に弱い"],"hanzo":["ワンパンと音波の索敵","当てる難度が高く、近づかれると弱い"],"genji":["ダイブと龍撃剣の決め手","通常時の火力が低く、CCに弱い"],"sierra":["マークで削り続けられる","決め手に欠け、使用率が低い"],"venture":["裏取りと範囲火力","射程が短く、浮上時に狙われる"],"sojourn":["レールガンの決め手と機動力","溜める前に圧をかけられると弱い"],"pharah":["空を制圧できる唯一の存在","ヒットスキャンとBANに弱い"],"reaper":["近距離火力と自己回復","射程が短く、近づくまでが弱い"],"emre":["中距離の安定した火力","特化した強みが薄く、使用率が低い"],"widowmaker":["最長射程のワンパン","近づかれると弱く、マップを選ぶ"],"bastion":["固定火力が唯一無二","機動力がなく、集中砲火で溶ける"],"sombra":["回復と脆弱化で味方を支える","自分でキルを取る力が低い"],"juno":["加速と回復を両立し使用率が高い","単独の決め手は薄い"],"brigitte":["後衛を守れて範囲回復も出る","射程が短く、ポークに弱い"],"zenyatta":["不和で前を溶かせる","機動力がなく、裏取りに弱い"],"lucio":["速度が唯一無二で構成の軸になる","回復量が低く、単独の決め手が薄い"],"baptiste":["イモータリティ・フィールドが唯一無二","機動力が低く、裏取りに弱い"],"kiriko":["鈴と神出鬼没で安定感が高い","回復の届く距離が短くなった"],"illari":["長射程の火力とパイロン回復","パイロンを壊されると回復が落ちる"],"moira":["範囲回復と自己回復が強い","ユーティリティがなく、決め手が薄い"],"doctrine":["味方の火力を強化できる","使用率が低く、構成を選ぶ"],"mizuki":["オーラで前線を支えられる","射程が短く、離れると弱い"],"wuyang":["回復しながら攻撃できる","決め手に欠け、使用率が低い"],"lifeweaver":["グリップで味方を救える","火力と決め手が低く、勝率も低い"],"jetpack-cat":["輸送と高台制圧ができる","燃料管理が難しく、構成を選ぶ"],"mercy":["ポケットと蘇生が唯一無二","自分で試合を動かす力が低い"],"ana":["阻害と睡眠が唯一無二","機動力がなく、裏取りに弱い"]};
@@ -1862,11 +1860,11 @@ var COMP_SLOTS = [
  {label:"サポートの組み合わせ",pairs:[["baptiste","illari"],["baptiste","brigitte"],["moira","brigitte"],["zenyatta","baptiste"]]}]
 ];
 function compSlotsHtml(cat, byId){
-  function chip(id){ var h=byId[id]; return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:6px;margin:2px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:.85rem"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover">'+esc(h.n)+'</button>'; }
+  function chip(id){ var h=byId[id]; return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:8px;margin:4px;padding:4px 8px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:.85rem"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover">'+esc(h.n)+'</button>'; }
   return '<article class="compcard"><details><summary style="cursor:pointer;font-weight:900;font-size:1.05rem;padding:4px 0">枠と候補（入れ替え候補）</summary>'+
    COMP_SLOTS[cat].map(function(slot){
-     var inner = slot.pairs ? slot.pairs.map(function(pr){ return '<span style="display:inline-block;margin:2px;padding:2px;border:1px dashed var(--line);border-radius:999px">'+chip(pr[0])+'<b>＋</b>'+chip(pr[1])+'</span>'; }).join(" ") : slot.ids.map(chip).join("");
-     return '<div style="margin:14px 0"><div style="font-weight:900;margin-bottom:6px">'+esc(slot.label)+'</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+inner+'</div></div>';
+     var inner = slot.pairs ? slot.pairs.map(function(pr){ return '<span style="display:inline-block;margin:4px;padding:2px;border:1px dashed var(--line);border-radius:999px">'+chip(pr[0])+'<b>＋</b>'+chip(pr[1])+'</span>'; }).join(" ") : slot.ids.map(chip).join("");
+     return '<div style="margin:16px 0"><div style="font-weight:900;margin-bottom:8px">'+esc(slot.label)+'</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+inner+'</div></div>';
    }).join("")+'</article>';
 }
 
@@ -1883,9 +1881,9 @@ var SUP_PAIRS = [
 {pair:["lucio","brigitte"],name:"ルシオ＋ブリギッテ",note:"近距離で固まって殴り合うラッシュ向け。"}
 ];
 function supPairsHtml(byId){
-  function chip(id){ var h=byId[id]; return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:6px;margin:2px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:.85rem"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover">'+esc(h.n)+'</button>'; }
+  function chip(id){ var h=byId[id]; return '<button data-hero="'+h.id+'" style="display:inline-flex;align-items:center;gap:8px;margin:4px;padding:4px 8px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:.85rem"><img src="'+PORTRAIT_IMG[h.id]+'" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover">'+esc(h.n)+'</button>'; }
   return '<article class="compcard"><div class="patternname">サポートの定番ペア</div>'+
-    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">'+SUP_PAIRS.map(function(x){ return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2)">'+chip(x.pair[0])+'<b>＋</b>'+chip(x.pair[1])+'<div style="margin-top:6px;color:var(--sub);font-size:.88rem;line-height:1.5">'+esc(x.note)+'</div></div>'; }).join("")+'</div></article>';
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px">'+SUP_PAIRS.map(function(x){ return '<div style="border:1px solid var(--line);border-radius:12px;padding:12px">'+chip(x.pair[0])+'<b>＋</b>'+chip(x.pair[1])+'<div style="margin-top:8px;color:var(--sub);font-size:.88rem;line-height:1.5">'+esc(x.note)+'</div></div>'; }).join("")+'</div></article>';
 }
 function renderComps(){
   var byId = {};
@@ -1919,7 +1917,7 @@ function renderPlay(){
   var html = "";
   roles.forEach(function(r){
     if (playFilterState!=="all" && playFilterState!==r[0]) return;
-    html += '<h2 class="prosec">'+r[1]+'</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px">';
+    html += '<h2 class="prosec">'+r[1]+'</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px">';
     HEROES.filter(function(h){return h.r===r[0];}).forEach(function(h){
       var pats = PLAY[h.id]||[];
       html += '<button type="button" data-playhero="'+h.id+'" style="position:relative;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);cursor:pointer;color:inherit;font:inherit;text-align:center">'+
