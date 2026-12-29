@@ -16,7 +16,7 @@
 <title>Overwatchピックガイド</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Archivo:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Archivo:ital,wght@0,600;0,800;1,800&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#dfe7f2; --panel:#ffffff; --panel2:#eef3fa; --ink:#16233a; --sub:#54657f;
@@ -430,6 +430,16 @@ footer a{color:var(--sub);font-weight:700}
   .card,.mapbtn,.roles button,.modes button{transition:border-color .15s,background .15s}
   .sheet{animation:up .22s ease-out}
   @keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+}
+
+/* 試作: フォントとアニメーション（スペース版で好評のためサイト版にも反映） */
+body{font-variant-numeric:tabular-nums}
+h2.step,.tabs button,.tierhero .tname,.sheet .head .name,.proname,.prosec{font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif}
+@media (prefers-reduced-motion: no-preference){
+  [id^="panel"]:not([hidden]){animation:panelin .2s ease-out}
+  @keyframes panelin{from{transform:translateX(14px);opacity:0}to{transform:none;opacity:1}}
+  button{transition:transform .12s ease}
+  button:active{transform:scale(.97)}
 }
 </style>
 </head>
