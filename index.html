@@ -1731,6 +1731,25 @@ function renderCounterOptions(){
   el("counterEnemy").innerHTML = html;
   el("counterEnemy").value = state.counterEnemy;
 }
+
+/* タンク相性（タンクじゃんけん）: 敵タンク -> [候補, 出した後の動き] */
+var TANK_COUNTER = {
+"orisa":[["sigma","離れてポーク勝負。弾も槍もバリアとグラップで受け、岩はフォーティファイが切れてから"],["zarya","スピンされてもビームを当て続け、飛んでくる槍はバリアで受ける"]],
+"reinhardt":[["orisa","ハンマーの届かない距離から撃ち、突進は槍で止める。シャターにフォーティファイ"],["ramattra","変身して前へ。盾の上からでもパンチが通る"]],
+"sigma":[["reinhardt","盾で岩を受けながら近づく。ハンマーはバリアでもグラップでも防げない"],["zarya","弾をバリアで受けてエネルギーに。ビームはグラップで吸われない"],["winston","シグマを相手にせず後衛へ。飛び込む時の岩だけ警戒"]],
+"winston":[["d-va","味方に飛び込まれたらブースターで追い、近くで撃ってドームの外へ押し出す"],["junker-queen","ナイフを刺したままにし、逃げるジャンプの瞬間に引き戻す"]],
+"junker-queen":[["zarya","カーネイジやウルトにバリア。傷も消せて自己ヒールも止まる"],["orisa","カーネイジとナイフをスピンで受け、シャウト中は槍で突き放して下がる"]],
+"doomfist":[["roadhog","フックを残し、パワーブロックを構えたら引き寄せる"],["orisa","ブロックを見たら撃つのをやめて槍。強化パンチになる前に止める"]],
+"ramattra":[["orisa","変身中は槍とスピンで近づかせない。切れたら一気に前へ"]],
+"zarya":[["reinhardt","相手がバリアを貼ったら盾。切れた瞬間にハンマー"],["ramattra","バリアを2つ使わせてから渦＋変身で殴る"],["winston","ザリアを撃たず、高台から後ろのサポートへ"]],
+"domina":[["ramattra","止まらず詰めて変身。バリア越しに殴れる"],["winston","無視してバリアを飛び越え後衛へ。壁際のスタンに注意"]],
+"d-va":[["zarya","ビームはマトリックスで消せない。飛び込まれた味方にバリア"],["ramattra","近づいてきたら変身。パンチもマトリックスで消せない"]],
+"roadhog":[["orisa","フォーティファイ中はフックが効かない。回復を吸い始めたら槍"],["zarya","フックされた味方にすぐバリア。キルを防いでエネルギーも溜まる"]],
+"mauga":[["d-va","オーバードライブの3秒にマトリックス。自己ヒールも防げる"],["sigma","グラップとバリアを合わせ、普段は離れて削る"]],
+"hazard":[["mauga","撃ち続けて下がらせ、逃げたらオーバーランで追う"],["orisa","飛び込みかスパイクガードに槍。スタンでガードが解ける"]],
+"wrecking-ball":[["mauga","転がっている間も撃ち続ける。パイルドライバーにオーバーラン"],["roadhog","通り道でフックを構え、当たればその場で止める"]],
+"d-mon":[["orisa","離れて削る。盾を構えている間は槍を投げず、下げて近づいたところに当てる"]]
+};
 function renderCounter(){
   el("counterRoles").querySelectorAll("button").forEach(function(b){
     b.setAttribute("aria-pressed", b.dataset.crole===state.counterRole ? "true":"false");
@@ -1755,7 +1774,13 @@ function renderCounter(){
       var top = matched.slice(0,3);
       var score = top.reduce(function(sum,p){ return sum+p[0]; },0)
         + (COUNTER_OVERRIDE[enemy.id+"|"+h.id]||0) + TIER_VAL[h.t]*0.25;
-      return {h:h, score:score, reasons:top.filter(function(p){return p[0]>0;}).map(function(p){return COUNTER_REASON[p[1]];})};
+      var reasons = top.filter(function(p){return p[0]>0;}).map(function(p){return COUNTER_REASON[p[1]];});
+      if(state.counterRole==="tank" && TANK_COUNTER[enemy.id]){
+        TANK_COUNTER[enemy.id].forEach(function(tc,i){
+          if(tc[0]===h.id){ score += 10-i*2; reasons = [tc[1]]; }
+        });
+      }
+      return {h:h, score:score, reasons:reasons};
     })
     .sort(function(a,b){ return b.score-a.score; })
     .slice(0,5);
